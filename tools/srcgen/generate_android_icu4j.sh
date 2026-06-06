@@ -46,6 +46,7 @@ fi
 ALLOWLIST_API_FILE=${ICU_SRCGEN_DIR}/allowlisted-public-api.txt
 CORE_PLATFORM_API_FILE=${ICU_SRCGEN_DIR}/core-platform-api.txt
 FLAGGED_API_FILE=${ICU_SRCGEN_DIR}/flagged-api.json
+NEVER_INLINE_FILE=${ICU_SRCGEN_DIR}/never-inline.json
 INTRA_CORE_API_FILE=${ICU_SRCGEN_DIR}/intra-core-api.txt
 UNSUPPORTED_APP_USAGE_FILE=${ICU_SRCGEN_DIR}/unsupported-app-usage.json
 
@@ -68,6 +69,9 @@ if [ -e "${ALLOWLIST_API_FILE}" ]; then
 fi
 if [ -e "${FLAGGED_API_FILE}" ]; then
   ICU4J_BASE_COMMAND+=" --flagged-api ${FLAGGED_API_FILE}"
+fi
+if [ -e "${NEVER_INLINE_FILE}" ]; then
+  ICU4J_BASE_COMMAND+=" --never-inline ${NEVER_INLINE_FILE}"
 fi
 
 ${ICU4J_BASE_COMMAND} ${INPUT_JAVA_DIRS} ${DEST_SRC_DIR} ${CORE_PLATFORM_API_FILE} ${INTRA_CORE_API_FILE} ${UNSUPPORTED_APP_USAGE_FILE}
@@ -152,3 +156,31 @@ for INPUT_DIR in ${ALL_TEST_RESOURCE_INPUT_DIRS}; do
     sed 's|com[./]ibm|android|g' $RESOURCE > ${DEST_DIR}/${DEST_NAME} 
   done
 done
+
+echo Generating API stubs
+STUBS_DEST_DIR=${ANDROID_ICU4J_DIR}/api_stubs
+rm -rf ${STUBS_DEST_DIR}
+mkdir -p ${STUBS_DEST_DIR}
+${SRCGEN_TOOL_BINARY} Icu4jStubsTransform ${DEST_SRC_DIR} ${ICU_SRCGEN_DIR}/covariant-return-types.json ${STUBS_DEST_DIR}
+
+# Remove dead code as part of zygote optimization (b/62512621)
+rm ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/impl/UnicodeRegex.java
+rm ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/impl/data/HolidayBundle*.java
+rm -r ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/impl/personname/
+rm ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/text/PersonName.java
+rm ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/text/PersonNameFormatter.java
+rm ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/text/SimplePersonName.java
+rm ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/util/EasterHoliday.java
+rm ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/util/GenderInfo.java
+rm ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/util/GlobalizationPreferences.java
+rm ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/util/HebrewHoliday.java
+rm ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/util/Holiday.java
+rm ${ANDROID_ICU4J_DIR}/src/main/java/android/icu/util/SimpleHoliday.java
+
+# Remove tests related to the dead code removed above
+rm ${TEST_DEST_DIR}/android/icu/dev/test/format/PersonNameConsistencyTest.java
+rm ${TEST_DEST_DIR}/android/icu/dev/test/format/PersonNameFormatterTest.java
+rm ${TEST_DEST_DIR}/android/icu/dev/test/calendar/HolidayTest.java
+rm ${TEST_DEST_DIR}/android/icu/dev/test/format/GlobalizationPreferencesTest.java
+rm ${TEST_DEST_DIR}/android/icu/dev/test/util/GenderInfoTest.java
+rm ${TEST_DEST_DIR}/android/icu/dev/test/translit/RegexUtilitiesTest.java

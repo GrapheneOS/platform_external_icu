@@ -83,12 +83,12 @@ abstract class NFSubstitution {
         case '<':
             if (rule.getBaseValue() == NFRule.NEGATIVE_NUMBER_RULE) {
                 // throw an exception if the rule is a negative number rule
-                ///CLOVER:OFF
+                //CLOVER:OFF
                 // If you look at the call hierarchy of this method, the rule would
                 // never be directly modified by the user and therefore makes the
                 // following pointless unless the user changes the ruleset.
                 throw new IllegalArgumentException("<< not allowed in negative-number rule");
-                ///CLOVER:ON
+                //CLOVER:ON
             }
             else if (rule.getBaseValue() == NFRule.IMPROPER_FRACTION_RULE
                      || rule.getBaseValue() == NFRule.PROPER_FRACTION_RULE
@@ -126,12 +126,12 @@ abstract class NFSubstitution {
             else if (ruleSet.isFractionSet()) {
                 // if the rule set owning the rule is a fraction rule set,
                 // throw an exception
-                ///CLOVER:OFF
+                //CLOVER:OFF
                 // If you look at the call hierarchy of this method, the rule would
                 // never be directly modified by the user and therefore makes the
                 // following pointless unless the user changes the ruleset.
                 throw new IllegalArgumentException(">> not allowed in fraction rule set");
-                ///CLOVER:ON
+                //CLOVER:ON
             }
             else {
                 // otherwise, return a ModulusSubstitution
@@ -142,12 +142,12 @@ abstract class NFSubstitution {
             return new SameValueSubstitution(pos, ruleSet, description);
         default:
             // and if it's anything else, throw an exception
-            ///CLOVER:OFF
+            //CLOVER:OFF
             // If you look at the call hierarchy of this method, the rule would
             // never be directly modified by the user and therefore makes the
             // following pointless unless the user changes the ruleset.
             throw new IllegalArgumentException("Illegal substitution character");
-            ///CLOVER:ON
+            //CLOVER:ON
         }
     }
 
@@ -198,7 +198,7 @@ abstract class NFSubstitution {
             // that pattern (then set it to use the DecimalFormatSymbols
             // belonging to our formatter)
             this.ruleSet = null;
-            this.numberFormat = (DecimalFormat) ruleSet.owner.getDecimalFormat().clone();
+            this.numberFormat = ruleSet.owner.getDecimalFormat().clone();
             this.numberFormat.applyPattern(description);
         }
         else if (description.charAt(0) == '>') {
@@ -1226,7 +1226,11 @@ class FractionalPartSubstitution extends NFSubstitution {
         } else {
             byDigits = false;
             useSpaces = true;
-            this.ruleSet.makeIntoFractionRuleSet();
+            if (this.ruleSet != null) {
+                this.ruleSet.makeIntoFractionRuleSet();
+            } else {
+                throw new IllegalArgumentException("rule set is missing");
+            }
         }
     }
 
@@ -1652,11 +1656,10 @@ class NumeratorSubstitution extends NFSubstitution {
         if (withZeros) {
             String workText = text;
             ParsePosition workPos = new ParsePosition(1);
-            //int digit;
 
             while (workText.length() > 0 && workPos.getIndex() != 0) {
                 workPos.setIndex(0);
-                /*digit = */ruleSet.parse(workText, workPos, 1, nonNumericalExecutedRuleMask, recursionCount).intValue(); // parse zero or nothing at all
+                var unused = ruleSet.parse(workText, workPos, 1, nonNumericalExecutedRuleMask, recursionCount).intValue(); // parse zero or nothing at all
                 if (workPos.getIndex() == 0) {
                     // we failed, either there were no more zeros, or the number was formatted with digits
                     // either way, we're done

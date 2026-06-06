@@ -1,21 +1,22 @@
-// Signature format: 2.0
+// Signature format: 6.0
+// - style=java
 package android.icu.lang {
 
   public final class UCharacter implements android.icu.lang.UCharacterEnums.ECharacterCategory android.icu.lang.UCharacterEnums.ECharacterDirection {
     method public static int charCount(int);
-    method public static int codePointAt(CharSequence, int);
     method public static int codePointAt(char[], int);
     method public static int codePointAt(char[], int, int);
-    method public static int codePointBefore(CharSequence, int);
+    method public static int codePointAt(CharSequence, int);
     method public static int codePointBefore(char[], int);
     method public static int codePointBefore(char[], int, int);
-    method public static int codePointCount(CharSequence, int, int);
+    method public static int codePointBefore(CharSequence, int);
     method public static int codePointCount(char[], int, int);
-    method public static int digit(int, int);
+    method public static int codePointCount(CharSequence, int, int);
     method public static int digit(int);
+    method public static int digit(int, int);
     method public static int foldCase(int, boolean);
-    method public static String foldCase(String, boolean);
     method public static int foldCase(int, int);
+    method public static String foldCase(String, boolean);
     method public static String foldCase(String, int);
     method public static char forDigit(int, int);
     method public static android.icu.util.VersionInfo getAge(int);
@@ -23,15 +24,16 @@ package android.icu.lang {
     method public static int getCharFromExtendedName(String);
     method public static int getCharFromName(String);
     method public static int getCharFromNameAlias(String);
-    method public static int getCodePoint(int, int);
-    method public static int getCodePoint(char, char);
     method public static int getCodePoint(char);
+    method public static int getCodePoint(char, char);
+    method public static int getCodePoint(int, int);
     method public static int getCombiningClass(int);
     method public static int getDirection(int);
     method public static byte getDirectionality(int);
     method public static String getExtendedName(int);
     method public static android.icu.util.ValueIterator getExtendedNameIterator();
     method public static int getHanNumericValue(int);
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public static int getIdentifierTypes(int, java.util.EnumSet<android.icu.lang.UCharacter.IdentifierType>);
     method public static int getIntPropertyMaxValue(int);
     method public static int getIntPropertyMinValue(int);
     method public static int getIntPropertyValue(int, int);
@@ -51,12 +53,13 @@ package android.icu.lang {
     method public static android.icu.util.VersionInfo getUnicodeVersion();
     method public static boolean hasBinaryProperty(int, int);
     method public static boolean hasBinaryProperty(CharSequence, int);
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public static boolean hasIdentifierType(int, android.icu.lang.UCharacter.IdentifierType);
     method public static boolean isBMP(int);
     method public static boolean isBaseForm(int);
     method public static boolean isDefined(int);
     method public static boolean isDigit(int);
-    method public static boolean isHighSurrogate(int);
     method public static boolean isHighSurrogate(char);
+    method public static boolean isHighSurrogate(int);
     method public static boolean isISOControl(int);
     method public static boolean isIdentifierIgnorable(int);
     method public static boolean isJavaIdentifierPart(int);
@@ -65,16 +68,16 @@ package android.icu.lang {
     method public static boolean isLegal(String);
     method public static boolean isLetter(int);
     method public static boolean isLetterOrDigit(int);
-    method public static boolean isLowSurrogate(int);
     method public static boolean isLowSurrogate(char);
+    method public static boolean isLowSurrogate(int);
     method public static boolean isLowerCase(int);
     method public static boolean isMirrored(int);
     method public static boolean isPrintable(int);
     method public static boolean isSpaceChar(int);
     method public static boolean isSupplementary(int);
     method public static boolean isSupplementaryCodePoint(int);
-    method public static boolean isSurrogatePair(int, int);
     method public static boolean isSurrogatePair(char, char);
+    method public static boolean isSurrogatePair(int, int);
     method public static boolean isTitleCase(int);
     method public static boolean isUAlphabetic(int);
     method public static boolean isULowercase(int);
@@ -85,27 +88,27 @@ package android.icu.lang {
     method public static boolean isUpperCase(int);
     method public static boolean isValidCodePoint(int);
     method public static boolean isWhitespace(int);
-    method public static int offsetByCodePoints(CharSequence, int, int);
     method public static int offsetByCodePoints(char[], int, int, int, int);
-    method public static int toChars(int, char[], int);
+    method public static int offsetByCodePoints(CharSequence, int, int);
     method public static char[] toChars(int);
-    method public static int toCodePoint(int, int);
+    method public static int toChars(int, char[], int);
     method public static int toCodePoint(char, char);
+    method public static int toCodePoint(int, int);
+    method public static String toLowerCase(android.icu.util.ULocale, String);
     method public static int toLowerCase(int);
     method public static String toLowerCase(String);
     method public static String toLowerCase(java.util.Locale, String);
-    method public static String toLowerCase(android.icu.util.ULocale, String);
     method public static String toString(int);
+    method public static String toTitleCase(android.icu.util.ULocale, String, android.icu.text.BreakIterator);
+    method public static String toTitleCase(android.icu.util.ULocale, String, android.icu.text.BreakIterator, int);
     method public static int toTitleCase(int);
     method public static String toTitleCase(String, android.icu.text.BreakIterator);
     method public static String toTitleCase(java.util.Locale, String, android.icu.text.BreakIterator);
-    method public static String toTitleCase(android.icu.util.ULocale, String, android.icu.text.BreakIterator);
-    method public static String toTitleCase(android.icu.util.ULocale, String, android.icu.text.BreakIterator, int);
     method public static String toTitleCase(java.util.Locale, String, android.icu.text.BreakIterator, int);
+    method public static String toUpperCase(android.icu.util.ULocale, String);
     method public static int toUpperCase(int);
     method public static String toUpperCase(String);
     method public static String toUpperCase(java.util.Locale, String);
-    method public static String toUpperCase(android.icu.util.ULocale, String);
     field public static final int FOLD_CASE_DEFAULT = 0; // 0x0
     field public static final int FOLD_CASE_EXCLUDE_SPECIAL_I = 1; // 0x1
     field public static final int MAX_CODE_POINT = 1114111; // 0x10ffff
@@ -192,6 +195,21 @@ package android.icu.lang {
     field public static final int NOT_APPLICABLE = 0; // 0x0
     field public static final int TRAILING_JAMO = 3; // 0x3
     field public static final int VOWEL_JAMO = 2; // 0x2
+  }
+
+  @FlaggedApi("com.android.icu.icu_26q2_api") public enum UCharacter.IdentifierType {
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType DEFAULT_IGNORABLE;
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType DEPRECATED;
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType EXCLUSION;
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType INCLUSION;
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType LIMITED_USE;
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType NOT_CHARACTER;
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType NOT_NFKC;
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType NOT_XID;
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType OBSOLETE;
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType RECOMMENDED;
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType TECHNICAL;
+    enum_constant public static final android.icu.lang.UCharacter.IdentifierType UNCOMMON_USE;
   }
 
   public static interface UCharacter.IndicPositionalCategory {
@@ -350,6 +368,7 @@ package android.icu.lang {
     field public static final int TEH_MARBUTA = 42; // 0x2a
     field public static final int TEH_MARBUTA_GOAL = 14; // 0xe
     field public static final int TETH = 43; // 0x2b
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int THIN_NOON = 105; // 0x69
     field public static final int THIN_YEH = 102; // 0x66
     field public static final int VERTICAL_TAIL = 103; // 0x67
     field public static final int WAW = 44; // 0x2c
@@ -415,6 +434,7 @@ package android.icu.lang {
     field public static final int REGIONAL_INDICATOR = 39; // 0x27
     field public static final int SPACE = 26; // 0x1a
     field public static final int SURROGATE = 25; // 0x19
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int UNAMBIGUOUS_HYPHEN = 48; // 0x30
     field public static final int UNKNOWN = 0; // 0x0
     field public static final int VIRAMA = 47; // 0x2f
     field public static final int VIRAMA_FINAL = 46; // 0x2e
@@ -448,7 +468,7 @@ package android.icu.lang {
     field public static final int UPPER = 10; // 0xa
   }
 
-  public static final class UCharacter.UnicodeBlock extends java.lang.Character.Subset {
+  public static final class UCharacter.UnicodeBlock extends Character.Subset {
     method public static android.icu.lang.UCharacter.UnicodeBlock forName(String);
     method public int getID();
     method public static android.icu.lang.UCharacter.UnicodeBlock getInstance(int);
@@ -507,6 +527,8 @@ package android.icu.lang {
     field public static final int BATAK_ID = 199; // 0xc7
     field public static final android.icu.lang.UCharacter.UnicodeBlock BENGALI;
     field public static final int BENGALI_ID = 16; // 0x10
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock BERIA_ERFE;
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int BERIA_ERFE_ID = 339; // 0x153
     field public static final android.icu.lang.UCharacter.UnicodeBlock BHAIKSUKI;
     field public static final int BHAIKSUKI_ID = 264; // 0x108
     field public static final android.icu.lang.UCharacter.UnicodeBlock BLOCK_ELEMENTS;
@@ -576,6 +598,8 @@ package android.icu.lang {
     field public static final int CJK_UNIFIED_IDEOGRAPHS_EXTENSION_H_ID = 322; // 0x142
     field public static final android.icu.lang.UCharacter.UnicodeBlock CJK_UNIFIED_IDEOGRAPHS_EXTENSION_I;
     field public static final int CJK_UNIFIED_IDEOGRAPHS_EXTENSION_I_ID = 328; // 0x148
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock CJK_UNIFIED_IDEOGRAPHS_EXTENSION_J;
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int CJK_UNIFIED_IDEOGRAPHS_EXTENSION_J_ID = 340; // 0x154
     field public static final int CJK_UNIFIED_IDEOGRAPHS_ID = 71; // 0x47
     field public static final android.icu.lang.UCharacter.UnicodeBlock COMBINING_DIACRITICAL_MARKS;
     field public static final android.icu.lang.UCharacter.UnicodeBlock COMBINING_DIACRITICAL_MARKS_EXTENDED;
@@ -875,6 +899,8 @@ package android.icu.lang {
     field public static final android.icu.lang.UCharacter.UnicodeBlock MISCELLANEOUS_SYMBOLS_AND_PICTOGRAPHS;
     field public static final int MISCELLANEOUS_SYMBOLS_AND_PICTOGRAPHS_ID = 205; // 0xcd
     field public static final int MISCELLANEOUS_SYMBOLS_ID = 55; // 0x37
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock MISCELLANEOUS_SYMBOLS_SUPPLEMENT;
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int MISCELLANEOUS_SYMBOLS_SUPPLEMENT_ID = 341; // 0x155
     field public static final android.icu.lang.UCharacter.UnicodeBlock MISCELLANEOUS_TECHNICAL;
     field public static final int MISCELLANEOUS_TECHNICAL_ID = 48; // 0x30
     field public static final android.icu.lang.UCharacter.UnicodeBlock MODI;
@@ -990,12 +1016,16 @@ package android.icu.lang {
     field public static final int SAURASHTRA_ID = 161; // 0xa1
     field public static final android.icu.lang.UCharacter.UnicodeBlock SHARADA;
     field public static final int SHARADA_ID = 217; // 0xd9
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock SHARADA_SUPPLEMENT;
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int SHARADA_SUPPLEMENT_ID = 342; // 0x156
     field public static final android.icu.lang.UCharacter.UnicodeBlock SHAVIAN;
     field public static final int SHAVIAN_ID = 121; // 0x79
     field public static final android.icu.lang.UCharacter.UnicodeBlock SHORTHAND_FORMAT_CONTROLS;
     field public static final int SHORTHAND_FORMAT_CONTROLS_ID = 247; // 0xf7
     field public static final android.icu.lang.UCharacter.UnicodeBlock SIDDHAM;
     field public static final int SIDDHAM_ID = 248; // 0xf8
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock SIDETIC;
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int SIDETIC_ID = 343; // 0x157
     field public static final android.icu.lang.UCharacter.UnicodeBlock SINHALA;
     field public static final android.icu.lang.UCharacter.UnicodeBlock SINHALA_ARCHAIC_NUMBERS;
     field public static final int SINHALA_ARCHAIC_NUMBERS_ID = 249; // 0xf9
@@ -1066,6 +1096,8 @@ package android.icu.lang {
     field public static final int TAI_VIET_ID = 183; // 0xb7
     field public static final android.icu.lang.UCharacter.UnicodeBlock TAI_XUAN_JING_SYMBOLS;
     field public static final int TAI_XUAN_JING_SYMBOLS_ID = 124; // 0x7c
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock TAI_YO;
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int TAI_YO_ID = 344; // 0x158
     field public static final android.icu.lang.UCharacter.UnicodeBlock TAKRI;
     field public static final int TAKRI_ID = 220; // 0xdc
     field public static final android.icu.lang.UCharacter.UnicodeBlock TAMIL;
@@ -1077,6 +1109,8 @@ package android.icu.lang {
     field public static final android.icu.lang.UCharacter.UnicodeBlock TANGUT;
     field public static final android.icu.lang.UCharacter.UnicodeBlock TANGUT_COMPONENTS;
     field public static final int TANGUT_COMPONENTS_ID = 273; // 0x111
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock TANGUT_COMPONENTS_SUPPLEMENT;
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int TANGUT_COMPONENTS_SUPPLEMENT_ID = 345; // 0x159
     field public static final int TANGUT_ID = 272; // 0x110
     field public static final android.icu.lang.UCharacter.UnicodeBlock TANGUT_SUPPLEMENT;
     field public static final int TANGUT_SUPPLEMENT_ID = 307; // 0x133
@@ -1094,6 +1128,8 @@ package android.icu.lang {
     field public static final int TIRHUTA_ID = 251; // 0xfb
     field @FlaggedApi("com.android.icu.icu_25q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock TODHRI;
     field @FlaggedApi("com.android.icu.icu_25q2_api") public static final int TODHRI_ID = 337; // 0x151
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock TOLONG_SIKI;
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int TOLONG_SIKI_ID = 346; // 0x15a
     field public static final android.icu.lang.UCharacter.UnicodeBlock TOTO;
     field public static final int TOTO_ID = 317; // 0x13d
     field public static final android.icu.lang.UCharacter.UnicodeBlock TRANSPORT_AND_MAP_SYMBOLS;
@@ -1313,6 +1349,8 @@ package android.icu.lang {
     field public static final int HANGUL_SYLLABLE_TYPE = 4107; // 0x100b
     field public static final int HEX_DIGIT = 13; // 0xd
     field public static final int HYPHEN = 14; // 0xe
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int IDENTIFIER_STATUS = 4121; // 0x1019
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int IDENTIFIER_TYPE = 28673; // 0x7001
     field public static final int IDEOGRAPHIC = 17; // 0x11
     field public static final int IDS_BINARY_OPERATOR = 18; // 0x12
     field public static final int IDS_TRINARY_OPERATOR = 19; // 0x13
@@ -1321,6 +1359,7 @@ package android.icu.lang {
     field @FlaggedApi("com.android.icu.icu_25q2_api") public static final int ID_COMPAT_MATH_START = 73; // 0x49
     field public static final int ID_CONTINUE = 15; // 0xf
     field public static final int ID_START = 16; // 0x10
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int INDIC_CONJUNCT_BREAK = 4122; // 0x101a
     field public static final int INDIC_POSITIONAL_CATEGORY = 4118; // 0x1016
     field public static final int INDIC_SYLLABIC_CATEGORY = 4119; // 0x1017
     field public static final int INT_START = 4096; // 0x1000
@@ -1334,6 +1373,7 @@ package android.icu.lang {
     field public static final int LOWERCASE_MAPPING = 16388; // 0x4004
     field public static final int MASK_START = 8192; // 0x2000
     field public static final int MATH = 23; // 0x17
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int MODIFIER_COMBINING_MARK = 75; // 0x4b
     field public static final int NAME = 16389; // 0x4005
     field public static final int NFC_INERT = 39; // 0x27
     field public static final int NFC_QUICK_CHECK = 4110; // 0x100e
@@ -1395,9 +1435,9 @@ package android.icu.lang {
 
   public final class UScript {
     method public static boolean breaksBetweenLetters(int);
-    method public static int[] getCode(java.util.Locale);
     method public static int[] getCode(android.icu.util.ULocale);
     method public static int[] getCode(String);
+    method public static int[] getCode(java.util.Locale);
     method public static int getCodeFromName(String);
     method public static String getName(int);
     method public static String getSampleString(int);
@@ -1421,6 +1461,7 @@ package android.icu.lang {
     field public static final int BASSA_VAH = 134; // 0x86
     field public static final int BATAK = 63; // 0x3f
     field public static final int BENGALI = 4; // 0x4
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int BERIA_ERFE = 208; // 0xd0
     field public static final int BHAIKSUKI = 168; // 0xa8
     field public static final int BLISSYMBOLS = 64; // 0x40
     field public static final int BOOK_PAHLAVI = 124; // 0x7c
@@ -1576,6 +1617,7 @@ package android.icu.lang {
     field public static final int SHARADA = 151; // 0x97
     field public static final int SHAVIAN = 51; // 0x33
     field public static final int SIDDHAM = 166; // 0xa6
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int SIDETIC = 209; // 0xd1
     field public static final int SIGN_WRITING = 112; // 0x70
     field public static final int SIMPLIFIED_HAN = 73; // 0x49
     field public static final int SINDHI = 145; // 0x91
@@ -1593,6 +1635,7 @@ package android.icu.lang {
     field public static final int TAGBANWA = 45; // 0x2d
     field public static final int TAI_LE = 52; // 0x34
     field public static final int TAI_VIET = 127; // 0x7f
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int TAI_YO = 210; // 0xd2
     field public static final int TAKRI = 153; // 0x99
     field public static final int TAMIL = 35; // 0x23
     field public static final int TANGSA = 195; // 0xc3
@@ -1605,8 +1648,10 @@ package android.icu.lang {
     field public static final int TIFINAGH = 60; // 0x3c
     field public static final int TIRHUTA = 158; // 0x9e
     field @FlaggedApi("com.android.icu.icu_25q2_api") public static final int TODHRI = 206; // 0xce
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int TOLONG_SIKI = 211; // 0xd3
     field public static final int TOTO = 196; // 0xc4
     field public static final int TRADITIONAL_HAN = 74; // 0x4a
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final int TRADITIONAL_HAN_WITH_LATIN = 212; // 0xd4
     field @FlaggedApi("com.android.icu.icu_25q2_api") public static final int TULU_TIGALARI = 207; // 0xcf
     field public static final int UCAS = 40; // 0x28
     field public static final int UGARITIC = 53; // 0x35
@@ -1637,16 +1682,16 @@ package android.icu.lang {
 
 package android.icu.math {
 
-  public class BigDecimal extends java.lang.Number implements java.lang.Comparable<android.icu.math.BigDecimal> java.io.Serializable {
-    ctor public BigDecimal(java.math.BigDecimal);
-    ctor public BigDecimal(java.math.BigInteger);
-    ctor public BigDecimal(java.math.BigInteger, int);
+  public class BigDecimal extends Number implements Comparable<android.icu.math.BigDecimal> java.io.Serializable {
     ctor public BigDecimal(char[]);
     ctor public BigDecimal(char[], int, int);
     ctor public BigDecimal(double);
     ctor public BigDecimal(int);
-    ctor public BigDecimal(long);
     ctor public BigDecimal(String);
+    ctor public BigDecimal(java.math.BigDecimal);
+    ctor public BigDecimal(java.math.BigInteger);
+    ctor public BigDecimal(java.math.BigInteger, int);
+    ctor public BigDecimal(long);
     method public android.icu.math.BigDecimal abs();
     method public android.icu.math.BigDecimal abs(android.icu.math.MathContext);
     method public android.icu.math.BigDecimal add(android.icu.math.BigDecimal);
@@ -1655,9 +1700,9 @@ package android.icu.math {
     method public int compareTo(android.icu.math.BigDecimal);
     method public int compareTo(android.icu.math.BigDecimal, android.icu.math.MathContext);
     method public android.icu.math.BigDecimal divide(android.icu.math.BigDecimal);
+    method public android.icu.math.BigDecimal divide(android.icu.math.BigDecimal, android.icu.math.MathContext);
     method public android.icu.math.BigDecimal divide(android.icu.math.BigDecimal, int);
     method public android.icu.math.BigDecimal divide(android.icu.math.BigDecimal, int, int);
-    method public android.icu.math.BigDecimal divide(android.icu.math.BigDecimal, android.icu.math.MathContext);
     method public android.icu.math.BigDecimal divideInteger(android.icu.math.BigDecimal);
     method public android.icu.math.BigDecimal divideInteger(android.icu.math.BigDecimal, android.icu.math.MathContext);
     method public double doubleValue();
@@ -1747,7 +1792,7 @@ package android.icu.number {
   }
 
   public class FormattedNumber implements android.icu.text.FormattedValue {
-    method public <A extends java.lang.Appendable> A appendTo(A);
+    method public <A extends Appendable> A appendTo(A);
     method public char charAt(int);
     method public android.icu.text.DisplayOptions.NounClass getNounClass();
     method public android.icu.util.MeasureUnit getOutputUnit();
@@ -1760,7 +1805,7 @@ package android.icu.number {
   }
 
   public class FormattedNumberRange implements android.icu.text.FormattedValue {
-    method public <A extends java.lang.Appendable> A appendTo(A);
+    method public <A extends Appendable> A appendTo(A);
     method public char charAt(int);
     method public java.math.BigDecimal getFirstBigDecimal();
     method public android.icu.number.NumberRangeFormatter.RangeIdentityResult getIdentityResult();
@@ -1784,17 +1829,17 @@ package android.icu.number {
   }
 
   public class LocalizedNumberFormatter extends android.icu.number.NumberFormatterSettings<android.icu.number.LocalizedNumberFormatter> {
-    method public android.icu.number.FormattedNumber format(long);
+    method public android.icu.number.FormattedNumber format(android.icu.util.Measure);
     method public android.icu.number.FormattedNumber format(double);
     method public android.icu.number.FormattedNumber format(Number);
-    method public android.icu.number.FormattedNumber format(android.icu.util.Measure);
+    method public android.icu.number.FormattedNumber format(long);
     method public java.text.Format toFormat();
     method @FlaggedApi("com.android.icu.icu_25q2_api") public android.icu.number.UnlocalizedNumberFormatter withoutLocale();
   }
 
   public class LocalizedNumberRangeFormatter extends android.icu.number.NumberRangeFormatterSettings<android.icu.number.LocalizedNumberRangeFormatter> {
-    method public android.icu.number.FormattedNumberRange formatRange(int, int);
     method public android.icu.number.FormattedNumberRange formatRange(double, double);
+    method public android.icu.number.FormattedNumberRange formatRange(int, int);
     method public android.icu.number.FormattedNumberRange formatRange(Number, Number);
     method @FlaggedApi("com.android.icu.icu_25q2_api") public android.icu.number.UnlocalizedNumberRangeFormatter withoutLocale();
   }
@@ -1808,9 +1853,10 @@ package android.icu.number {
   }
 
   public final class NumberFormatter {
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public static android.icu.number.UnlocalizedNumberFormatter forSkeleton(String);
     method public static android.icu.number.UnlocalizedNumberFormatter with();
-    method public static android.icu.number.LocalizedNumberFormatter withLocale(java.util.Locale);
     method public static android.icu.number.LocalizedNumberFormatter withLocale(android.icu.util.ULocale);
+    method public static android.icu.number.LocalizedNumberFormatter withLocale(java.util.Locale);
   }
 
   public enum NumberFormatter.DecimalSeparatorDisplay {
@@ -1871,6 +1917,7 @@ package android.icu.number {
     method public T sign(android.icu.number.NumberFormatter.SignDisplay);
     method public T symbols(android.icu.text.DecimalFormatSymbols);
     method public T symbols(android.icu.text.NumberingSystem);
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public String toSkeleton();
     method public T unit(android.icu.util.MeasureUnit);
     method public T unitWidth(android.icu.number.NumberFormatter.UnitWidth);
     method public T usage(String);
@@ -1878,8 +1925,8 @@ package android.icu.number {
 
   public abstract class NumberRangeFormatter {
     method public static android.icu.number.UnlocalizedNumberRangeFormatter with();
-    method public static android.icu.number.LocalizedNumberRangeFormatter withLocale(java.util.Locale);
     method public static android.icu.number.LocalizedNumberRangeFormatter withLocale(android.icu.util.ULocale);
+    method public static android.icu.number.LocalizedNumberRangeFormatter withLocale(java.util.Locale);
   }
 
   public enum NumberRangeFormatter.RangeCollapse {
@@ -1942,24 +1989,29 @@ package android.icu.number {
   public class SimpleNotation extends android.icu.number.Notation {
   }
 
+  @FlaggedApi("com.android.icu.icu_26q2_api") public class SkeletonSyntaxException extends IllegalArgumentException {
+    ctor public SkeletonSyntaxException(String, CharSequence);
+    ctor public SkeletonSyntaxException(String, CharSequence, Throwable);
+  }
+
   public class UnlocalizedNumberFormatter extends android.icu.number.NumberFormatterSettings<android.icu.number.UnlocalizedNumberFormatter> {
-    method public android.icu.number.LocalizedNumberFormatter locale(java.util.Locale);
     method public android.icu.number.LocalizedNumberFormatter locale(android.icu.util.ULocale);
+    method public android.icu.number.LocalizedNumberFormatter locale(java.util.Locale);
   }
 
   public class UnlocalizedNumberRangeFormatter extends android.icu.number.NumberRangeFormatterSettings<android.icu.number.UnlocalizedNumberRangeFormatter> {
-    method public android.icu.number.LocalizedNumberRangeFormatter locale(java.util.Locale);
     method public android.icu.number.LocalizedNumberRangeFormatter locale(android.icu.util.ULocale);
+    method public android.icu.number.LocalizedNumberRangeFormatter locale(java.util.Locale);
   }
 
 }
 
 package android.icu.text {
 
-  public final class AlphabeticIndex<V> implements java.lang.Iterable<android.icu.text.AlphabeticIndex.Bucket<V>> {
+  public final class AlphabeticIndex<V> implements Iterable<android.icu.text.AlphabeticIndex.Bucket<V>> {
+    ctor public AlphabeticIndex(android.icu.text.RuleBasedCollator);
     ctor public AlphabeticIndex(android.icu.util.ULocale);
     ctor public AlphabeticIndex(java.util.Locale);
-    ctor public AlphabeticIndex(android.icu.text.RuleBasedCollator);
     method public android.icu.text.AlphabeticIndex<V> addLabels(android.icu.text.UnicodeSet);
     method public android.icu.text.AlphabeticIndex<V> addLabels(android.icu.util.ULocale...);
     method public android.icu.text.AlphabeticIndex<V> addLabels(java.util.Locale...);
@@ -1968,7 +2020,7 @@ package android.icu.text {
     method public android.icu.text.AlphabeticIndex<V> clearRecords();
     method public int getBucketCount();
     method public int getBucketIndex(CharSequence);
-    method public java.util.List<java.lang.String> getBucketLabels();
+    method public java.util.List<String> getBucketLabels();
     method public android.icu.text.RuleBasedCollator getCollator();
     method public String getInflowLabel();
     method public int getMaxLabelCount();
@@ -1982,7 +2034,7 @@ package android.icu.text {
     method public android.icu.text.AlphabeticIndex<V> setUnderflowLabel(String);
   }
 
-  public static class AlphabeticIndex.Bucket<V> implements java.lang.Iterable<android.icu.text.AlphabeticIndex.Record<V>> {
+  public static class AlphabeticIndex.Bucket<V> implements Iterable<android.icu.text.AlphabeticIndex.Record<V>> {
     method public String getLabel();
     method public android.icu.text.AlphabeticIndex.Bucket.LabelType getLabelType();
     method public java.util.Iterator<android.icu.text.AlphabeticIndex.Record<V>> iterator();
@@ -1996,7 +2048,7 @@ package android.icu.text {
     enum_constant public static final android.icu.text.AlphabeticIndex.Bucket.LabelType UNDERFLOW;
   }
 
-  public static final class AlphabeticIndex.ImmutableIndex<V> implements java.lang.Iterable<android.icu.text.AlphabeticIndex.Bucket<V>> {
+  public static final class AlphabeticIndex.ImmutableIndex<V> implements Iterable<android.icu.text.AlphabeticIndex.Bucket<V>> {
     method public android.icu.text.AlphabeticIndex.Bucket<V> getBucket(int);
     method public int getBucketCount();
     method public int getBucketIndex(CharSequence);
@@ -2010,10 +2062,10 @@ package android.icu.text {
 
   public class Bidi {
     ctor public Bidi();
+    ctor public Bidi(char[], int, byte[], int, int, int);
     ctor public Bidi(int, int);
     ctor public Bidi(String, int);
     ctor public Bidi(java.text.AttributedCharacterIterator);
-    ctor public Bidi(char[], int, byte[], int, int, int);
     method public boolean baseIsLeftToRight();
     method public int countParagraphs();
     method public int countRuns();
@@ -2061,8 +2113,8 @@ package android.icu.text {
     method public void setCustomClassifier(android.icu.text.BidiClassifier);
     method public void setInverse(boolean);
     method public android.icu.text.Bidi setLine(int, int);
-    method public void setPara(String, byte, byte[]);
     method public void setPara(char[], byte, byte[]);
+    method public void setPara(String, byte, byte[]);
     method public void setPara(java.text.AttributedCharacterIterator);
     method public void setReorderingMode(int);
     method public void setReorderingOptions(int);
@@ -2116,7 +2168,7 @@ package android.icu.text {
     method public boolean isOddRun();
   }
 
-  public abstract class BreakIterator implements java.lang.Cloneable {
+  public abstract class BreakIterator implements Cloneable {
     ctor protected BreakIterator();
     method public Object clone();
     method public abstract int current();
@@ -2124,31 +2176,31 @@ package android.icu.text {
     method public abstract int following(int);
     method public static java.util.Locale[] getAvailableLocales();
     method public static android.icu.text.BreakIterator getCharacterInstance();
-    method public static android.icu.text.BreakIterator getCharacterInstance(java.util.Locale);
     method public static android.icu.text.BreakIterator getCharacterInstance(android.icu.util.ULocale);
+    method public static android.icu.text.BreakIterator getCharacterInstance(java.util.Locale);
     method public static android.icu.text.BreakIterator getLineInstance();
-    method public static android.icu.text.BreakIterator getLineInstance(java.util.Locale);
     method public static android.icu.text.BreakIterator getLineInstance(android.icu.util.ULocale);
+    method public static android.icu.text.BreakIterator getLineInstance(java.util.Locale);
     method public int getRuleStatus();
     method public int getRuleStatusVec(int[]);
     method public static android.icu.text.BreakIterator getSentenceInstance();
-    method public static android.icu.text.BreakIterator getSentenceInstance(java.util.Locale);
     method public static android.icu.text.BreakIterator getSentenceInstance(android.icu.util.ULocale);
+    method public static android.icu.text.BreakIterator getSentenceInstance(java.util.Locale);
     method public abstract java.text.CharacterIterator getText();
     method @Deprecated public static android.icu.text.BreakIterator getTitleInstance();
-    method @Deprecated public static android.icu.text.BreakIterator getTitleInstance(java.util.Locale);
     method @Deprecated public static android.icu.text.BreakIterator getTitleInstance(android.icu.util.ULocale);
+    method @Deprecated public static android.icu.text.BreakIterator getTitleInstance(java.util.Locale);
     method public static android.icu.text.BreakIterator getWordInstance();
-    method public static android.icu.text.BreakIterator getWordInstance(java.util.Locale);
     method public static android.icu.text.BreakIterator getWordInstance(android.icu.util.ULocale);
+    method public static android.icu.text.BreakIterator getWordInstance(java.util.Locale);
     method public boolean isBoundary(int);
     method public abstract int last();
-    method public abstract int next(int);
     method public abstract int next();
+    method public abstract int next(int);
     method public int preceding(int);
     method public abstract int previous();
-    method public void setText(String);
     method public void setText(CharSequence);
+    method public void setText(String);
     method public abstract void setText(java.text.CharacterIterator);
     field public static final int DONE = -1; // 0xffffffff
     field public static final int KIND_CHARACTER = 0; // 0x0
@@ -2178,21 +2230,21 @@ package android.icu.text {
 
   public static final class CaseMap.Fold extends android.icu.text.CaseMap {
     method public String apply(CharSequence);
-    method public <A extends java.lang.Appendable> A apply(CharSequence, A, android.icu.text.Edits);
+    method public <A extends Appendable> A apply(CharSequence, A, android.icu.text.Edits);
     method public android.icu.text.CaseMap.Fold omitUnchangedText();
     method public android.icu.text.CaseMap.Fold turkic();
   }
 
   public static final class CaseMap.Lower extends android.icu.text.CaseMap {
     method public String apply(java.util.Locale, CharSequence);
-    method public <A extends java.lang.Appendable> A apply(java.util.Locale, CharSequence, A, android.icu.text.Edits);
+    method public <A extends Appendable> A apply(java.util.Locale, CharSequence, A, android.icu.text.Edits);
     method public android.icu.text.CaseMap.Lower omitUnchangedText();
   }
 
   public static final class CaseMap.Title extends android.icu.text.CaseMap {
     method public android.icu.text.CaseMap.Title adjustToCased();
     method public String apply(java.util.Locale, android.icu.text.BreakIterator, CharSequence);
-    method public <A extends java.lang.Appendable> A apply(java.util.Locale, android.icu.text.BreakIterator, CharSequence, A, android.icu.text.Edits);
+    method public <A extends Appendable> A apply(java.util.Locale, android.icu.text.BreakIterator, CharSequence, A, android.icu.text.Edits);
     method public android.icu.text.CaseMap.Title noBreakAdjustment();
     method public android.icu.text.CaseMap.Title noLowercase();
     method public android.icu.text.CaseMap.Title omitUnchangedText();
@@ -2202,7 +2254,7 @@ package android.icu.text {
 
   public static final class CaseMap.Upper extends android.icu.text.CaseMap {
     method public String apply(java.util.Locale, CharSequence);
-    method public <A extends java.lang.Appendable> A apply(java.util.Locale, CharSequence, A, android.icu.text.Edits);
+    method public <A extends Appendable> A apply(java.util.Locale, CharSequence, A, android.icu.text.Edits);
     method public android.icu.text.CaseMap.Upper omitUnchangedText();
   }
 
@@ -2215,15 +2267,15 @@ package android.icu.text {
     method public void reset();
     method public static int secondaryOrder(int);
     method public void setOffset(int);
-    method public void setText(String);
     method public void setText(android.icu.text.UCharacterIterator);
+    method public void setText(String);
     method public void setText(java.text.CharacterIterator);
     method public static int tertiaryOrder(int);
     field public static final int IGNORABLE = 0; // 0x0
     field public static final int NULLORDER = -1; // 0xffffffff
   }
 
-  public final class CollationKey implements java.lang.Comparable<android.icu.text.CollationKey> {
+  public final class CollationKey implements Comparable<android.icu.text.CollationKey> {
     ctor public CollationKey(String, byte[]);
     method public int compareTo(android.icu.text.CollationKey);
     method public boolean equals(android.icu.text.CollationKey);
@@ -2239,12 +2291,12 @@ package android.icu.text {
     field public static final int UPPER_LONG = 2; // 0x2
   }
 
-  public abstract class Collator implements java.lang.Cloneable java.util.Comparator<java.lang.Object> android.icu.util.Freezable<android.icu.text.Collator> {
+  public abstract class Collator implements Cloneable java.util.Comparator<Object> android.icu.util.Freezable<android.icu.text.Collator> {
     ctor protected Collator();
-    method public Object clone() throws java.lang.CloneNotSupportedException;
+    method public Object clone() throws CloneNotSupportedException;
     method public android.icu.text.Collator cloneAsThawed();
-    method public abstract int compare(String, String);
     method public int compare(Object, Object);
+    method public abstract int compare(String, String);
     method public boolean equals(Object);
     method public boolean equals(String, String);
     method public android.icu.text.Collator freeze();
@@ -2252,13 +2304,13 @@ package android.icu.text {
     method public static final android.icu.util.ULocale[] getAvailableULocales();
     method public abstract android.icu.text.CollationKey getCollationKey(String);
     method public int getDecomposition();
-    method public static String getDisplayName(java.util.Locale, java.util.Locale);
+    method public static String getDisplayName(android.icu.util.ULocale);
     method public static String getDisplayName(android.icu.util.ULocale, android.icu.util.ULocale);
     method public static String getDisplayName(java.util.Locale);
-    method public static String getDisplayName(android.icu.util.ULocale);
+    method public static String getDisplayName(java.util.Locale, java.util.Locale);
     method public static int[] getEquivalentReorderCodes(int);
-    method public static final android.icu.util.ULocale getFunctionalEquivalent(String, android.icu.util.ULocale, boolean[]);
     method public static final android.icu.util.ULocale getFunctionalEquivalent(String, android.icu.util.ULocale);
+    method public static final android.icu.util.ULocale getFunctionalEquivalent(String, android.icu.util.ULocale, boolean[]);
     method public static final android.icu.text.Collator getInstance();
     method public static final android.icu.text.Collator getInstance(android.icu.util.ULocale);
     method public static final android.icu.text.Collator getInstance(java.util.Locale);
@@ -2324,15 +2376,15 @@ package android.icu.text {
     method public void setState(java.text.Format.Field, Object, int, int);
   }
 
-  public class CurrencyPluralInfo implements java.lang.Cloneable java.io.Serializable {
+  public class CurrencyPluralInfo implements Cloneable java.io.Serializable {
     ctor public CurrencyPluralInfo();
-    ctor public CurrencyPluralInfo(java.util.Locale);
     ctor public CurrencyPluralInfo(android.icu.util.ULocale);
+    ctor public CurrencyPluralInfo(java.util.Locale);
     method public Object clone();
     method public String getCurrencyPluralPattern(String);
     method public static android.icu.text.CurrencyPluralInfo getInstance();
-    method public static android.icu.text.CurrencyPluralInfo getInstance(java.util.Locale);
     method public static android.icu.text.CurrencyPluralInfo getInstance(android.icu.util.ULocale);
+    method public static android.icu.text.CurrencyPluralInfo getInstance(java.util.Locale);
     method public android.icu.util.ULocale getLocale();
     method public android.icu.text.PluralRules getPluralRules();
     method public void setCurrencyPluralPattern(String, String);
@@ -2342,50 +2394,52 @@ package android.icu.text {
 
   public abstract class DateFormat extends android.icu.text.UFormat {
     ctor protected DateFormat();
-    method public final StringBuffer format(Object, StringBuffer, java.text.FieldPosition);
     method public abstract StringBuffer format(android.icu.util.Calendar, StringBuffer, java.text.FieldPosition);
-    method public StringBuffer format(java.util.Date, StringBuffer, java.text.FieldPosition);
+    method public final StringBuffer format(Object, StringBuffer, java.text.FieldPosition);
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public final String format(java.time.temporal.Temporal);
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public StringBuffer format(java.time.temporal.Temporal, StringBuffer, java.text.FieldPosition);
     method public final String format(java.util.Date);
+    method public StringBuffer format(java.util.Date, StringBuffer, java.text.FieldPosition);
     method public static java.util.Locale[] getAvailableLocales();
     method public boolean getBooleanAttribute(android.icu.text.DateFormat.BooleanAttribute);
     method public android.icu.util.Calendar getCalendar();
     method public android.icu.text.DisplayContext getContext(android.icu.text.DisplayContext.Type);
     method public static final android.icu.text.DateFormat getDateInstance();
-    method public static final android.icu.text.DateFormat getDateInstance(int);
-    method public static final android.icu.text.DateFormat getDateInstance(int, java.util.Locale);
-    method public static final android.icu.text.DateFormat getDateInstance(int, android.icu.util.ULocale);
-    method public static final android.icu.text.DateFormat getDateInstance(android.icu.util.Calendar, int, java.util.Locale);
-    method public static final android.icu.text.DateFormat getDateInstance(android.icu.util.Calendar, int, android.icu.util.ULocale);
     method public static final android.icu.text.DateFormat getDateInstance(android.icu.util.Calendar, int);
+    method public static final android.icu.text.DateFormat getDateInstance(android.icu.util.Calendar, int, android.icu.util.ULocale);
+    method public static final android.icu.text.DateFormat getDateInstance(android.icu.util.Calendar, int, java.util.Locale);
+    method public static final android.icu.text.DateFormat getDateInstance(int);
+    method public static final android.icu.text.DateFormat getDateInstance(int, android.icu.util.ULocale);
+    method public static final android.icu.text.DateFormat getDateInstance(int, java.util.Locale);
     method public static final android.icu.text.DateFormat getDateTimeInstance();
-    method public static final android.icu.text.DateFormat getDateTimeInstance(int, int);
-    method public static final android.icu.text.DateFormat getDateTimeInstance(int, int, java.util.Locale);
-    method public static final android.icu.text.DateFormat getDateTimeInstance(int, int, android.icu.util.ULocale);
-    method public static final android.icu.text.DateFormat getDateTimeInstance(android.icu.util.Calendar, int, int, java.util.Locale);
-    method public static final android.icu.text.DateFormat getDateTimeInstance(android.icu.util.Calendar, int, int, android.icu.util.ULocale);
     method public static final android.icu.text.DateFormat getDateTimeInstance(android.icu.util.Calendar, int, int);
+    method public static final android.icu.text.DateFormat getDateTimeInstance(android.icu.util.Calendar, int, int, android.icu.util.ULocale);
+    method public static final android.icu.text.DateFormat getDateTimeInstance(android.icu.util.Calendar, int, int, java.util.Locale);
+    method public static final android.icu.text.DateFormat getDateTimeInstance(int, int);
+    method public static final android.icu.text.DateFormat getDateTimeInstance(int, int, android.icu.util.ULocale);
+    method public static final android.icu.text.DateFormat getDateTimeInstance(int, int, java.util.Locale);
     method public static final android.icu.text.DateFormat getInstance();
-    method public static final android.icu.text.DateFormat getInstance(android.icu.util.Calendar, java.util.Locale);
-    method public static final android.icu.text.DateFormat getInstance(android.icu.util.Calendar, android.icu.util.ULocale);
     method public static final android.icu.text.DateFormat getInstance(android.icu.util.Calendar);
-    method public static final android.icu.text.DateFormat getInstanceForSkeleton(String);
-    method public static final android.icu.text.DateFormat getInstanceForSkeleton(String, java.util.Locale);
-    method public static final android.icu.text.DateFormat getInstanceForSkeleton(String, android.icu.util.ULocale);
-    method public static final android.icu.text.DateFormat getInstanceForSkeleton(android.icu.util.Calendar, String, java.util.Locale);
+    method public static final android.icu.text.DateFormat getInstance(android.icu.util.Calendar, android.icu.util.ULocale);
+    method public static final android.icu.text.DateFormat getInstance(android.icu.util.Calendar, java.util.Locale);
     method public static final android.icu.text.DateFormat getInstanceForSkeleton(android.icu.util.Calendar, String, android.icu.util.ULocale);
+    method public static final android.icu.text.DateFormat getInstanceForSkeleton(android.icu.util.Calendar, String, java.util.Locale);
+    method public static final android.icu.text.DateFormat getInstanceForSkeleton(String);
+    method public static final android.icu.text.DateFormat getInstanceForSkeleton(String, android.icu.util.ULocale);
+    method public static final android.icu.text.DateFormat getInstanceForSkeleton(String, java.util.Locale);
     method public android.icu.text.NumberFormat getNumberFormat();
-    method public static final android.icu.text.DateFormat getPatternInstance(String);
-    method public static final android.icu.text.DateFormat getPatternInstance(String, java.util.Locale);
-    method public static final android.icu.text.DateFormat getPatternInstance(String, android.icu.util.ULocale);
-    method public static final android.icu.text.DateFormat getPatternInstance(android.icu.util.Calendar, String, java.util.Locale);
     method public static final android.icu.text.DateFormat getPatternInstance(android.icu.util.Calendar, String, android.icu.util.ULocale);
+    method public static final android.icu.text.DateFormat getPatternInstance(android.icu.util.Calendar, String, java.util.Locale);
+    method public static final android.icu.text.DateFormat getPatternInstance(String);
+    method public static final android.icu.text.DateFormat getPatternInstance(String, android.icu.util.ULocale);
+    method public static final android.icu.text.DateFormat getPatternInstance(String, java.util.Locale);
     method public static final android.icu.text.DateFormat getTimeInstance();
-    method public static final android.icu.text.DateFormat getTimeInstance(int);
-    method public static final android.icu.text.DateFormat getTimeInstance(int, java.util.Locale);
-    method public static final android.icu.text.DateFormat getTimeInstance(int, android.icu.util.ULocale);
-    method public static final android.icu.text.DateFormat getTimeInstance(android.icu.util.Calendar, int, java.util.Locale);
-    method public static final android.icu.text.DateFormat getTimeInstance(android.icu.util.Calendar, int, android.icu.util.ULocale);
     method public static final android.icu.text.DateFormat getTimeInstance(android.icu.util.Calendar, int);
+    method public static final android.icu.text.DateFormat getTimeInstance(android.icu.util.Calendar, int, android.icu.util.ULocale);
+    method public static final android.icu.text.DateFormat getTimeInstance(android.icu.util.Calendar, int, java.util.Locale);
+    method public static final android.icu.text.DateFormat getTimeInstance(int);
+    method public static final android.icu.text.DateFormat getTimeInstance(int, android.icu.util.ULocale);
+    method public static final android.icu.text.DateFormat getTimeInstance(int, java.util.Locale);
     method public android.icu.util.TimeZone getTimeZone();
     method public boolean isCalendarLenient();
     method public boolean isLenient();
@@ -2540,24 +2594,24 @@ package android.icu.text {
     enum_constant public static final android.icu.text.DateFormat.HourCycle HOUR_CYCLE_24;
   }
 
-  public class DateFormatSymbols implements java.lang.Cloneable java.io.Serializable {
+  public class DateFormatSymbols implements Cloneable java.io.Serializable {
     ctor public DateFormatSymbols();
-    ctor public DateFormatSymbols(java.util.Locale);
-    ctor public DateFormatSymbols(android.icu.util.ULocale);
-    ctor public DateFormatSymbols(android.icu.util.Calendar, java.util.Locale);
     ctor public DateFormatSymbols(android.icu.util.Calendar, android.icu.util.ULocale);
-    ctor public DateFormatSymbols(Class<? extends android.icu.util.Calendar>, java.util.Locale);
+    ctor public DateFormatSymbols(android.icu.util.Calendar, java.util.Locale);
+    ctor public DateFormatSymbols(android.icu.util.ULocale);
     ctor public DateFormatSymbols(Class<? extends android.icu.util.Calendar>, android.icu.util.ULocale);
-    ctor public DateFormatSymbols(java.util.ResourceBundle, java.util.Locale);
+    ctor public DateFormatSymbols(Class<? extends android.icu.util.Calendar>, java.util.Locale);
+    ctor public DateFormatSymbols(java.util.Locale);
     ctor public DateFormatSymbols(java.util.ResourceBundle, android.icu.util.ULocale);
+    ctor public DateFormatSymbols(java.util.ResourceBundle, java.util.Locale);
     method public Object clone();
     method public String[] getAmPmStrings();
     method public static java.util.Locale[] getAvailableLocales();
     method public String[] getEraNames();
     method public String[] getEras();
     method public static android.icu.text.DateFormatSymbols getInstance();
-    method public static android.icu.text.DateFormatSymbols getInstance(java.util.Locale);
     method public static android.icu.text.DateFormatSymbols getInstance(android.icu.util.ULocale);
+    method public static android.icu.text.DateFormatSymbols getInstance(java.util.Locale);
     method public String getLocalPatternChars();
     method public String[] getMonths();
     method public String[] getMonths(int, int);
@@ -2581,8 +2635,8 @@ package android.icu.text {
     method public void setQuarters(String[], int, int);
     method public void setShortMonths(String[]);
     method public void setShortWeekdays(String[]);
-    method public void setWeekdays(String[], int, int);
     method public void setWeekdays(String[]);
+    method public void setWeekdays(String[], int, int);
     method public void setYearNames(String[], int, int);
     method public void setZodiacNames(String[], int, int);
     method public void setZoneStrings(String[][]);
@@ -2595,20 +2649,22 @@ package android.icu.text {
   }
 
   public class DateIntervalFormat extends android.icu.text.UFormat {
-    method public final StringBuffer format(Object, StringBuffer, java.text.FieldPosition);
-    method public final StringBuffer format(android.icu.util.DateInterval, StringBuffer, java.text.FieldPosition);
     method public final StringBuffer format(android.icu.util.Calendar, android.icu.util.Calendar, StringBuffer, java.text.FieldPosition);
-    method public android.icu.text.DateIntervalFormat.FormattedDateInterval formatToValue(android.icu.util.DateInterval);
+    method public final StringBuffer format(android.icu.util.DateInterval, StringBuffer, java.text.FieldPosition);
+    method public final StringBuffer format(Object, StringBuffer, java.text.FieldPosition);
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public final StringBuffer format(java.time.temporal.Temporal, java.time.temporal.Temporal, StringBuffer, java.text.FieldPosition);
     method public android.icu.text.DateIntervalFormat.FormattedDateInterval formatToValue(android.icu.util.Calendar, android.icu.util.Calendar);
+    method public android.icu.text.DateIntervalFormat.FormattedDateInterval formatToValue(android.icu.util.DateInterval);
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public android.icu.text.DateIntervalFormat.FormattedDateInterval formatToValue(java.time.temporal.Temporal, java.time.temporal.Temporal);
     method public android.icu.text.DisplayContext getContext(android.icu.text.DisplayContext.Type);
     method public android.icu.text.DateFormat getDateFormat();
     method public android.icu.text.DateIntervalInfo getDateIntervalInfo();
     method public static final android.icu.text.DateIntervalFormat getInstance(String);
-    method public static final android.icu.text.DateIntervalFormat getInstance(String, java.util.Locale);
-    method public static final android.icu.text.DateIntervalFormat getInstance(String, android.icu.util.ULocale);
     method public static final android.icu.text.DateIntervalFormat getInstance(String, android.icu.text.DateIntervalInfo);
-    method public static final android.icu.text.DateIntervalFormat getInstance(String, java.util.Locale, android.icu.text.DateIntervalInfo);
+    method public static final android.icu.text.DateIntervalFormat getInstance(String, android.icu.util.ULocale);
     method public static final android.icu.text.DateIntervalFormat getInstance(String, android.icu.util.ULocale, android.icu.text.DateIntervalInfo);
+    method public static final android.icu.text.DateIntervalFormat getInstance(String, java.util.Locale);
+    method public static final android.icu.text.DateIntervalFormat getInstance(String, java.util.Locale, android.icu.text.DateIntervalInfo);
     method public android.icu.util.TimeZone getTimeZone();
     method @Deprecated public Object parseObject(String, java.text.ParsePosition);
     method public void setContext(android.icu.text.DisplayContext);
@@ -2617,7 +2673,7 @@ package android.icu.text {
   }
 
   public static final class DateIntervalFormat.FormattedDateInterval implements android.icu.text.FormattedValue {
-    method public <A extends java.lang.Appendable> A appendTo(A);
+    method public <A extends Appendable> A appendTo(A);
     method public char charAt(int);
     method public int length();
     method public boolean nextPosition(android.icu.text.ConstrainedFieldPosition);
@@ -2626,7 +2682,7 @@ package android.icu.text {
     method public String toString();
   }
 
-  public class DateIntervalInfo implements java.lang.Cloneable android.icu.util.Freezable<android.icu.text.DateIntervalInfo> java.io.Serializable {
+  public class DateIntervalInfo implements Cloneable android.icu.util.Freezable<android.icu.text.DateIntervalInfo> java.io.Serializable {
     ctor public DateIntervalInfo(android.icu.util.ULocale);
     ctor public DateIntervalInfo(java.util.Locale);
     method public Object clone();
@@ -2640,14 +2696,14 @@ package android.icu.text {
     method public void setIntervalPattern(String, int, String);
   }
 
-  public static final class DateIntervalInfo.PatternInfo implements java.lang.Cloneable java.io.Serializable {
+  public static final class DateIntervalInfo.PatternInfo implements Cloneable java.io.Serializable {
     ctor public DateIntervalInfo.PatternInfo(String, String, boolean);
     method public boolean firstDateInPtnIsLaterDate();
     method public String getFirstPart();
     method public String getSecondPart();
   }
 
-  public class DateTimePatternGenerator implements java.lang.Cloneable android.icu.util.Freezable<android.icu.text.DateTimePatternGenerator> {
+  public class DateTimePatternGenerator implements Cloneable android.icu.util.Freezable<android.icu.text.DateTimePatternGenerator> {
     ctor protected DateTimePatternGenerator();
     method public android.icu.text.DateTimePatternGenerator addPattern(String, boolean, android.icu.text.DateTimePatternGenerator.PatternInfo);
     method public Object clone();
@@ -2656,7 +2712,7 @@ package android.icu.text {
     method public String getAppendItemFormat(int);
     method public String getAppendItemName(int);
     method public String getBaseSkeleton(String);
-    method public java.util.Set<java.lang.String> getBaseSkeletons(java.util.Set<java.lang.String>);
+    method public java.util.Set<String> getBaseSkeletons(java.util.Set<String>);
     method public String getBestPattern(String);
     method public String getBestPattern(String, int);
     method public String getDateTimeFormat();
@@ -2669,14 +2725,14 @@ package android.icu.text {
     method public static android.icu.text.DateTimePatternGenerator getInstance(android.icu.util.ULocale);
     method public static android.icu.text.DateTimePatternGenerator getInstance(java.util.Locale);
     method public String getSkeleton(String);
-    method public java.util.Map<java.lang.String,java.lang.String> getSkeletons(java.util.Map<java.lang.String,java.lang.String>);
+    method public java.util.Map<String, String> getSkeletons(java.util.Map<String, String>);
     method public boolean isFrozen();
     method public String replaceFieldTypes(String, String);
     method public String replaceFieldTypes(String, String, int);
     method public void setAppendItemFormat(int, String);
     method public void setAppendItemName(int, String);
-    method public void setDateTimeFormat(String);
     method public void setDateTimeFormat(int, String);
+    method public void setDateTimeFormat(String);
     method public void setDecimal(String);
     field public static final int DAY = 7; // 0x7
     field public static final int DAYPERIOD = 10; // 0xa
@@ -2722,11 +2778,11 @@ package android.icu.text {
     method public void applyLocalizedPattern(String);
     method public void applyPattern(String);
     method public boolean areSignificantDigitsUsed();
-    method public StringBuffer format(double, StringBuffer, java.text.FieldPosition);
-    method public StringBuffer format(long, StringBuffer, java.text.FieldPosition);
-    method public StringBuffer format(java.math.BigInteger, StringBuffer, java.text.FieldPosition);
-    method public StringBuffer format(java.math.BigDecimal, StringBuffer, java.text.FieldPosition);
     method public StringBuffer format(android.icu.math.BigDecimal, StringBuffer, java.text.FieldPosition);
+    method public StringBuffer format(double, StringBuffer, java.text.FieldPosition);
+    method public StringBuffer format(java.math.BigDecimal, StringBuffer, java.text.FieldPosition);
+    method public StringBuffer format(java.math.BigInteger, StringBuffer, java.text.FieldPosition);
+    method public StringBuffer format(long, StringBuffer, java.text.FieldPosition);
     method public android.icu.text.CurrencyPluralInfo getCurrencyPluralInfo();
     method public android.icu.util.Currency.CurrencyUsage getCurrencyUsage();
     method public android.icu.text.DecimalFormatSymbols getDecimalFormatSymbols();
@@ -2782,9 +2838,9 @@ package android.icu.text {
     method public void setParseNoExponent(boolean);
     method public void setPositivePrefix(String);
     method public void setPositiveSuffix(String);
-    method public void setRoundingIncrement(java.math.BigDecimal);
     method public void setRoundingIncrement(android.icu.math.BigDecimal);
     method public void setRoundingIncrement(double);
+    method public void setRoundingIncrement(java.math.BigDecimal);
     method public void setScientificNotation(boolean);
     method public void setSecondaryGroupingSize(int);
     method public void setSignAlwaysShown(boolean);
@@ -2799,13 +2855,13 @@ package android.icu.text {
     field public static final int PAD_BEFORE_SUFFIX = 2; // 0x2
   }
 
-  public class DecimalFormatSymbols implements java.lang.Cloneable java.io.Serializable {
+  public class DecimalFormatSymbols implements Cloneable java.io.Serializable {
     ctor public DecimalFormatSymbols();
-    ctor public DecimalFormatSymbols(java.util.Locale);
     ctor public DecimalFormatSymbols(android.icu.util.ULocale);
+    ctor public DecimalFormatSymbols(java.util.Locale);
     method public Object clone();
-    method public static android.icu.text.DecimalFormatSymbols forNumberingSystem(java.util.Locale, android.icu.text.NumberingSystem);
     method public static android.icu.text.DecimalFormatSymbols forNumberingSystem(android.icu.util.ULocale, android.icu.text.NumberingSystem);
+    method public static android.icu.text.DecimalFormatSymbols forNumberingSystem(java.util.Locale, android.icu.text.NumberingSystem);
     method public static java.util.Locale[] getAvailableLocales();
     method public static android.icu.util.ULocale[] getAvailableULocales();
     method public android.icu.util.Currency getCurrency();
@@ -2821,8 +2877,8 @@ package android.icu.text {
     method public String getGroupingSeparatorString();
     method public String getInfinity();
     method public static android.icu.text.DecimalFormatSymbols getInstance();
-    method public static android.icu.text.DecimalFormatSymbols getInstance(java.util.Locale);
     method public static android.icu.text.DecimalFormatSymbols getInstance(android.icu.util.ULocale);
+    method public static android.icu.text.DecimalFormatSymbols getInstance(java.util.Locale);
     method public String getInternationalCurrencySymbol();
     method public java.util.Locale getLocale();
     method public char getMinusSign();
@@ -3033,8 +3089,8 @@ package android.icu.text {
     method public int sourceIndexFromDestinationIndex(int);
   }
 
-  public interface FormattedValue extends java.lang.CharSequence {
-    method public <A extends java.lang.Appendable> A appendTo(A);
+  public interface FormattedValue extends CharSequence {
+    method public <A extends Appendable> A appendTo(A);
     method public boolean nextPosition(android.icu.text.ConstrainedFieldPosition);
     method public java.text.AttributedCharacterIterator toCharacterIterator();
   }
@@ -3080,20 +3136,20 @@ package android.icu.text {
   }
 
   public final class ListFormatter {
-    method public String format(java.lang.Object...);
+    method public String format(Object...);
     method public String format(java.util.Collection<?>);
-    method public android.icu.text.ListFormatter.FormattedList formatToValue(java.lang.Object...);
+    method public android.icu.text.ListFormatter.FormattedList formatToValue(Object...);
     method public android.icu.text.ListFormatter.FormattedList formatToValue(java.util.Collection<?>);
-    method public static android.icu.text.ListFormatter getInstance(android.icu.util.ULocale, android.icu.text.ListFormatter.Type, android.icu.text.ListFormatter.Width);
-    method public static android.icu.text.ListFormatter getInstance(java.util.Locale, android.icu.text.ListFormatter.Type, android.icu.text.ListFormatter.Width);
-    method public static android.icu.text.ListFormatter getInstance(android.icu.util.ULocale);
-    method public static android.icu.text.ListFormatter getInstance(java.util.Locale);
     method public static android.icu.text.ListFormatter getInstance();
+    method public static android.icu.text.ListFormatter getInstance(android.icu.util.ULocale);
+    method public static android.icu.text.ListFormatter getInstance(android.icu.util.ULocale, android.icu.text.ListFormatter.Type, android.icu.text.ListFormatter.Width);
+    method public static android.icu.text.ListFormatter getInstance(java.util.Locale);
+    method public static android.icu.text.ListFormatter getInstance(java.util.Locale, android.icu.text.ListFormatter.Type, android.icu.text.ListFormatter.Width);
     method public String getPatternForNumItems(int);
   }
 
   public static final class ListFormatter.FormattedList implements android.icu.text.FormattedValue {
-    method public <A extends java.lang.Appendable> A appendTo(A);
+    method public <A extends Appendable> A appendTo(A);
     method public char charAt(int);
     method public int length();
     method public boolean nextPosition(android.icu.text.ConstrainedFieldPosition);
@@ -3118,22 +3174,22 @@ package android.icu.text {
     method public abstract android.icu.text.DisplayContext getContext(android.icu.text.DisplayContext.Type);
     method public abstract android.icu.text.LocaleDisplayNames.DialectHandling getDialectHandling();
     method public static android.icu.text.LocaleDisplayNames getInstance(android.icu.util.ULocale);
-    method public static android.icu.text.LocaleDisplayNames getInstance(java.util.Locale);
-    method public static android.icu.text.LocaleDisplayNames getInstance(android.icu.util.ULocale, android.icu.text.LocaleDisplayNames.DialectHandling);
     method public static android.icu.text.LocaleDisplayNames getInstance(android.icu.util.ULocale, android.icu.text.DisplayContext...);
+    method public static android.icu.text.LocaleDisplayNames getInstance(android.icu.util.ULocale, android.icu.text.LocaleDisplayNames.DialectHandling);
+    method public static android.icu.text.LocaleDisplayNames getInstance(java.util.Locale);
     method public static android.icu.text.LocaleDisplayNames getInstance(java.util.Locale, android.icu.text.DisplayContext...);
     method public abstract android.icu.util.ULocale getLocale();
-    method public java.util.List<android.icu.text.LocaleDisplayNames.UiListItem> getUiList(java.util.Set<android.icu.util.ULocale>, boolean, java.util.Comparator<java.lang.Object>);
+    method public java.util.List<android.icu.text.LocaleDisplayNames.UiListItem> getUiList(java.util.Set<android.icu.util.ULocale>, boolean, java.util.Comparator<Object>);
     method public abstract java.util.List<android.icu.text.LocaleDisplayNames.UiListItem> getUiListCompareWholeItems(java.util.Set<android.icu.util.ULocale>, java.util.Comparator<android.icu.text.LocaleDisplayNames.UiListItem>);
     method public abstract String keyDisplayName(String);
     method public abstract String keyValueDisplayName(String, String);
     method public abstract String languageDisplayName(String);
     method public abstract String localeDisplayName(android.icu.util.ULocale);
-    method public abstract String localeDisplayName(java.util.Locale);
     method public abstract String localeDisplayName(String);
+    method public abstract String localeDisplayName(java.util.Locale);
     method public abstract String regionDisplayName(String);
-    method public abstract String scriptDisplayName(String);
     method public abstract String scriptDisplayName(int);
+    method public abstract String scriptDisplayName(String);
     method public abstract String variantDisplayName(String);
   }
 
@@ -3144,7 +3200,7 @@ package android.icu.text {
 
   public static class LocaleDisplayNames.UiListItem {
     ctor public LocaleDisplayNames.UiListItem(android.icu.util.ULocale, android.icu.util.ULocale, String, String);
-    method public static java.util.Comparator<android.icu.text.LocaleDisplayNames.UiListItem> getComparator(java.util.Comparator<java.lang.Object>, boolean);
+    method public static java.util.Comparator<android.icu.text.LocaleDisplayNames.UiListItem> getComparator(java.util.Comparator<Object>, boolean);
     field public final android.icu.util.ULocale minimized;
     field public final android.icu.util.ULocale modified;
     field public final String nameInDisplayLocale;
@@ -3157,12 +3213,12 @@ package android.icu.text {
     method public StringBuilder formatMeasurePerUnit(android.icu.util.Measure, android.icu.util.MeasureUnit, StringBuilder, java.text.FieldPosition);
     method public final String formatMeasures(android.icu.util.Measure...);
     method public StringBuilder formatMeasures(StringBuilder, java.text.FieldPosition, android.icu.util.Measure...);
+    method public static android.icu.text.MeasureFormat getCurrencyFormat();
     method public static android.icu.text.MeasureFormat getCurrencyFormat(android.icu.util.ULocale);
     method public static android.icu.text.MeasureFormat getCurrencyFormat(java.util.Locale);
-    method public static android.icu.text.MeasureFormat getCurrencyFormat();
     method public static android.icu.text.MeasureFormat getInstance(android.icu.util.ULocale, android.icu.text.MeasureFormat.FormatWidth);
-    method public static android.icu.text.MeasureFormat getInstance(java.util.Locale, android.icu.text.MeasureFormat.FormatWidth);
     method public static android.icu.text.MeasureFormat getInstance(android.icu.util.ULocale, android.icu.text.MeasureFormat.FormatWidth, android.icu.text.NumberFormat);
+    method public static android.icu.text.MeasureFormat getInstance(java.util.Locale, android.icu.text.MeasureFormat.FormatWidth);
     method public static android.icu.text.MeasureFormat getInstance(java.util.Locale, android.icu.text.MeasureFormat.FormatWidth, android.icu.text.NumberFormat);
     method public final android.icu.util.ULocale getLocale();
     method public android.icu.text.NumberFormat getNumberFormat();
@@ -3181,36 +3237,36 @@ package android.icu.text {
 
   public class MessageFormat extends android.icu.text.UFormat {
     ctor public MessageFormat(String);
-    ctor public MessageFormat(String, java.util.Locale);
     ctor public MessageFormat(String, android.icu.util.ULocale);
+    ctor public MessageFormat(String, java.util.Locale);
     method public void applyPattern(String);
     method public void applyPattern(String, android.icu.text.MessagePattern.ApostropheMode);
     method public static String autoQuoteApostrophe(String);
-    method public final StringBuffer format(Object[], StringBuffer, java.text.FieldPosition);
-    method public final StringBuffer format(java.util.Map<java.lang.String,java.lang.Object>, StringBuffer, java.text.FieldPosition);
-    method public static String format(String, java.lang.Object...);
-    method public static String format(String, java.util.Map<java.lang.String,java.lang.Object>);
     method public final StringBuffer format(Object, StringBuffer, java.text.FieldPosition);
+    method public final StringBuffer format(Object[], StringBuffer, java.text.FieldPosition);
+    method public static String format(String, Object...);
+    method public static String format(String, java.util.Map<String, Object>);
+    method public final StringBuffer format(java.util.Map<String, Object>, StringBuffer, java.text.FieldPosition);
     method public android.icu.text.MessagePattern.ApostropheMode getApostropheMode();
-    method public java.util.Set<java.lang.String> getArgumentNames();
+    method public java.util.Set<String> getArgumentNames();
     method public java.text.Format getFormatByArgumentName(String);
     method public java.text.Format[] getFormats();
     method public java.text.Format[] getFormatsByArgumentIndex();
     method public java.util.Locale getLocale();
     method public android.icu.util.ULocale getULocale();
-    method public Object[] parse(String, java.text.ParsePosition);
     method public Object[] parse(String) throws java.text.ParseException;
+    method public Object[] parse(String, java.text.ParsePosition);
     method public Object parseObject(String, java.text.ParsePosition);
-    method public java.util.Map<java.lang.String,java.lang.Object> parseToMap(String, java.text.ParsePosition);
-    method public java.util.Map<java.lang.String,java.lang.Object> parseToMap(String) throws java.text.ParseException;
+    method public java.util.Map<String, Object> parseToMap(String) throws java.text.ParseException;
+    method public java.util.Map<String, Object> parseToMap(String, java.text.ParsePosition);
     method public void setFormat(int, java.text.Format);
     method public void setFormatByArgumentIndex(int, java.text.Format);
     method public void setFormatByArgumentName(String, java.text.Format);
     method public void setFormats(java.text.Format[]);
     method public void setFormatsByArgumentIndex(java.text.Format[]);
-    method public void setFormatsByArgumentName(java.util.Map<java.lang.String,java.text.Format>);
-    method public void setLocale(java.util.Locale);
+    method public void setFormatsByArgumentName(java.util.Map<String, java.text.Format>);
     method public void setLocale(android.icu.util.ULocale);
+    method public void setLocale(java.util.Locale);
     method public String toPattern();
     method public boolean usesNamedArguments();
   }
@@ -3220,7 +3276,7 @@ package android.icu.text {
     field public static final android.icu.text.MessageFormat.Field ARGUMENT;
   }
 
-  public final class MessagePattern implements java.lang.Cloneable android.icu.util.Freezable<android.icu.text.MessagePattern> {
+  public final class MessagePattern implements Cloneable android.icu.util.Freezable<android.icu.text.MessagePattern> {
     ctor public MessagePattern();
     ctor public MessagePattern(android.icu.text.MessagePattern.ApostropheMode);
     ctor public MessagePattern(String);
@@ -3296,13 +3352,13 @@ package android.icu.text {
     enum_constant public static final android.icu.text.MessagePattern.Part.Type SKIP_SYNTAX;
   }
 
-  public final class Normalizer implements java.lang.Cloneable {
+  public final class Normalizer implements Cloneable {
     method @Deprecated public Object clone();
-    method public static int compare(char[], int, int, char[], int, int, int);
-    method public static int compare(String, String, int);
     method public static int compare(char[], char[], int);
+    method public static int compare(char[], int, int, char[], int, int, int);
     method public static int compare(int, int, int);
     method public static int compare(int, String, int);
+    method public static int compare(String, String, int);
     field public static final int COMPARE_CODE_POINT_ORDER = 32768; // 0x8000
     field public static final int COMPARE_IGNORE_CASE = 65536; // 0x10000
     field public static final int FOLD_CASE_DEFAULT = 0; // 0x0
@@ -3334,8 +3390,8 @@ package android.icu.text {
     method public abstract boolean isInert(int);
     method public abstract boolean isNormalized(CharSequence);
     method public String normalize(CharSequence);
-    method public abstract StringBuilder normalize(CharSequence, StringBuilder);
     method public abstract Appendable normalize(CharSequence, Appendable);
+    method public abstract StringBuilder normalize(CharSequence, StringBuilder);
     method public abstract StringBuilder normalizeSecondAndAppend(StringBuilder, CharSequence);
     method public abstract android.icu.text.Normalizer.QuickCheckResult quickCheck(CharSequence);
     method public abstract int spanQuickCheckYes(CharSequence);
@@ -3350,54 +3406,54 @@ package android.icu.text {
 
   public abstract class NumberFormat extends android.icu.text.UFormat {
     ctor public NumberFormat();
-    method public StringBuffer format(Object, StringBuffer, java.text.FieldPosition);
-    method public final String format(double);
-    method public final String format(long);
-    method public final String format(java.math.BigInteger);
-    method public final String format(java.math.BigDecimal);
     method public final String format(android.icu.math.BigDecimal);
-    method public final String format(android.icu.util.CurrencyAmount);
-    method public abstract StringBuffer format(double, StringBuffer, java.text.FieldPosition);
-    method public abstract StringBuffer format(long, StringBuffer, java.text.FieldPosition);
-    method public abstract StringBuffer format(java.math.BigInteger, StringBuffer, java.text.FieldPosition);
-    method public abstract StringBuffer format(java.math.BigDecimal, StringBuffer, java.text.FieldPosition);
     method public abstract StringBuffer format(android.icu.math.BigDecimal, StringBuffer, java.text.FieldPosition);
+    method public final String format(android.icu.util.CurrencyAmount);
     method public StringBuffer format(android.icu.util.CurrencyAmount, StringBuffer, java.text.FieldPosition);
+    method public final String format(double);
+    method public abstract StringBuffer format(double, StringBuffer, java.text.FieldPosition);
+    method public StringBuffer format(Object, StringBuffer, java.text.FieldPosition);
+    method public final String format(java.math.BigDecimal);
+    method public abstract StringBuffer format(java.math.BigDecimal, StringBuffer, java.text.FieldPosition);
+    method public final String format(java.math.BigInteger);
+    method public abstract StringBuffer format(java.math.BigInteger, StringBuffer, java.text.FieldPosition);
+    method public final String format(long);
+    method public abstract StringBuffer format(long, StringBuffer, java.text.FieldPosition);
     method public static java.util.Locale[] getAvailableLocales();
     method public android.icu.text.DisplayContext getContext(android.icu.text.DisplayContext.Type);
     method public android.icu.util.Currency getCurrency();
     method public static final android.icu.text.NumberFormat getCurrencyInstance();
-    method public static android.icu.text.NumberFormat getCurrencyInstance(java.util.Locale);
     method public static android.icu.text.NumberFormat getCurrencyInstance(android.icu.util.ULocale);
+    method public static android.icu.text.NumberFormat getCurrencyInstance(java.util.Locale);
     method public static final android.icu.text.NumberFormat getInstance();
-    method public static android.icu.text.NumberFormat getInstance(java.util.Locale);
     method public static android.icu.text.NumberFormat getInstance(android.icu.util.ULocale);
-    method public static final android.icu.text.NumberFormat getInstance(int);
-    method public static android.icu.text.NumberFormat getInstance(java.util.Locale, int);
     method public static android.icu.text.NumberFormat getInstance(android.icu.util.ULocale, int);
+    method public static final android.icu.text.NumberFormat getInstance(int);
+    method public static android.icu.text.NumberFormat getInstance(java.util.Locale);
+    method public static android.icu.text.NumberFormat getInstance(java.util.Locale, int);
     method public static final android.icu.text.NumberFormat getIntegerInstance();
-    method public static android.icu.text.NumberFormat getIntegerInstance(java.util.Locale);
     method public static android.icu.text.NumberFormat getIntegerInstance(android.icu.util.ULocale);
+    method public static android.icu.text.NumberFormat getIntegerInstance(java.util.Locale);
     method public int getMaximumFractionDigits();
     method public int getMaximumIntegerDigits();
     method public int getMinimumFractionDigits();
     method public int getMinimumIntegerDigits();
     method public static final android.icu.text.NumberFormat getNumberInstance();
-    method public static android.icu.text.NumberFormat getNumberInstance(java.util.Locale);
     method public static android.icu.text.NumberFormat getNumberInstance(android.icu.util.ULocale);
+    method public static android.icu.text.NumberFormat getNumberInstance(java.util.Locale);
     method protected static String getPattern(android.icu.util.ULocale, int);
     method public static final android.icu.text.NumberFormat getPercentInstance();
-    method public static android.icu.text.NumberFormat getPercentInstance(java.util.Locale);
     method public static android.icu.text.NumberFormat getPercentInstance(android.icu.util.ULocale);
+    method public static android.icu.text.NumberFormat getPercentInstance(java.util.Locale);
     method public int getRoundingMode();
     method public static final android.icu.text.NumberFormat getScientificInstance();
-    method public static android.icu.text.NumberFormat getScientificInstance(java.util.Locale);
     method public static android.icu.text.NumberFormat getScientificInstance(android.icu.util.ULocale);
+    method public static android.icu.text.NumberFormat getScientificInstance(java.util.Locale);
     method public boolean isGroupingUsed();
     method public boolean isParseIntegerOnly();
     method public boolean isParseStrict();
-    method public abstract Number parse(String, java.text.ParsePosition);
     method public Number parse(String) throws java.text.ParseException;
+    method public abstract Number parse(String, java.text.ParsePosition);
     method public android.icu.util.CurrencyAmount parseCurrency(CharSequence, java.text.ParsePosition);
     method public final Object parseObject(String, java.text.ParsePosition);
     method public void setContext(android.icu.text.DisplayContext);
@@ -3446,10 +3502,10 @@ package android.icu.text {
     ctor public NumberingSystem();
     method public static String[] getAvailableNames();
     method public String getDescription();
+    method public static android.icu.text.NumberingSystem getInstance();
+    method public static android.icu.text.NumberingSystem getInstance(android.icu.util.ULocale);
     method public static android.icu.text.NumberingSystem getInstance(int, boolean, String);
     method public static android.icu.text.NumberingSystem getInstance(java.util.Locale);
-    method public static android.icu.text.NumberingSystem getInstance(android.icu.util.ULocale);
-    method public static android.icu.text.NumberingSystem getInstance();
     method public static android.icu.text.NumberingSystem getInstanceByName(String);
     method public String getName();
     method public int getRadix();
@@ -3460,18 +3516,18 @@ package android.icu.text {
 
   public class PluralFormat extends android.icu.text.UFormat {
     ctor public PluralFormat();
-    ctor public PluralFormat(android.icu.util.ULocale);
-    ctor public PluralFormat(java.util.Locale);
     ctor public PluralFormat(android.icu.text.PluralRules);
-    ctor public PluralFormat(android.icu.util.ULocale, android.icu.text.PluralRules);
-    ctor public PluralFormat(java.util.Locale, android.icu.text.PluralRules);
-    ctor public PluralFormat(android.icu.util.ULocale, android.icu.text.PluralRules.PluralType);
-    ctor public PluralFormat(java.util.Locale, android.icu.text.PluralRules.PluralType);
-    ctor public PluralFormat(String);
-    ctor public PluralFormat(android.icu.util.ULocale, String);
     ctor public PluralFormat(android.icu.text.PluralRules, String);
+    ctor public PluralFormat(android.icu.util.ULocale);
+    ctor public PluralFormat(android.icu.util.ULocale, android.icu.text.PluralRules);
     ctor public PluralFormat(android.icu.util.ULocale, android.icu.text.PluralRules, String);
+    ctor public PluralFormat(android.icu.util.ULocale, android.icu.text.PluralRules.PluralType);
     ctor public PluralFormat(android.icu.util.ULocale, android.icu.text.PluralRules.PluralType, String);
+    ctor public PluralFormat(android.icu.util.ULocale, String);
+    ctor public PluralFormat(String);
+    ctor public PluralFormat(java.util.Locale);
+    ctor public PluralFormat(java.util.Locale, android.icu.text.PluralRules);
+    ctor public PluralFormat(java.util.Locale, android.icu.text.PluralRules.PluralType);
     method public void applyPattern(String);
     method public boolean equals(android.icu.text.PluralFormat);
     method public final String format(double);
@@ -3486,17 +3542,17 @@ package android.icu.text {
     method public static android.icu.text.PluralRules createRules(String);
     method public boolean equals(android.icu.text.PluralRules);
     method public static android.icu.text.PluralRules forLocale(android.icu.util.ULocale);
-    method public static android.icu.text.PluralRules forLocale(java.util.Locale);
     method public static android.icu.text.PluralRules forLocale(android.icu.util.ULocale, android.icu.text.PluralRules.PluralType);
+    method public static android.icu.text.PluralRules forLocale(java.util.Locale);
     method public static android.icu.text.PluralRules forLocale(java.util.Locale, android.icu.text.PluralRules.PluralType);
-    method public java.util.Collection<java.lang.Double> getAllKeywordValues(String);
-    method public java.util.Set<java.lang.String> getKeywords();
-    method public java.util.Collection<java.lang.Double> getSamples(String);
+    method public java.util.Collection<Double> getAllKeywordValues(String);
+    method public java.util.Set<String> getKeywords();
+    method public java.util.Collection<Double> getSamples(String);
     method public double getUniqueKeywordValue(String);
     method public static android.icu.text.PluralRules parseDescription(String) throws java.text.ParseException;
-    method public String select(double);
     method public String select(android.icu.number.FormattedNumber);
     method public String select(android.icu.number.FormattedNumberRange);
+    method public String select(double);
     field public static final android.icu.text.PluralRules DEFAULT;
     field public static final String KEYWORD_FEW = "few";
     field public static final String KEYWORD_MANY = "many";
@@ -3514,21 +3570,21 @@ package android.icu.text {
 
   public final class RelativeDateTimeFormatter {
     method public String combineDateAndTime(String, String);
-    method public String format(double, android.icu.text.RelativeDateTimeFormatter.Direction, android.icu.text.RelativeDateTimeFormatter.RelativeUnit);
     method public String format(android.icu.text.RelativeDateTimeFormatter.Direction, android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit);
+    method public String format(double, android.icu.text.RelativeDateTimeFormatter.Direction, android.icu.text.RelativeDateTimeFormatter.RelativeUnit);
     method public String format(double, android.icu.text.RelativeDateTimeFormatter.RelativeDateTimeUnit);
     method public String formatNumeric(double, android.icu.text.RelativeDateTimeFormatter.RelativeDateTimeUnit);
     method public android.icu.text.RelativeDateTimeFormatter.FormattedRelativeDateTime formatNumericToValue(double, android.icu.text.RelativeDateTimeFormatter.RelativeDateTimeUnit);
-    method public android.icu.text.RelativeDateTimeFormatter.FormattedRelativeDateTime formatToValue(double, android.icu.text.RelativeDateTimeFormatter.Direction, android.icu.text.RelativeDateTimeFormatter.RelativeUnit);
     method public android.icu.text.RelativeDateTimeFormatter.FormattedRelativeDateTime formatToValue(android.icu.text.RelativeDateTimeFormatter.Direction, android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit);
+    method public android.icu.text.RelativeDateTimeFormatter.FormattedRelativeDateTime formatToValue(double, android.icu.text.RelativeDateTimeFormatter.Direction, android.icu.text.RelativeDateTimeFormatter.RelativeUnit);
     method public android.icu.text.RelativeDateTimeFormatter.FormattedRelativeDateTime formatToValue(double, android.icu.text.RelativeDateTimeFormatter.RelativeDateTimeUnit);
     method public android.icu.text.DisplayContext getCapitalizationContext();
     method public android.icu.text.RelativeDateTimeFormatter.Style getFormatStyle();
     method public static android.icu.text.RelativeDateTimeFormatter getInstance();
     method public static android.icu.text.RelativeDateTimeFormatter getInstance(android.icu.util.ULocale);
-    method public static android.icu.text.RelativeDateTimeFormatter getInstance(java.util.Locale);
     method public static android.icu.text.RelativeDateTimeFormatter getInstance(android.icu.util.ULocale, android.icu.text.NumberFormat);
     method public static android.icu.text.RelativeDateTimeFormatter getInstance(android.icu.util.ULocale, android.icu.text.NumberFormat, android.icu.text.RelativeDateTimeFormatter.Style, android.icu.text.DisplayContext);
+    method public static android.icu.text.RelativeDateTimeFormatter getInstance(java.util.Locale);
     method public static android.icu.text.RelativeDateTimeFormatter getInstance(java.util.Locale, android.icu.text.NumberFormat);
     method public android.icu.text.NumberFormat getNumberFormat();
   }
@@ -3561,7 +3617,7 @@ package android.icu.text {
   }
 
   public static class RelativeDateTimeFormatter.FormattedRelativeDateTime implements android.icu.text.FormattedValue {
-    method public <A extends java.lang.Appendable> A appendTo(A);
+    method public <A extends Appendable> A appendTo(A);
     method public char charAt(int);
     method public int length();
     method public boolean nextPosition(android.icu.text.ConstrainedFieldPosition);
@@ -3590,10 +3646,18 @@ package android.icu.text {
 
   public enum RelativeDateTimeFormatter.RelativeUnit {
     enum_constant public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit DAYS;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit FRIDAYS;
     enum_constant public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit HOURS;
     enum_constant public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit MINUTES;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit MONDAYS;
     enum_constant public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit MONTHS;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit QUARTERS;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit SATURDAYS;
     enum_constant public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit SECONDS;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit SUNDAYS;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit THURSDAYS;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit TUESDAYS;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit WEDNESDAYS;
     enum_constant public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit WEEKS;
     enum_constant public static final android.icu.text.RelativeDateTimeFormatter.RelativeUnit YEARS;
   }
@@ -3611,19 +3675,19 @@ package android.icu.text {
     method public void getChars(int, int, char[], int);
     method public boolean hasMetaData();
     method public int length();
-    method public void replace(int, int, String);
     method public void replace(int, int, char[], int, int);
+    method public void replace(int, int, String);
   }
 
   public final class RuleBasedCollator extends android.icu.text.Collator {
-    ctor public RuleBasedCollator(String) throws java.lang.Exception;
+    ctor public RuleBasedCollator(String) throws Exception;
     method public android.icu.text.RuleBasedCollator cloneAsThawed();
     method public int compare(String, String);
+    method public android.icu.text.CollationElementIterator getCollationElementIterator(android.icu.text.UCharacterIterator);
     method public android.icu.text.CollationElementIterator getCollationElementIterator(String);
     method public android.icu.text.CollationElementIterator getCollationElementIterator(java.text.CharacterIterator);
-    method public android.icu.text.CollationElementIterator getCollationElementIterator(android.icu.text.UCharacterIterator);
     method public android.icu.text.CollationKey getCollationKey(String);
-    method public void getContractionsAndExpansions(android.icu.text.UnicodeSet, android.icu.text.UnicodeSet, boolean) throws java.lang.Exception;
+    method public void getContractionsAndExpansions(android.icu.text.UnicodeSet, android.icu.text.UnicodeSet, boolean) throws Exception;
     method public boolean getNumericCollation();
     method public String getRules();
     method public String getRules(boolean);
@@ -3653,10 +3717,10 @@ package android.icu.text {
 
   public final class ScientificNumberFormatter {
     method public String format(Object);
-    method public static android.icu.text.ScientificNumberFormatter getMarkupInstance(android.icu.util.ULocale, String, String);
     method public static android.icu.text.ScientificNumberFormatter getMarkupInstance(android.icu.text.DecimalFormat, String, String);
-    method public static android.icu.text.ScientificNumberFormatter getSuperscriptInstance(android.icu.util.ULocale);
+    method public static android.icu.text.ScientificNumberFormatter getMarkupInstance(android.icu.util.ULocale, String, String);
     method public static android.icu.text.ScientificNumberFormatter getSuperscriptInstance(android.icu.text.DecimalFormat);
+    method public static android.icu.text.ScientificNumberFormatter getSuperscriptInstance(android.icu.util.ULocale);
   }
 
   public abstract class SearchIterator {
@@ -3699,8 +3763,8 @@ package android.icu.text {
   public class SelectFormat extends java.text.Format {
     ctor public SelectFormat(String);
     method public void applyPattern(String);
-    method public final String format(String);
     method public StringBuffer format(Object, StringBuffer, java.text.FieldPosition);
+    method public final String format(String);
     method public Object parseObject(String, java.text.ParsePosition);
     method public String toPattern();
   }
@@ -3708,10 +3772,10 @@ package android.icu.text {
   public class SimpleDateFormat extends android.icu.text.DateFormat {
     ctor public SimpleDateFormat();
     ctor public SimpleDateFormat(String);
-    ctor public SimpleDateFormat(String, java.util.Locale);
+    ctor public SimpleDateFormat(String, android.icu.text.DateFormatSymbols);
     ctor public SimpleDateFormat(String, android.icu.util.ULocale);
     ctor public SimpleDateFormat(String, String, android.icu.util.ULocale);
-    ctor public SimpleDateFormat(String, android.icu.text.DateFormatSymbols);
+    ctor public SimpleDateFormat(String, java.util.Locale);
     method public void applyLocalizedPattern(String);
     method public void applyPattern(String);
     method public StringBuffer format(android.icu.util.Calendar, StringBuffer, java.text.FieldPosition);
@@ -3728,7 +3792,7 @@ package android.icu.text {
     method public void setDateFormatSymbols(android.icu.text.DateFormatSymbols);
     method public void setNumberFormat(String, android.icu.text.NumberFormat);
     method public void setTimeZoneFormat(android.icu.text.TimeZoneFormat);
-    method protected String subFormat(char, int, int, java.text.FieldPosition, android.icu.text.DateFormatSymbols, android.icu.util.Calendar) throws java.lang.IllegalArgumentException;
+    method protected String subFormat(char, int, int, java.text.FieldPosition, android.icu.text.DateFormatSymbols, android.icu.util.Calendar) throws IllegalArgumentException;
     method protected int subParse(String, int, char, int, boolean, boolean, boolean[], android.icu.util.Calendar);
     method public String toLocalizedPattern();
     method public String toPattern();
@@ -3755,11 +3819,11 @@ package android.icu.text {
   }
 
   public final class StringSearch extends android.icu.text.SearchIterator {
-    ctor public StringSearch(String, java.text.CharacterIterator, android.icu.text.RuleBasedCollator, android.icu.text.BreakIterator);
-    ctor public StringSearch(String, java.text.CharacterIterator, android.icu.text.RuleBasedCollator);
-    ctor public StringSearch(String, java.text.CharacterIterator, java.util.Locale);
-    ctor public StringSearch(String, java.text.CharacterIterator, android.icu.util.ULocale);
     ctor public StringSearch(String, String);
+    ctor public StringSearch(String, java.text.CharacterIterator, android.icu.text.RuleBasedCollator);
+    ctor public StringSearch(String, java.text.CharacterIterator, android.icu.text.RuleBasedCollator, android.icu.text.BreakIterator);
+    ctor public StringSearch(String, java.text.CharacterIterator, android.icu.util.ULocale);
+    ctor public StringSearch(String, java.text.CharacterIterator, java.util.Locale);
     method public android.icu.text.RuleBasedCollator getCollator();
     method public int getIndex();
     method public String getPattern();
@@ -3798,10 +3862,10 @@ package android.icu.text {
     method public static android.icu.text.TimeZoneFormat getInstance(java.util.Locale);
     method public android.icu.text.TimeZoneNames getTimeZoneNames();
     method public boolean isFrozen();
-    method public android.icu.util.TimeZone parse(android.icu.text.TimeZoneFormat.Style, String, java.text.ParsePosition, java.util.EnumSet<android.icu.text.TimeZoneFormat.ParseOption>, android.icu.util.Output<android.icu.text.TimeZoneFormat.TimeType>);
     method public android.icu.util.TimeZone parse(android.icu.text.TimeZoneFormat.Style, String, java.text.ParsePosition, android.icu.util.Output<android.icu.text.TimeZoneFormat.TimeType>);
-    method public final android.icu.util.TimeZone parse(String, java.text.ParsePosition);
+    method public android.icu.util.TimeZone parse(android.icu.text.TimeZoneFormat.Style, String, java.text.ParsePosition, java.util.EnumSet<android.icu.text.TimeZoneFormat.ParseOption>, android.icu.util.Output<android.icu.text.TimeZoneFormat.TimeType>);
     method public final android.icu.util.TimeZone parse(String) throws java.text.ParseException;
+    method public final android.icu.util.TimeZone parse(String, java.text.ParsePosition);
     method public Object parseObject(String, java.text.ParsePosition);
     method public final int parseOffsetISO8601(String, java.text.ParsePosition);
     method public int parseOffsetLocalizedGMT(String, java.text.ParsePosition);
@@ -3858,8 +3922,8 @@ package android.icu.text {
   }
 
   public abstract class TimeZoneNames implements java.io.Serializable {
-    method public abstract java.util.Set<java.lang.String> getAvailableMetaZoneIDs();
-    method public abstract java.util.Set<java.lang.String> getAvailableMetaZoneIDs(String);
+    method public abstract java.util.Set<String> getAvailableMetaZoneIDs();
+    method public abstract java.util.Set<String> getAvailableMetaZoneIDs(String);
     method public final String getDisplayName(String, android.icu.text.TimeZoneNames.NameType, long);
     method public String getExemplarLocationName(String);
     method public static android.icu.text.TimeZoneNames getInstance(android.icu.util.ULocale);
@@ -3885,13 +3949,13 @@ package android.icu.text {
     method public static final android.icu.text.Transliterator createFromRules(String, String, int);
     method public void filteredTransliterate(android.icu.text.Replaceable, android.icu.text.Transliterator.Position, boolean);
     method public final void finishTransliteration(android.icu.text.Replaceable, android.icu.text.Transliterator.Position);
-    method public static final java.util.Enumeration<java.lang.String> getAvailableIDs();
-    method public static final java.util.Enumeration<java.lang.String> getAvailableSources();
-    method public static final java.util.Enumeration<java.lang.String> getAvailableTargets(String);
-    method public static final java.util.Enumeration<java.lang.String> getAvailableVariants(String, String);
+    method public static final java.util.Enumeration<String> getAvailableIDs();
+    method public static final java.util.Enumeration<String> getAvailableSources();
+    method public static final java.util.Enumeration<String> getAvailableTargets(String);
+    method public static final java.util.Enumeration<String> getAvailableVariants(String, String);
     method public static final String getDisplayName(String);
-    method public static String getDisplayName(String, java.util.Locale);
     method public static String getDisplayName(String, android.icu.util.ULocale);
+    method public static String getDisplayName(String, java.util.Locale);
     method public android.icu.text.Transliterator[] getElements();
     method public final android.icu.text.UnicodeFilter getFilter();
     method public final String getID();
@@ -3903,21 +3967,21 @@ package android.icu.text {
     method public android.icu.text.UnicodeSet getTargetSet();
     method public void setFilter(android.icu.text.UnicodeFilter);
     method public String toRules(boolean);
-    method public final int transliterate(android.icu.text.Replaceable, int, int);
     method public final void transliterate(android.icu.text.Replaceable);
-    method public final String transliterate(String);
-    method public final void transliterate(android.icu.text.Replaceable, android.icu.text.Transliterator.Position, String);
-    method public final void transliterate(android.icu.text.Replaceable, android.icu.text.Transliterator.Position, int);
     method public final void transliterate(android.icu.text.Replaceable, android.icu.text.Transliterator.Position);
+    method public final void transliterate(android.icu.text.Replaceable, android.icu.text.Transliterator.Position, int);
+    method public final void transliterate(android.icu.text.Replaceable, android.icu.text.Transliterator.Position, String);
+    method public final int transliterate(android.icu.text.Replaceable, int, int);
+    method public final String transliterate(String);
     field public static final int FORWARD = 0; // 0x0
     field public static final int REVERSE = 1; // 0x1
   }
 
   public static class Transliterator.Position {
     ctor public Transliterator.Position();
+    ctor public Transliterator.Position(android.icu.text.Transliterator.Position);
     ctor public Transliterator.Position(int, int, int);
     ctor public Transliterator.Position(int, int, int, int);
-    ctor public Transliterator.Position(android.icu.text.Transliterator.Position);
     method public void set(android.icu.text.Transliterator.Position);
     method public final void validate(int);
     field public int contextLimit;
@@ -3926,23 +3990,23 @@ package android.icu.text {
     field public int start;
   }
 
-  public abstract class UCharacterIterator implements java.lang.Cloneable {
+  public abstract class UCharacterIterator implements Cloneable {
     ctor protected UCharacterIterator();
-    method public Object clone() throws java.lang.CloneNotSupportedException;
+    method public Object clone() throws CloneNotSupportedException;
     method public abstract int current();
     method public int currentCodePoint();
     method public java.text.CharacterIterator getCharacterIterator();
     method public abstract int getIndex();
     method public static final android.icu.text.UCharacterIterator getInstance(android.icu.text.Replaceable);
-    method public static final android.icu.text.UCharacterIterator getInstance(String);
     method public static final android.icu.text.UCharacterIterator getInstance(char[]);
     method public static final android.icu.text.UCharacterIterator getInstance(char[], int, int);
+    method public static final android.icu.text.UCharacterIterator getInstance(String);
     method public static final android.icu.text.UCharacterIterator getInstance(StringBuffer);
     method public static final android.icu.text.UCharacterIterator getInstance(java.text.CharacterIterator);
     method public abstract int getLength();
-    method public abstract int getText(char[], int);
-    method public final int getText(char[]);
     method public String getText();
+    method public final int getText(char[]);
+    method public abstract int getText(char[], int);
     method public int moveCodePointIndex(int);
     method public int moveIndex(int);
     method public abstract int next();
@@ -3975,7 +4039,7 @@ package android.icu.text {
     field public static final int U_PARTIAL_MATCH = 1; // 0x1
   }
 
-  public class UnicodeSet extends android.icu.text.UnicodeFilter implements java.lang.Comparable<android.icu.text.UnicodeSet> android.icu.util.Freezable<android.icu.text.UnicodeSet> java.lang.Iterable<java.lang.String> {
+  public class UnicodeSet extends android.icu.text.UnicodeFilter implements Comparable<android.icu.text.UnicodeSet> android.icu.util.Freezable<android.icu.text.UnicodeSet> Iterable<String> {
     ctor public UnicodeSet();
     ctor public UnicodeSet(android.icu.text.UnicodeSet);
     ctor public UnicodeSet(int, int);
@@ -3987,16 +4051,16 @@ package android.icu.text {
     ctor public UnicodeSet(String, java.text.ParsePosition, android.icu.text.SymbolTable, int);
     method public StringBuffer _generatePattern(StringBuffer, boolean);
     method public StringBuffer _generatePattern(StringBuffer, boolean, boolean);
-    method public android.icu.text.UnicodeSet add(int, int);
     method public final android.icu.text.UnicodeSet add(int);
+    method public android.icu.text.UnicodeSet add(int, int);
     method public final android.icu.text.UnicodeSet add(CharSequence);
     method public android.icu.text.UnicodeSet add(Iterable<?>);
+    method public android.icu.text.UnicodeSet addAll(android.icu.text.UnicodeSet);
     method public android.icu.text.UnicodeSet addAll(int, int);
     method public final android.icu.text.UnicodeSet addAll(CharSequence);
-    method public android.icu.text.UnicodeSet addAll(android.icu.text.UnicodeSet);
     method public android.icu.text.UnicodeSet addAll(Iterable<?>);
-    method public <T extends java.lang.CharSequence> android.icu.text.UnicodeSet addAll(T...);
-    method public <T extends java.util.Collection<java.lang.String>> T addAllTo(T);
+    method public <T extends CharSequence> android.icu.text.UnicodeSet addAll(T...);
+    method public <T extends java.util.Collection<String>> T addAllTo(T);
     method public void addMatchSetTo(android.icu.text.UnicodeSet);
     method public android.icu.text.UnicodeSet applyIntPropertyValue(int, int);
     method public final android.icu.text.UnicodeSet applyPattern(String);
@@ -4009,30 +4073,32 @@ package android.icu.text {
     method public Object clone();
     method public android.icu.text.UnicodeSet cloneAsThawed();
     method public android.icu.text.UnicodeSet closeOver(int);
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public java.util.stream.IntStream codePointStream();
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public Iterable<Integer> codePoints();
     method public android.icu.text.UnicodeSet compact();
     method public int compareTo(android.icu.text.UnicodeSet);
     method public int compareTo(android.icu.text.UnicodeSet, android.icu.text.UnicodeSet.ComparisonStyle);
-    method public int compareTo(Iterable<java.lang.String>);
-    method public android.icu.text.UnicodeSet complement(int, int);
-    method public final android.icu.text.UnicodeSet complement(int);
+    method public int compareTo(Iterable<String>);
     method public android.icu.text.UnicodeSet complement();
+    method public final android.icu.text.UnicodeSet complement(int);
+    method public android.icu.text.UnicodeSet complement(int, int);
     method public final android.icu.text.UnicodeSet complement(CharSequence);
-    method public final android.icu.text.UnicodeSet complementAll(CharSequence);
     method public android.icu.text.UnicodeSet complementAll(android.icu.text.UnicodeSet);
+    method public final android.icu.text.UnicodeSet complementAll(CharSequence);
     method public boolean contains(int);
     method public boolean contains(int, int);
     method public final boolean contains(CharSequence);
     method public boolean containsAll(android.icu.text.UnicodeSet);
+    method public <T extends CharSequence> boolean containsAll(Iterable<T>);
     method public boolean containsAll(String);
-    method public <T extends java.lang.CharSequence> boolean containsAll(Iterable<T>);
-    method public boolean containsNone(int, int);
     method public boolean containsNone(android.icu.text.UnicodeSet);
+    method public boolean containsNone(int, int);
     method public boolean containsNone(CharSequence);
-    method public <T extends java.lang.CharSequence> boolean containsNone(Iterable<T>);
-    method public final boolean containsSome(int, int);
+    method public <T extends CharSequence> boolean containsNone(Iterable<T>);
     method public final boolean containsSome(android.icu.text.UnicodeSet);
+    method public final boolean containsSome(int, int);
     method public final boolean containsSome(CharSequence);
-    method public final <T extends java.lang.CharSequence> boolean containsSome(Iterable<T>);
+    method public final <T extends CharSequence> boolean containsSome(Iterable<T>);
     method public android.icu.text.UnicodeSet freeze();
     method public static android.icu.text.UnicodeSet from(CharSequence);
     method public static android.icu.text.UnicodeSet fromAll(CharSequence);
@@ -4043,30 +4109,33 @@ package android.icu.text {
     method public int indexOf(int);
     method public boolean isEmpty();
     method public boolean isFrozen();
-    method public java.util.Iterator<java.lang.String> iterator();
+    method public java.util.Iterator<String> iterator();
     method public boolean matchesIndexValue(int);
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public java.util.stream.Stream<android.icu.text.UnicodeSet.EntryRange> rangeStream();
     method public Iterable<android.icu.text.UnicodeSet.EntryRange> ranges();
-    method public android.icu.text.UnicodeSet remove(int, int);
     method public final android.icu.text.UnicodeSet remove(int);
+    method public android.icu.text.UnicodeSet remove(int, int);
     method public final android.icu.text.UnicodeSet remove(CharSequence);
-    method public final android.icu.text.UnicodeSet removeAll(CharSequence);
     method public android.icu.text.UnicodeSet removeAll(android.icu.text.UnicodeSet);
-    method public <T extends java.lang.CharSequence> android.icu.text.UnicodeSet removeAll(Iterable<T>);
+    method public final android.icu.text.UnicodeSet removeAll(CharSequence);
+    method public <T extends CharSequence> android.icu.text.UnicodeSet removeAll(Iterable<T>);
     method public final android.icu.text.UnicodeSet removeAllStrings();
-    method public android.icu.text.UnicodeSet retain(int, int);
     method public final android.icu.text.UnicodeSet retain(int);
+    method public android.icu.text.UnicodeSet retain(int, int);
     method public final android.icu.text.UnicodeSet retain(CharSequence);
-    method public final android.icu.text.UnicodeSet retainAll(CharSequence);
     method public android.icu.text.UnicodeSet retainAll(android.icu.text.UnicodeSet);
-    method public <T extends java.lang.CharSequence> android.icu.text.UnicodeSet retainAll(Iterable<T>);
-    method public android.icu.text.UnicodeSet set(int, int);
+    method public final android.icu.text.UnicodeSet retainAll(CharSequence);
+    method public <T extends CharSequence> android.icu.text.UnicodeSet retainAll(Iterable<T>);
     method public android.icu.text.UnicodeSet set(android.icu.text.UnicodeSet);
+    method public android.icu.text.UnicodeSet set(int, int);
     method public int size();
     method public int span(CharSequence, android.icu.text.UnicodeSet.SpanCondition);
     method public int span(CharSequence, int, android.icu.text.UnicodeSet.SpanCondition);
     method public int spanBack(CharSequence, android.icu.text.UnicodeSet.SpanCondition);
     method public int spanBack(CharSequence, int, android.icu.text.UnicodeSet.SpanCondition);
-    method public java.util.Collection<java.lang.String> strings();
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public java.util.stream.Stream<String> stream();
+    method @FlaggedApi("com.android.icu.icu_26q2_api") public java.util.stream.Stream<String> stringStream();
+    method public java.util.Collection<String> strings();
     method public String toPattern(boolean);
     field public static final int ADD_CASE_MAPPINGS = 4; // 0x4
     field public static final android.icu.text.UnicodeSet ALL_CODE_POINTS;
@@ -4098,13 +4167,13 @@ package android.icu.text {
   }
 
   public class UnicodeSetIterator {
-    ctor public UnicodeSetIterator(android.icu.text.UnicodeSet);
     ctor public UnicodeSetIterator();
+    ctor public UnicodeSetIterator(android.icu.text.UnicodeSet);
     method public String getString();
     method public boolean next();
     method public boolean nextRange();
-    method public void reset(android.icu.text.UnicodeSet);
     method public void reset();
+    method public void reset(android.icu.text.UnicodeSet);
     method public android.icu.text.UnicodeSetIterator skipToStrings();
     field public static int IS_STRING;
     field public int codepoint;
@@ -4146,20 +4215,20 @@ package android.icu.util {
   public class BuddhistCalendar extends android.icu.util.GregorianCalendar {
     ctor public BuddhistCalendar();
     ctor public BuddhistCalendar(android.icu.util.TimeZone);
-    ctor public BuddhistCalendar(java.util.Locale);
-    ctor public BuddhistCalendar(android.icu.util.ULocale);
-    ctor public BuddhistCalendar(android.icu.util.TimeZone, java.util.Locale);
     ctor public BuddhistCalendar(android.icu.util.TimeZone, android.icu.util.ULocale);
-    ctor public BuddhistCalendar(java.util.Date);
+    ctor public BuddhistCalendar(android.icu.util.TimeZone, java.util.Locale);
+    ctor public BuddhistCalendar(android.icu.util.ULocale);
     ctor public BuddhistCalendar(int, int, int);
     ctor public BuddhistCalendar(int, int, int, int, int, int);
+    ctor public BuddhistCalendar(java.util.Date);
+    ctor public BuddhistCalendar(java.util.Locale);
     field public static final int BE = 0; // 0x0
   }
 
-  public abstract class Calendar implements java.lang.Cloneable java.lang.Comparable<android.icu.util.Calendar> java.io.Serializable {
+  public abstract class Calendar implements Cloneable Comparable<android.icu.util.Calendar> java.io.Serializable {
     ctor protected Calendar();
-    ctor protected Calendar(android.icu.util.TimeZone, java.util.Locale);
     ctor protected Calendar(android.icu.util.TimeZone, android.icu.util.ULocale);
+    ctor protected Calendar(android.icu.util.TimeZone, java.util.Locale);
     method public void add(int, int);
     method public boolean after(Object);
     method public boolean before(Object);
@@ -4177,18 +4246,18 @@ package android.icu.util {
     method @Deprecated protected int computeZoneOffset(long, int);
     method public int fieldDifference(java.util.Date, int);
     method protected String fieldName(int);
-    method protected static final long floorDivide(long, long);
     method protected static final int floorDivide(int, int);
     method protected static final int floorDivide(int, int, int[]);
     method protected static final int floorDivide(long, int, int[]);
+    method protected static final long floorDivide(long, long);
     method public final int get(int);
     method public int getActualMaximum(int);
     method public int getActualMinimum(int);
     method public static java.util.Locale[] getAvailableLocales();
-    method public android.icu.text.DateFormat getDateTimeFormat(int, int, java.util.Locale);
     method public android.icu.text.DateFormat getDateTimeFormat(int, int, android.icu.util.ULocale);
-    method public String getDisplayName(java.util.Locale);
+    method public android.icu.text.DateFormat getDateTimeFormat(int, int, java.util.Locale);
     method public String getDisplayName(android.icu.util.ULocale);
+    method public String getDisplayName(java.util.Locale);
     method public final int getFieldCount();
     method protected int[][][] getFieldResolutionTable();
     method public int getFirstDayOfWeek();
@@ -4199,10 +4268,10 @@ package android.icu.util {
     method protected final int getGregorianYear();
     method public static android.icu.util.Calendar getInstance();
     method public static android.icu.util.Calendar getInstance(android.icu.util.TimeZone);
-    method public static android.icu.util.Calendar getInstance(java.util.Locale);
-    method public static android.icu.util.Calendar getInstance(android.icu.util.ULocale);
-    method public static android.icu.util.Calendar getInstance(android.icu.util.TimeZone, java.util.Locale);
     method public static android.icu.util.Calendar getInstance(android.icu.util.TimeZone, android.icu.util.ULocale);
+    method public static android.icu.util.Calendar getInstance(android.icu.util.TimeZone, java.util.Locale);
+    method public static android.icu.util.Calendar getInstance(android.icu.util.ULocale);
+    method public static android.icu.util.Calendar getInstance(java.util.Locale);
     method public static final String[] getKeywordValuesForLocale(String, android.icu.util.ULocale, boolean);
     method public final int getLeastMaximum(int);
     method protected int getLimit(int, int);
@@ -4225,9 +4294,9 @@ package android.icu.util {
     method protected int handleComputeJulianDay(int);
     method protected abstract int handleComputeMonthStart(int, int, boolean);
     method protected int[] handleCreateFields();
-    method protected android.icu.text.DateFormat handleGetDateFormat(String, java.util.Locale);
-    method protected android.icu.text.DateFormat handleGetDateFormat(String, String, java.util.Locale);
     method protected android.icu.text.DateFormat handleGetDateFormat(String, android.icu.util.ULocale);
+    method protected android.icu.text.DateFormat handleGetDateFormat(String, String, java.util.Locale);
+    method protected android.icu.text.DateFormat handleGetDateFormat(String, java.util.Locale);
     method protected abstract int handleGetExtendedYear();
     method protected abstract int handleGetLimit(int, int);
     method protected int handleGetMonthLength(int, int);
@@ -4241,8 +4310,8 @@ package android.icu.util {
     method protected static final boolean isGregorianLeapYear(int);
     method public boolean isLenient();
     method public final boolean isSet(int);
-    method public boolean isWeekend(java.util.Date);
     method public boolean isWeekend();
+    method public boolean isWeekend(java.util.Date);
     method protected static final int julianDayToDayOfWeek(int);
     method protected static final long julianDayToMillis(int);
     method protected static final int millisToJulianDay(long);
@@ -4270,8 +4339,8 @@ package android.icu.util {
     method protected void validateField(int);
     method protected final void validateField(int, int, int);
     method protected void validateFields();
-    method protected int weekNumber(int, int, int);
     method protected final int weekNumber(int, int);
+    method protected int weekNumber(int, int, int);
     field public static final int AM = 0; // 0x0
     field public static final int AM_PM = 9; // 0x9
     field public static final int APRIL = 3; // 0x3
@@ -4358,16 +4427,16 @@ package android.icu.util {
 
   public class ChineseCalendar extends android.icu.util.Calendar {
     ctor public ChineseCalendar();
-    ctor public ChineseCalendar(java.util.Date);
-    ctor public ChineseCalendar(int, int, int, int);
-    ctor public ChineseCalendar(int, int, int, int, int, int, int);
-    ctor public ChineseCalendar(int, int, int, int, int);
-    ctor public ChineseCalendar(int, int, int, int, int, int, int, int);
-    ctor public ChineseCalendar(java.util.Locale);
     ctor public ChineseCalendar(android.icu.util.TimeZone);
+    ctor public ChineseCalendar(android.icu.util.TimeZone, android.icu.util.ULocale);
     ctor public ChineseCalendar(android.icu.util.TimeZone, java.util.Locale);
     ctor public ChineseCalendar(android.icu.util.ULocale);
-    ctor public ChineseCalendar(android.icu.util.TimeZone, android.icu.util.ULocale);
+    ctor public ChineseCalendar(int, int, int, int);
+    ctor public ChineseCalendar(int, int, int, int, int);
+    ctor public ChineseCalendar(int, int, int, int, int, int, int);
+    ctor public ChineseCalendar(int, int, int, int, int, int, int, int);
+    ctor public ChineseCalendar(java.util.Date);
+    ctor public ChineseCalendar(java.util.Locale);
     method protected int handleComputeMonthStart(int, int, boolean);
     method protected android.icu.text.DateFormat handleGetDateFormat(String, String, android.icu.util.ULocale);
     method protected int handleGetExtendedYear();
@@ -4377,14 +4446,13 @@ package android.icu.util {
   public final class CopticCalendar extends android.icu.util.Calendar {
     ctor public CopticCalendar();
     ctor public CopticCalendar(android.icu.util.TimeZone);
-    ctor public CopticCalendar(java.util.Locale);
-    ctor public CopticCalendar(android.icu.util.ULocale);
-    ctor public CopticCalendar(android.icu.util.TimeZone, java.util.Locale);
     ctor public CopticCalendar(android.icu.util.TimeZone, android.icu.util.ULocale);
+    ctor public CopticCalendar(android.icu.util.TimeZone, java.util.Locale);
+    ctor public CopticCalendar(android.icu.util.ULocale);
     ctor public CopticCalendar(int, int, int);
-    ctor public CopticCalendar(java.util.Date);
     ctor public CopticCalendar(int, int, int, int, int, int);
-    method @Deprecated protected void handleComputeFields(int);
+    ctor public CopticCalendar(java.util.Date);
+    ctor public CopticCalendar(java.util.Locale);
     method protected int handleComputeMonthStart(int, int, boolean);
     method @Deprecated protected int handleGetExtendedYear();
     method protected int handleGetLimit(int, int);
@@ -4416,20 +4484,20 @@ package android.icu.util {
     method public int getDefaultFractionDigits(android.icu.util.Currency.CurrencyUsage);
     method public String getDisplayName();
     method public String getDisplayName(java.util.Locale);
-    method public static android.icu.util.Currency getInstance(java.util.Locale);
     method public static android.icu.util.Currency getInstance(android.icu.util.ULocale);
     method public static android.icu.util.Currency getInstance(String);
+    method public static android.icu.util.Currency getInstance(java.util.Locale);
     method public static final String[] getKeywordValuesForLocale(String, android.icu.util.ULocale, boolean);
-    method public String getName(java.util.Locale, int, boolean[]);
     method public String getName(android.icu.util.ULocale, int, boolean[]);
-    method public String getName(java.util.Locale, int, String, boolean[]);
     method public String getName(android.icu.util.ULocale, int, String, boolean[]);
+    method public String getName(java.util.Locale, int, boolean[]);
+    method public String getName(java.util.Locale, int, String, boolean[]);
     method public int getNumericCode();
     method public double getRoundingIncrement();
     method public double getRoundingIncrement(android.icu.util.Currency.CurrencyUsage);
     method public String getSymbol();
-    method public String getSymbol(java.util.Locale);
     method public String getSymbol(android.icu.util.ULocale);
+    method public String getSymbol(java.util.Locale);
     method public static boolean isAvailable(String, java.util.Date, java.util.Date);
     method public java.util.Currency toJavaCurrency();
     field public static final int FORMAL_SYMBOL_NAME = 4; // 0x4
@@ -4446,10 +4514,10 @@ package android.icu.util {
   }
 
   public class CurrencyAmount extends android.icu.util.Measure {
-    ctor public CurrencyAmount(Number, android.icu.util.Currency);
     ctor public CurrencyAmount(double, android.icu.util.Currency);
-    ctor public CurrencyAmount(Number, java.util.Currency);
     ctor public CurrencyAmount(double, java.util.Currency);
+    ctor public CurrencyAmount(Number, android.icu.util.Currency);
+    ctor public CurrencyAmount(Number, java.util.Currency);
     method public android.icu.util.Currency getCurrency();
   }
 
@@ -4462,14 +4530,13 @@ package android.icu.util {
   public final class EthiopicCalendar extends android.icu.util.Calendar {
     ctor public EthiopicCalendar();
     ctor public EthiopicCalendar(android.icu.util.TimeZone);
-    ctor public EthiopicCalendar(java.util.Locale);
-    ctor public EthiopicCalendar(android.icu.util.ULocale);
-    ctor public EthiopicCalendar(android.icu.util.TimeZone, java.util.Locale);
     ctor public EthiopicCalendar(android.icu.util.TimeZone, android.icu.util.ULocale);
+    ctor public EthiopicCalendar(android.icu.util.TimeZone, java.util.Locale);
+    ctor public EthiopicCalendar(android.icu.util.ULocale);
     ctor public EthiopicCalendar(int, int, int);
-    ctor public EthiopicCalendar(java.util.Date);
     ctor public EthiopicCalendar(int, int, int, int, int, int);
-    method @Deprecated protected void handleComputeFields(int);
+    ctor public EthiopicCalendar(java.util.Date);
+    ctor public EthiopicCalendar(java.util.Locale);
     method protected int handleComputeMonthStart(int, int, boolean);
     method @Deprecated protected int handleGetExtendedYear();
     method @Deprecated protected int handleGetLimit(int, int);
@@ -4490,7 +4557,7 @@ package android.icu.util {
     field public static final int YEKATIT = 5; // 0x5
   }
 
-  public interface Freezable<T> extends java.lang.Cloneable {
+  public interface Freezable<T> extends Cloneable {
     method public T cloneAsThawed();
     method public T freeze();
     method public boolean isFrozen();
@@ -4499,13 +4566,13 @@ package android.icu.util {
   public class GregorianCalendar extends android.icu.util.Calendar {
     ctor public GregorianCalendar();
     ctor public GregorianCalendar(android.icu.util.TimeZone);
-    ctor public GregorianCalendar(java.util.Locale);
-    ctor public GregorianCalendar(android.icu.util.ULocale);
-    ctor public GregorianCalendar(android.icu.util.TimeZone, java.util.Locale);
     ctor public GregorianCalendar(android.icu.util.TimeZone, android.icu.util.ULocale);
+    ctor public GregorianCalendar(android.icu.util.TimeZone, java.util.Locale);
+    ctor public GregorianCalendar(android.icu.util.ULocale);
     ctor public GregorianCalendar(int, int, int);
     ctor public GregorianCalendar(int, int, int, int, int);
     ctor public GregorianCalendar(int, int, int, int, int, int);
+    ctor public GregorianCalendar(java.util.Locale);
     method public final java.util.Date getGregorianChange();
     method protected int handleComputeMonthStart(int, int, boolean);
     method protected int handleGetExtendedYear();
@@ -4521,13 +4588,13 @@ package android.icu.util {
   public class HebrewCalendar extends android.icu.util.Calendar {
     ctor public HebrewCalendar();
     ctor public HebrewCalendar(android.icu.util.TimeZone);
-    ctor public HebrewCalendar(java.util.Locale);
-    ctor public HebrewCalendar(android.icu.util.ULocale);
-    ctor public HebrewCalendar(android.icu.util.TimeZone, java.util.Locale);
     ctor public HebrewCalendar(android.icu.util.TimeZone, android.icu.util.ULocale);
+    ctor public HebrewCalendar(android.icu.util.TimeZone, java.util.Locale);
+    ctor public HebrewCalendar(android.icu.util.ULocale);
     ctor public HebrewCalendar(int, int, int);
-    ctor public HebrewCalendar(java.util.Date);
     ctor public HebrewCalendar(int, int, int, int, int, int);
+    ctor public HebrewCalendar(java.util.Date);
+    ctor public HebrewCalendar(java.util.Locale);
     method protected int handleComputeMonthStart(int, int, boolean);
     method protected int handleGetExtendedYear();
     method protected int handleGetLimit(int, int);
@@ -4547,14 +4614,14 @@ package android.icu.util {
     field public static final int TISHRI = 0; // 0x0
   }
 
-  public class ICUUncheckedIOException extends java.lang.RuntimeException {
+  public class ICUUncheckedIOException extends RuntimeException {
     ctor public ICUUncheckedIOException();
     ctor public ICUUncheckedIOException(String);
-    ctor public ICUUncheckedIOException(Throwable);
     ctor public ICUUncheckedIOException(String, Throwable);
+    ctor public ICUUncheckedIOException(Throwable);
   }
 
-  public class IllformedLocaleException extends java.lang.RuntimeException {
+  public class IllformedLocaleException extends RuntimeException {
     ctor public IllformedLocaleException();
     ctor public IllformedLocaleException(String);
     ctor public IllformedLocaleException(String, int);
@@ -4564,13 +4631,13 @@ package android.icu.util {
   public class IndianCalendar extends android.icu.util.Calendar {
     ctor public IndianCalendar();
     ctor public IndianCalendar(android.icu.util.TimeZone);
-    ctor public IndianCalendar(java.util.Locale);
-    ctor public IndianCalendar(android.icu.util.ULocale);
-    ctor public IndianCalendar(android.icu.util.TimeZone, java.util.Locale);
     ctor public IndianCalendar(android.icu.util.TimeZone, android.icu.util.ULocale);
-    ctor public IndianCalendar(java.util.Date);
+    ctor public IndianCalendar(android.icu.util.TimeZone, java.util.Locale);
+    ctor public IndianCalendar(android.icu.util.ULocale);
     ctor public IndianCalendar(int, int, int);
     ctor public IndianCalendar(int, int, int, int, int, int);
+    ctor public IndianCalendar(java.util.Date);
+    ctor public IndianCalendar(java.util.Locale);
     method protected int handleComputeMonthStart(int, int, boolean);
     method protected int handleGetExtendedYear();
     method protected int handleGetLimit(int, int);
@@ -4592,13 +4659,13 @@ package android.icu.util {
   public class IslamicCalendar extends android.icu.util.Calendar {
     ctor public IslamicCalendar();
     ctor public IslamicCalendar(android.icu.util.TimeZone);
-    ctor public IslamicCalendar(java.util.Locale);
-    ctor public IslamicCalendar(android.icu.util.ULocale);
-    ctor public IslamicCalendar(android.icu.util.TimeZone, java.util.Locale);
     ctor public IslamicCalendar(android.icu.util.TimeZone, android.icu.util.ULocale);
-    ctor public IslamicCalendar(java.util.Date);
+    ctor public IslamicCalendar(android.icu.util.TimeZone, java.util.Locale);
+    ctor public IslamicCalendar(android.icu.util.ULocale);
     ctor public IslamicCalendar(int, int, int);
     ctor public IslamicCalendar(int, int, int, int, int, int);
+    ctor public IslamicCalendar(java.util.Date);
+    ctor public IslamicCalendar(java.util.Locale);
     method public android.icu.util.IslamicCalendar.CalculationType getCalculationType();
     method protected int handleComputeMonthStart(int, int, boolean);
     method protected int handleGetExtendedYear();
@@ -4628,14 +4695,14 @@ package android.icu.util {
   public class JapaneseCalendar extends android.icu.util.GregorianCalendar {
     ctor public JapaneseCalendar();
     ctor public JapaneseCalendar(android.icu.util.TimeZone);
-    ctor public JapaneseCalendar(java.util.Locale);
-    ctor public JapaneseCalendar(android.icu.util.ULocale);
-    ctor public JapaneseCalendar(android.icu.util.TimeZone, java.util.Locale);
     ctor public JapaneseCalendar(android.icu.util.TimeZone, android.icu.util.ULocale);
-    ctor public JapaneseCalendar(java.util.Date);
-    ctor public JapaneseCalendar(int, int, int, int);
+    ctor public JapaneseCalendar(android.icu.util.TimeZone, java.util.Locale);
+    ctor public JapaneseCalendar(android.icu.util.ULocale);
     ctor public JapaneseCalendar(int, int, int);
+    ctor public JapaneseCalendar(int, int, int, int);
     ctor public JapaneseCalendar(int, int, int, int, int, int);
+    ctor public JapaneseCalendar(java.util.Date);
+    ctor public JapaneseCalendar(java.util.Locale);
     field public static final int HEISEI;
     field public static final int MEIJI;
     field public static final int REIWA;
@@ -4646,8 +4713,8 @@ package android.icu.util {
   public final class LocaleData {
     method public static android.icu.util.VersionInfo getCLDRVersion();
     method public String getDelimiter(int);
-    method public static android.icu.util.LocaleData getInstance(android.icu.util.ULocale);
     method public static android.icu.util.LocaleData getInstance();
+    method public static android.icu.util.LocaleData getInstance(android.icu.util.ULocale);
     method public static android.icu.util.LocaleData.MeasurementSystem getMeasurementSystem(android.icu.util.ULocale);
     method public boolean getNoSubstitute();
     method public static android.icu.util.LocaleData.PaperSize getPaperSize(android.icu.util.ULocale);
@@ -4677,9 +4744,9 @@ package android.icu.util {
 
   public class MeasureUnit implements java.io.Serializable {
     method public static android.icu.util.MeasureUnit forIdentifier(String);
-    method public static java.util.Set<android.icu.util.MeasureUnit> getAvailable(String);
     method public static java.util.Set<android.icu.util.MeasureUnit> getAvailable();
-    method public static java.util.Set<java.lang.String> getAvailableTypes();
+    method public static java.util.Set<android.icu.util.MeasureUnit> getAvailable(String);
+    method public static java.util.Set<String> getAvailableTypes();
     method public android.icu.util.MeasureUnit.Complexity getComplexity();
     method public int getDimensionality();
     method public String getIdentifier();
@@ -4767,6 +4834,7 @@ package android.icu.util {
     field public static final android.icu.util.MeasureUnit KILOWATT_HOUR;
     field public static final android.icu.util.MeasureUnit KILOWATT_HOUR_PER_100_KILOMETER;
     field public static final android.icu.util.MeasureUnit KNOT;
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.util.MeasureUnit LIGHT_SPEED;
     field public static final android.icu.util.MeasureUnit LIGHT_YEAR;
     field public static final android.icu.util.MeasureUnit LITER;
     field public static final android.icu.util.MeasureUnit LITER_PER_100KILOMETERS;
@@ -4782,7 +4850,7 @@ package android.icu.util {
     field public static final android.icu.util.MeasureUnit METER;
     field public static final android.icu.util.MeasureUnit METER_PER_SECOND;
     field public static final android.icu.util.MeasureUnit METER_PER_SECOND_SQUARED;
-    field public static final android.icu.util.MeasureUnit METRIC_TON;
+    field @Deprecated @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.util.MeasureUnit METRIC_TON;
     field public static final android.icu.util.MeasureUnit MICROGRAM;
     field public static final android.icu.util.MeasureUnit MICROMETER;
     field public static final android.icu.util.MeasureUnit MICROSECOND;
@@ -4795,7 +4863,7 @@ package android.icu.util {
     field public static final android.icu.util.MeasureUnit MILLIBAR;
     field public static final android.icu.util.MeasureUnit MILLIGRAM;
     field public static final android.icu.util.MeasureUnit MILLIGRAM_OFGLUCOSE_PER_DECILITER;
-    field public static final android.icu.util.MeasureUnit MILLIGRAM_PER_DECILITER;
+    field @Deprecated @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.util.MeasureUnit MILLIGRAM_PER_DECILITER;
     field public static final android.icu.util.MeasureUnit MILLILITER;
     field public static final android.icu.util.MeasureUnit MILLIMETER;
     field public static final android.icu.util.MeasureUnit MILLIMETER_OF_MERCURY;
@@ -4807,6 +4875,7 @@ package android.icu.util {
     field public static final android.icu.util.MeasureUnit NANOMETER;
     field public static final android.icu.util.MeasureUnit NANOSECOND;
     field public static final android.icu.util.MeasureUnit NAUTICAL_MILE;
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.util.MeasureUnit NIGHT;
     field public static final android.icu.util.MeasureUnit OHM;
     field public static final android.icu.util.MeasureUnit OUNCE;
     field public static final android.icu.util.MeasureUnit OUNCE_TROY;
@@ -4880,6 +4949,10 @@ package android.icu.util {
     enum_constant public static final android.icu.util.MeasureUnit.MeasurePrefix PEBI;
     enum_constant public static final android.icu.util.MeasureUnit.MeasurePrefix PETA;
     enum_constant public static final android.icu.util.MeasureUnit.MeasurePrefix PICO;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.util.MeasureUnit.MeasurePrefix QUECTO;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.util.MeasureUnit.MeasurePrefix QUETTA;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.util.MeasureUnit.MeasurePrefix RONNA;
+    enum_constant @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.util.MeasureUnit.MeasurePrefix RONTO;
     enum_constant public static final android.icu.util.MeasureUnit.MeasurePrefix TEBI;
     enum_constant public static final android.icu.util.MeasureUnit.MeasurePrefix TERA;
     enum_constant public static final android.icu.util.MeasureUnit.MeasurePrefix YOBI;
@@ -4911,13 +4984,13 @@ package android.icu.util {
   public class TaiwanCalendar extends android.icu.util.GregorianCalendar {
     ctor public TaiwanCalendar();
     ctor public TaiwanCalendar(android.icu.util.TimeZone);
-    ctor public TaiwanCalendar(java.util.Locale);
-    ctor public TaiwanCalendar(android.icu.util.ULocale);
-    ctor public TaiwanCalendar(android.icu.util.TimeZone, java.util.Locale);
     ctor public TaiwanCalendar(android.icu.util.TimeZone, android.icu.util.ULocale);
-    ctor public TaiwanCalendar(java.util.Date);
+    ctor public TaiwanCalendar(android.icu.util.TimeZone, java.util.Locale);
+    ctor public TaiwanCalendar(android.icu.util.ULocale);
     ctor public TaiwanCalendar(int, int, int);
     ctor public TaiwanCalendar(int, int, int, int, int, int);
+    ctor public TaiwanCalendar(java.util.Date);
+    ctor public TaiwanCalendar(java.util.Locale);
     field public static final int BEFORE_MINGUO = 0; // 0x0
     field public static final int MINGUO = 1; // 0x1
   }
@@ -4926,26 +4999,26 @@ package android.icu.util {
     method public static android.icu.util.TimeUnit[] values();
   }
 
-  public abstract class TimeZone implements java.lang.Cloneable android.icu.util.Freezable<android.icu.util.TimeZone> java.io.Serializable {
+  public abstract class TimeZone implements Cloneable android.icu.util.Freezable<android.icu.util.TimeZone> java.io.Serializable {
     ctor public TimeZone();
     method public Object clone();
     method public android.icu.util.TimeZone cloneAsThawed();
     method public static int countEquivalentIDs(String);
     method public android.icu.util.TimeZone freeze();
-    method public static java.util.Set<java.lang.String> getAvailableIDs(android.icu.util.TimeZone.SystemTimeZoneType, String, Integer);
+    method public static String[] getAvailableIDs();
+    method public static java.util.Set<String> getAvailableIDs(android.icu.util.TimeZone.SystemTimeZoneType, String, Integer);
     method public static String[] getAvailableIDs(int);
     method public static String[] getAvailableIDs(String);
-    method public static String[] getAvailableIDs();
     method public static String getCanonicalID(String);
     method public static String getCanonicalID(String, boolean[]);
     method public int getDSTSavings();
     method public static android.icu.util.TimeZone getDefault();
     method public final String getDisplayName();
-    method public final String getDisplayName(java.util.Locale);
     method public final String getDisplayName(android.icu.util.ULocale);
     method public final String getDisplayName(boolean, int);
-    method public String getDisplayName(boolean, int, java.util.Locale);
     method public String getDisplayName(boolean, int, android.icu.util.ULocale);
+    method public String getDisplayName(boolean, int, java.util.Locale);
+    method public final String getDisplayName(java.util.Locale);
     method public static String getEquivalentID(String, int);
     method public static android.icu.util.TimeZone getFrozenTimeZone(String);
     method public String getID();
@@ -4988,20 +5061,20 @@ package android.icu.util {
     enum_constant public static final android.icu.util.TimeZone.SystemTimeZoneType CANONICAL_LOCATION;
   }
 
-  public final class ULocale implements java.lang.Comparable<android.icu.util.ULocale> java.io.Serializable {
+  public final class ULocale implements Comparable<android.icu.util.ULocale> java.io.Serializable {
     ctor public ULocale(String);
     ctor public ULocale(String, String);
     ctor public ULocale(String, String, String);
-    method public static android.icu.util.ULocale acceptLanguage(String, android.icu.util.ULocale[], boolean[]);
     method public static android.icu.util.ULocale acceptLanguage(android.icu.util.ULocale[], android.icu.util.ULocale[], boolean[]);
-    method public static android.icu.util.ULocale acceptLanguage(String, boolean[]);
     method public static android.icu.util.ULocale acceptLanguage(android.icu.util.ULocale[], boolean[]);
+    method public static android.icu.util.ULocale acceptLanguage(String, android.icu.util.ULocale[], boolean[]);
+    method public static android.icu.util.ULocale acceptLanguage(String, boolean[]);
     method public static android.icu.util.ULocale addLikelySubtags(android.icu.util.ULocale);
     method public static String canonicalize(String);
     method public Object clone();
     method public int compareTo(android.icu.util.ULocale);
-    method public static android.icu.util.ULocale createCanonical(String);
     method public static android.icu.util.ULocale createCanonical(android.icu.util.ULocale);
+    method public static android.icu.util.ULocale createCanonical(String);
     method public static android.icu.util.ULocale forLanguageTag(String);
     method public static android.icu.util.ULocale forLocale(java.util.Locale);
     method public static android.icu.util.ULocale[] getAvailableLocales();
@@ -5015,43 +5088,43 @@ package android.icu.util {
     method public static android.icu.util.ULocale getDefault(android.icu.util.ULocale.Category);
     method public String getDisplayCountry();
     method public String getDisplayCountry(android.icu.util.ULocale);
-    method public static String getDisplayCountry(String, String);
     method public static String getDisplayCountry(String, android.icu.util.ULocale);
+    method public static String getDisplayCountry(String, String);
     method public static String getDisplayKeyword(String);
-    method public static String getDisplayKeyword(String, String);
     method public static String getDisplayKeyword(String, android.icu.util.ULocale);
+    method public static String getDisplayKeyword(String, String);
     method public String getDisplayKeywordValue(String);
     method public String getDisplayKeywordValue(String, android.icu.util.ULocale);
-    method public static String getDisplayKeywordValue(String, String, String);
     method public static String getDisplayKeywordValue(String, String, android.icu.util.ULocale);
+    method public static String getDisplayKeywordValue(String, String, String);
     method public String getDisplayLanguage();
     method public String getDisplayLanguage(android.icu.util.ULocale);
-    method public static String getDisplayLanguage(String, String);
     method public static String getDisplayLanguage(String, android.icu.util.ULocale);
+    method public static String getDisplayLanguage(String, String);
     method public String getDisplayLanguageWithDialect();
     method public String getDisplayLanguageWithDialect(android.icu.util.ULocale);
-    method public static String getDisplayLanguageWithDialect(String, String);
     method public static String getDisplayLanguageWithDialect(String, android.icu.util.ULocale);
+    method public static String getDisplayLanguageWithDialect(String, String);
     method public String getDisplayName();
     method public String getDisplayName(android.icu.util.ULocale);
-    method public static String getDisplayName(String, String);
     method public static String getDisplayName(String, android.icu.util.ULocale);
+    method public static String getDisplayName(String, String);
     method public String getDisplayNameWithDialect();
     method public String getDisplayNameWithDialect(android.icu.util.ULocale);
-    method public static String getDisplayNameWithDialect(String, String);
     method public static String getDisplayNameWithDialect(String, android.icu.util.ULocale);
+    method public static String getDisplayNameWithDialect(String, String);
     method public String getDisplayScript();
     method public String getDisplayScript(android.icu.util.ULocale);
-    method public static String getDisplayScript(String, String);
     method public static String getDisplayScript(String, android.icu.util.ULocale);
+    method public static String getDisplayScript(String, String);
     method public String getDisplayVariant();
     method public String getDisplayVariant(android.icu.util.ULocale);
-    method public static String getDisplayVariant(String, String);
     method public static String getDisplayVariant(String, android.icu.util.ULocale);
+    method public static String getDisplayVariant(String, String);
     method public String getExtension(char);
-    method public java.util.Set<java.lang.Character> getExtensionKeys();
-    method public static String getFallback(String);
+    method public java.util.Set<Character> getExtensionKeys();
     method public android.icu.util.ULocale getFallback();
+    method public static String getFallback(String);
     method public String getISO3Country();
     method public static String getISO3Country(String);
     method public String getISO3Language();
@@ -5060,8 +5133,8 @@ package android.icu.util {
     method public static String[] getISOLanguages();
     method public String getKeywordValue(String);
     method public static String getKeywordValue(String, String);
-    method public java.util.Iterator<java.lang.String> getKeywords();
-    method public static java.util.Iterator<java.lang.String> getKeywords(String);
+    method public java.util.Iterator<String> getKeywords();
+    method public static java.util.Iterator<String> getKeywords(String);
     method public String getLanguage();
     method public static String getLanguage(String);
     method public String getLineOrientation();
@@ -5069,8 +5142,8 @@ package android.icu.util {
     method public static String getName(String);
     method public String getScript();
     method public static String getScript(String);
-    method public java.util.Set<java.lang.String> getUnicodeLocaleAttributes();
-    method public java.util.Set<java.lang.String> getUnicodeLocaleKeys();
+    method public java.util.Set<String> getUnicodeLocaleAttributes();
+    method public java.util.Set<String> getUnicodeLocaleKeys();
     method public String getUnicodeLocaleType(String);
     method public String getVariant();
     method public static String getVariant(String);
@@ -5139,13 +5212,13 @@ package android.icu.util {
   }
 
   public final class UniversalTimeScale {
+    method public static android.icu.math.BigDecimal bigDecimalFrom(android.icu.math.BigDecimal, int);
     method public static android.icu.math.BigDecimal bigDecimalFrom(double, int);
     method public static android.icu.math.BigDecimal bigDecimalFrom(long, int);
-    method public static android.icu.math.BigDecimal bigDecimalFrom(android.icu.math.BigDecimal, int);
     method public static long from(long, int);
     method public static long getTimeScaleValue(int, int);
-    method public static android.icu.math.BigDecimal toBigDecimal(long, int);
     method public static android.icu.math.BigDecimal toBigDecimal(android.icu.math.BigDecimal, int);
+    method public static android.icu.math.BigDecimal toBigDecimal(long, int);
     method public static long toLong(long, int);
     field public static final int DB2_TIME = 8; // 0x8
     field public static final int DOTNET_DATE_TIME = 4; // 0x4
@@ -5179,13 +5252,13 @@ package android.icu.util {
     field public Object value;
   }
 
-  public final class VersionInfo implements java.lang.Comparable<android.icu.util.VersionInfo> {
+  public final class VersionInfo implements Comparable<android.icu.util.VersionInfo> {
     method public int compareTo(android.icu.util.VersionInfo);
-    method public static android.icu.util.VersionInfo getInstance(String);
-    method public static android.icu.util.VersionInfo getInstance(int, int, int, int);
-    method public static android.icu.util.VersionInfo getInstance(int, int, int);
-    method public static android.icu.util.VersionInfo getInstance(int, int);
     method public static android.icu.util.VersionInfo getInstance(int);
+    method public static android.icu.util.VersionInfo getInstance(int, int);
+    method public static android.icu.util.VersionInfo getInstance(int, int, int);
+    method public static android.icu.util.VersionInfo getInstance(int, int, int, int);
+    method public static android.icu.util.VersionInfo getInstance(String);
     method public int getMajor();
     method public int getMicro();
     method public int getMilli();
@@ -5202,6 +5275,7 @@ package android.icu.util {
     field public static final android.icu.util.VersionInfo UNICODE_15_0;
     field public static final android.icu.util.VersionInfo UNICODE_15_1;
     field @FlaggedApi("com.android.icu.icu_25q2_api") public static final android.icu.util.VersionInfo UNICODE_16_0;
+    field @FlaggedApi("com.android.icu.icu_26q2_api") public static final android.icu.util.VersionInfo UNICODE_17_0;
     field public static final android.icu.util.VersionInfo UNICODE_1_0;
     field public static final android.icu.util.VersionInfo UNICODE_1_0_1;
     field public static final android.icu.util.VersionInfo UNICODE_1_1_0;

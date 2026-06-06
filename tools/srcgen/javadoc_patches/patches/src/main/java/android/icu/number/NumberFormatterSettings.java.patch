@@ -1,6 +1,6 @@
---- android_icu4j/src/main/java/android/icu/number/NumberFormatterSettings.java	2021-01-19 16:26:27.166668436 +0000
-+++ android_icu4j/src/main/java/android/icu/number/NumberFormatterSettings.java	2021-01-19 16:26:50.834836446 +0000
-@@ -121,19 +121,10 @@
+--- android_icu4j/src/main/java/android/icu/number/NumberFormatterSettings.java	2026-03-19 14:49:00.822362775 +0000
++++ android_icu4j/src/main/java/android/icu/number/NumberFormatterSettings.java	2026-03-19 14:49:22.521540162 +0000
+@@ -124,19 +124,10 @@
       * NumberFormatter.with().unit(Currency.getInstance("USD"))
       * </pre>
       *
@@ -18,9 +18,9 @@
 -     *
 -     * <p>
       * If the input usage is correctly set the output unit <b>will change</b>
-      * according to `usage`, `locale` and `unit` value.
+      * according to {@code usage}, {@code locale} and {@code unit} value.
       * </p>
-@@ -143,7 +134,6 @@
+@@ -146,7 +137,6 @@
       * @return The fluent chain.
       * @see MeasureUnit
       * @see Currency

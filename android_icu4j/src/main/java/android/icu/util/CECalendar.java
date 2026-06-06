@@ -177,8 +177,45 @@ abstract class CECalendar extends Calendar {
     abstract protected int getJDEpochOffset();
 
     /**
+     * {@inheritDoc}
+     * @deprecated This API is ICU internal only.
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    @Override
+    @Deprecated
+    protected void handleComputeFields(int julianDay) {
+        int era, year;
+        int[] fields = new int[3];
+        jdToCE(julianDay, getJDEpochOffset(), fields);
+        internalSet(EXTENDED_YEAR, fields[0]);
+        internalSet(ERA, extendedYearToEra(fields[0]));
+        internalSet(YEAR, extendedYearToYear(fields[0]));
+        internalSet(MONTH, fields[1]);
+        internalSet(ORDINAL_MONTH, fields[1]);
+        internalSet(DAY_OF_MONTH, fields[2]);
+        internalSet(DAY_OF_YEAR, (30 * fields[1]) + fields[2]);
+    }
+
+    /**
+     * Convert extended year to era
+     * @deprecated This API is ICU internal only.
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    @Deprecated
+    abstract protected int extendedYearToEra(int eyear);
+
+    /**
+     * Convert extended year to year
+     * @deprecated This API is ICU internal only.
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    @Deprecated
+    abstract protected int extendedYearToYear(int eyear);
+
+    /**
      * Return JD of start of given month/extended year
      */
+    @Override
     protected int handleComputeMonthStart(int eyear,
                                           int emonth,
                                           boolean useMonth) {
@@ -188,27 +225,29 @@ abstract class CECalendar extends Calendar {
     /**
      * Calculate the limit for a specified type of limit and field
      */
+    @Override
     protected int handleGetLimit(int field, int limitType) {
         return LIMITS[field][limitType];
     }
 
     // (The following method is not called because all existing subclasses
     // override it.
-    ///CLOVER:OFF
+    //CLOVER:OFF
     /**
      * Return the number of days in the given month of the given extended
      * year of this calendar system.  Subclasses should override this
      * method if they can provide a more correct or more efficient
      * implementation than the default implementation in Calendar.
      */
+    @Override
     protected int handleGetMonthLength(int extendedYear, int month)
     {
 
-        // The Ethiopian and Coptic calendars have 13 months, 12 of 30 days each and 
-        // an intercalary month at the end of the year of 5 or 6 days, depending whether 
-        // the year is a leap year or not. The Leap Year follows the same rules as the 
-        // Julian Calendar so that the extra month always has six days in the year before 
-        // a Julian Leap Year.        
+        // The Ethiopian and Coptic calendars have 13 months, 12 of 30 days each and
+        // an intercalary month at the end of the year of 5 or 6 days, depending whether
+        // the year is a leap year or not. The Leap Year follows the same rules as the
+        // Julian Calendar so that the extra month always has six days in the year before
+        // a Julian Leap Year.
         if ((month + 1) % 13 != 0)
         {
             // not intercalary month
@@ -221,7 +260,7 @@ abstract class CECalendar extends Calendar {
         }
 
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
     //-------------------------------------------------------------------------
     // Calendar framework
@@ -293,6 +332,7 @@ abstract class CECalendar extends Calendar {
      *
      * @return       One of 13 possible strings in {"M01".. "M12", "M13"}.
      */
+    @Override
     public String getTemporalMonthCode() {
         if (get(MONTH) == 12) return "M13";
         return super.getTemporalMonthCode();
@@ -306,6 +346,7 @@ abstract class CECalendar extends Calendar {
      * while the "M13" is represent the short thirteen month in each year.
      * @param temporalMonth One of 13 possible strings in {"M01".. "M12", "M13"}.
      */
+    @Override
     public void setTemporalMonthCode( String temporalMonth ) {
         if (temporalMonth.equals("M13")) {
             set(MONTH, 12);

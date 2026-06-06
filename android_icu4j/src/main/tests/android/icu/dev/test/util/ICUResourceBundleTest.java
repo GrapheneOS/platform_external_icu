@@ -38,7 +38,6 @@ import android.icu.impl.Utility;
 import android.icu.text.BreakIterator;
 import android.icu.text.UTF16;
 import android.icu.util.Calendar;
-import android.icu.util.Holiday;
 import android.icu.util.ULocale;
 import android.icu.util.UResourceBundle;
 import android.icu.util.UResourceBundleIterator;
@@ -56,9 +55,9 @@ public final class ICUResourceBundleTest extends CoreTestFmwk {
             // It does not work well in eclipse plug-in test because of class loader configuration??
             // For now, specify resource path explicitly in this test case
             //Enumeration en = testLoader.getResources("META-INF");
-            Enumeration en = testLoader.getResources("android.icu.dev.data");
+            Enumeration<URL> en = testLoader.getResources("android.icu.dev.data");
             for(;en.hasMoreElements();) {
-                URL url = (URL)en.nextElement();
+                URL url = en.nextElement();
                 if (url == null) {
                     warnln("could not load resource data");
                     return;
@@ -97,15 +96,7 @@ public final class ICUResourceBundleTest extends CoreTestFmwk {
     }
     @Test
     public void TestResourceBundleWrapper(){
-        UResourceBundle bundle = UResourceBundle.getBundleInstance("android.icu.impl.data.HolidayBundle", "da_DK");
-        Object o = bundle.getObject("holidays");
-        if(o instanceof Holiday[] ){
-            logln("wrapper mechanism works for Weekend data");
-        }else{
-            errln("Did not get the expected output for Weekend data");
-        }
-
-        bundle = UResourceBundle.getBundleInstance(ICUData.ICU_BASE_NAME, "bogus");
+        UResourceBundle bundle = UResourceBundle.getBundleInstance(ICUData.ICU_BASE_NAME, "bogus");
         if(bundle instanceof UResourceBundle && bundle.getULocale().getName().equals("en_US")){
             logln("wrapper mechanism works for bogus locale");
         }else{
@@ -908,7 +899,7 @@ public final class ICUResourceBundleTest extends CoreTestFmwk {
             @Override
             protected UResourceBundle getParent() {return null;}
             @Override
-            public Enumeration getKeys() {return null;}
+            public Enumeration<String> getKeys() {return null;}
             @Override
             protected Object handleGetObject(String aKey) {return null;}
         }
@@ -970,7 +961,7 @@ public final class ICUResourceBundleTest extends CoreTestFmwk {
         }
         //reset the default
         ULocale.setDefault(defaultLocale);
-        Enumeration keys = bundle.getKeys();
+        Enumeration<String> keys = bundle.getKeys();
         int i=0;
         while(keys.hasMoreElements()){
             logln("key: "+ keys.nextElement());
@@ -1203,7 +1194,7 @@ public final class ICUResourceBundleTest extends CoreTestFmwk {
             // enrure is that we don't crash with a StackOverflowError when trying to retrieve the bundle
         }
         ULocale.setDefault(oldDefaultLocale);
-	}
+    }
         
     @Test
     public void TestPersonUnits() {

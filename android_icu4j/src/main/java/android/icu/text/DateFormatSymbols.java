@@ -26,6 +26,7 @@ import java.util.TreeMap;
 
 import android.icu.impl.CacheBase;
 import android.icu.impl.CalendarUtil;
+import android.icu.impl.EraRules;
 import android.icu.impl.ICUData;
 import android.icu.impl.ICUResourceBundle;
 import android.icu.impl.SoftCache;
@@ -482,6 +483,15 @@ public class DateFormatSymbols implements Serializable, Cloneable {
      * @serial
      */
     String ampms[] = null;
+
+    /**
+     * wide AM and PM strings. For example: "ante meridiem" and "post meridiem".  An array of
+     * 2 strings, indexed by <code>Calendar.AM</code> and
+     * <code>Calendar.PM</code>.
+     * These strings are uncommon but exist in a handful of locales.
+     * @serial
+     */
+    String ampmsWide[] = null;
 
     /**
      * narrow AM and PM strings. For example: "a" and "p".  An array of
@@ -1284,7 +1294,7 @@ public class DateFormatSymbols implements Serializable, Cloneable {
      * @return the weekday strings.
      */
     public String[] getAmPmStrings() {
-        return duplicate(ampms);
+        return getAmPmStrings(FORMAT, ABBREVIATED);
     }
 
     /**
@@ -1292,7 +1302,48 @@ public class DateFormatSymbols implements Serializable, Cloneable {
      * @param newAmpms the new ampm strings.
      */
     public void setAmPmStrings(String[] newAmpms) {
-        ampms = duplicate(newAmpms);
+        setAmPmStrings(newAmpms, FORMAT, ABBREVIATED);
+    }
+
+    /**
+     * Returns am/pm strings with the specified width. For example: "AM" and "PM".
+     * @param context  The usage context. Currently ignored; FORMAT names always returned.
+     * @param width    The width or the AM/PM strings,
+     *                 either WIDE, ABBREVIATED, or NARROW.
+     * @return the weekday strings.
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    public String[] getAmPmStrings(int context, int width) {
+        switch (width) {
+        case WIDE:
+            return duplicate(ampmsWide);
+        case NARROW:
+            return duplicate(ampmsNarrow);
+        default:
+            return duplicate(ampms);
+        }
+    }
+
+    /**
+     * Sets am/pm strings with the specified width. For example: "AM" and "PM".
+     * @param newAmpms the new ampm strings.
+     * @param context  The usage context. Currently ignored; always sets FORMAT names.
+     * @param width    The width or the AM/PM strings,
+     *                 either WIDE, ABBREVIATED, or NARROW.
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    public void setAmPmStrings(String[] newAmpms, int context, int width) {
+        switch (width) {
+        case WIDE:
+            ampmsWide = duplicate(newAmpms);
+            break;
+        case NARROW:
+            ampmsNarrow = duplicate(newAmpms);
+            break;
+        default:
+            ampms = duplicate(newAmpms);
+            break;
+        }
     }
 
     // BEGIN Android-added: Add a getter for ampmsNarrow
@@ -1426,15 +1477,12 @@ public class DateFormatSymbols implements Serializable, Cloneable {
      * Overrides clone.
      */
     @Override
-    public Object clone()
+    public DateFormatSymbols clone()
     {
         try {
-            DateFormatSymbols other = (DateFormatSymbols)super.clone();
-            return other;
+            return (DateFormatSymbols)super.clone();
         } catch (CloneNotSupportedException e) {
-            ///CLOVER:OFF
             throw new ICUCloneNotSupportedException(e);
-            ///CLOVER:ON
         }
     }
 
@@ -1475,6 +1523,7 @@ public class DateFormatSymbols implements Serializable, Cloneable {
                 && Utility.arrayEquals(standaloneShorterWeekdays, that.standaloneShorterWeekdays)
                 && Utility.arrayEquals(standaloneNarrowWeekdays, that.standaloneNarrowWeekdays)
                 && Utility.arrayEquals(ampms, that.ampms)
+                && Utility.arrayEquals(ampmsWide, that.ampmsWide)
                 && Utility.arrayEquals(ampmsNarrow, that.ampmsNarrow)
                 && Utility.arrayEquals(abbreviatedDayPeriods, that.abbreviatedDayPeriods)
                 && Utility.arrayEquals(wideDayPeriods, that.wideDayPeriods)
@@ -1647,6 +1696,7 @@ public class DateFormatSymbols implements Serializable, Cloneable {
         this.standaloneShorterWeekdays = dfs.standaloneShorterWeekdays;
         this.standaloneNarrowWeekdays = dfs.standaloneNarrowWeekdays;
         this.ampms = dfs.ampms;
+        this.ampmsWide = dfs.ampmsWide;
         this.ampmsNarrow = dfs.ampmsNarrow;
         this.timeSeparator = dfs.timeSeparator;
         this.shortQuarters = dfs.shortQuarters;
@@ -1936,6 +1986,47 @@ public class DateFormatSymbols implements Serializable, Cloneable {
     // END Android-changed: Load extra data, e.g. narrow quarters, from the patched constructor.
 
     /**
+     * Convert era names map from CalendarSink to array, filling in missing values from fallback.
+     * @deprecated This API is ICU internal only.
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    @Deprecated
+    protected String[] initEras(String erasKey, Map<String, Map<String, String>> maps,
+            ICUResourceBundle calBundle, int maxEra) {
+        Map<String, String> eraNamesTable = maps.get(erasKey);
+        if (eraNamesTable == null) {
+            return null;
+        }
+        ICUResourceBundle calErasWidthBundle = calBundle.findWithFallback(erasKey);
+        String[] eraArray = new String[maxEra + 1];
+        if (eraArray != null) {
+            for (int eraCode = 0; eraCode <= maxEra; eraCode++) {
+                String eraKey = Integer.toString(eraCode);
+                String eraName = eraNamesTable.get(eraKey);
+                if (eraName != null) {
+                    eraArray[eraCode] = eraName;
+                } else {
+                    // For a map, the sink does not seem to fill in parent entries for keys
+                    // that do not exist in the current bundle, that is why we need to explicitly
+                    // fill these in. Also true in ICU4C. Also pre-set to empty string in case
+                    // there is no parent entry.
+                    eraArray[eraCode] = "";
+                    if (calErasWidthBundle != null) {
+                        ICUResourceBundle calErasWidthKeyBundle = calErasWidthBundle.findWithFallback(eraKey);
+                        if (calErasWidthKeyBundle != null) {
+                            eraName = calErasWidthKeyBundle.getString();
+                            if (eraName != null) {
+                                eraArray[eraCode] = eraName;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return eraArray;
+    }
+
+    /**
      * Initializes format symbols for the locale and calendar type
      * @param desiredLocale The locale whose symbols are desired.
      * @param b Resource bundle provided externally
@@ -1959,6 +2050,8 @@ public class DateFormatSymbols implements Serializable, Cloneable {
             b = (ICUResourceBundle) UResourceBundle
                     .getBundleInstance(ICUData.ICU_BASE_NAME, desiredLocale);
         }
+        // Save the calendarType (with fallback) for later use with initEras:
+        String calTypeForEras = ((calendarType!=null)? calendarType : "gregorian");
 
         // Iterate over the resource bundle data following the fallbacks through different calendar types
         while (calendarType != null) {
@@ -1995,9 +2088,23 @@ public class DateFormatSymbols implements Serializable, Cloneable {
         Map<String, String[]> arrays = calendarSink.arrays;
         Map<String, Map<String, String>> maps = calendarSink.maps;
 
-        eras = arrays.get("eras/abbreviated");
-        eraNames = arrays.get("eras/wide");
-        narrowEras = arrays.get("eras/narrow");
+        // Era setup: Get maxEra from EraRules, get the calendar's era bundle:
+        EraRules eraRules = null;
+        try {
+            eraRules = EraRules.getInstance(calTypeForEras, false);
+        } catch (MissingResourceException e) {
+            // call IDs unsupported in supplmental era rules such as
+            // "iso8601" or bogus "unknown"; fix for here and for
+            // calBundle:
+            calTypeForEras = "gregorian";
+            eraRules = EraRules.getInstance(calTypeForEras, false);
+        }
+        int maxEra = (eraRules != null)? eraRules.getMaxEraCode() : 0;
+        ICUResourceBundle calBundle = b.findWithFallback("calendar/" + calTypeForEras);
+
+        eras = initEras("eras/abbreviated", maps, calBundle, maxEra);
+        eraNames = initEras("eras/wide", maps, calBundle, maxEra);
+        narrowEras = initEras("eras/narrow", maps, calBundle, maxEra);
 
         months = arrays.get("monthNames/format/wide");
         shortMonths = arrays.get("monthNames/format/abbreviated");
@@ -2063,7 +2170,8 @@ public class DateFormatSymbols implements Serializable, Cloneable {
         standaloneNarrowWeekdays[0] = "";  // 1-based
         System.arraycopy(snWeekdays, 0, standaloneNarrowWeekdays, 1, snWeekdays.length);
 
-        ampms = arrays.get("AmPmMarkers");
+        ampms = arrays.get("AmPmMarkersAbbr");
+        ampmsWide = arrays.get("AmPmMarkers");
         ampmsNarrow = arrays.get("AmPmMarkersNarrow");
 
         quarters = arrays.get("quarters/format/wide");
@@ -2431,9 +2539,9 @@ public class DateFormatSymbols implements Serializable, Cloneable {
      * Returns the locale that was used to create this object, or null.
      * This may may differ from the locale requested at the time of
      * this object's creation.  For example, if an object is created
-     * for locale <tt>en_US_CALIFORNIA</tt>, the actual data may be
-     * drawn from <tt>en</tt> (the <i>actual</i> locale), and
-     * <tt>en_US</tt> may be the most specific locale that exists (the
+     * for locale {@code en_US_CALIFORNIA}, the actual data may be
+     * drawn from {@code en} (the <i>actual</i> locale), and
+     * {@code en_US} may be the most specific locale that exists (the
      * <i>valid</i> locale).
      *
      * <p>Note: This method will be implemented in ICU 3.0; ICU 2.8
@@ -2475,9 +2583,9 @@ public class DateFormatSymbols implements Serializable, Cloneable {
     final void setLocale(ULocale valid, ULocale actual) {
         // Change the following to an assertion later
         if ((valid == null) != (actual == null)) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             throw new IllegalArgumentException();
-            ///CLOVER:ON
+            //CLOVER:ON
         }
         // Another check we could do is that the actual locale is at
         // the same level or less specific than the valid locale.

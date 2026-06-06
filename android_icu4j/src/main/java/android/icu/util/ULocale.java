@@ -18,7 +18,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
@@ -93,6 +92,19 @@ import android.icu.text.LocaleDisplayNames.DialectHandling;
  * to canonical form, or the <code>canonicalInstance</code> factory method
  * can be called.
  *
+ * <p>This class provides selectors {@link #VALID_LOCALE} and {@link
+ * #ACTUAL_LOCALE} intended for use in methods named
+ * {@code getLocale()}.  These methods exist in several ICU classes,
+ * including {@link android.icu.util.Calendar}, {@link
+ * android.icu.util.Currency}, {@link android.icu.text.UFormat},
+ * {@link android.icu.text.BreakIterator},
+ * {@link android.icu.text.Collator},
+ * {@link android.icu.text.DateFormatSymbols}, and {@link
+ * android.icu.text.DecimalFormatSymbols} and their subclasses, if
+ * any. Once an object of one of these classes has been created,
+ * {@code getLocale()} may be called on it to determine the valid and
+ * actual locale arrived at during the object's construction.
+ *
  * <p>Note: The <i>actual</i> locale is returned correctly, but the <i>valid</i>
  * locale is not, in most cases.
  *
@@ -102,7 +114,7 @@ import android.icu.text.LocaleDisplayNames.DialectHandling;
  * @author Ram Viswanadha
  */
 @SuppressWarnings("javadoc")    // android.icu.text.Collator is in another project
-public final class ULocale implements Serializable, Comparable<ULocale> {
+public final class ULocale implements Serializable, Comparable<ULocale>, Cloneable {
     // using serialver from jdk1.4.2_05
     private static final long serialVersionUID = 3715177670352309217L;
 
@@ -675,7 +687,7 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * immutable, there is no reason to clone it, so this API returns 'this'.
      */
     @Override
-    public Object clone() {
+    public ULocale clone() {
         return this;
     }
 
@@ -1186,6 +1198,7 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param keywordName name of the keyword whose value is desired. Case insensitive.
      * @return String the value of the keyword as a string
      */
+    @com.android.icu.optimization.NeverInline
     public static String getKeywordValue(String localeID, String keywordName) {
         return new LocaleIDParser(localeID).getKeywordValue(keywordName);
     }
@@ -1729,38 +1742,192 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
         return parser.getName();
     }
 
-    private static synchronized boolean isKnownCanonicalizedLocale(String name) {
-        if (name.equals("c") || name.equals("en") || name.equals("en_US")) {
-            return true;
-        }
-        if (gKnownCanonicalizedCases == null) {
-            List<String> items = Arrays.asList(
-                "af", "af_ZA", "am", "am_ET", "ar", "ar_001", "as", "as_IN", "az", "az_AZ",
-                "be", "be_BY", "bg", "bg_BG", "bn", "bn_IN", "bs", "bs_BA", "ca", "ca_ES",
-                "cs", "cs_CZ", "cy", "cy_GB", "da", "da_DK", "de", "de_DE", "el", "el_GR",
-                "en", "en_GB", "en_US", "es", "es_419", "es_ES", "et", "et_EE", "eu",
-                "eu_ES", "fa", "fa_IR", "fi", "fi_FI", "fil", "fil_PH", "fr", "fr_FR",
-                "ga", "ga_IE", "gl", "gl_ES", "gu", "gu_IN", "he", "he_IL", "hi", "hi_IN",
-                "hr", "hr_HR", "hu", "hu_HU", "hy", "hy_AM", "id", "id_ID", "is", "is_IS",
-                "it", "it_IT", "ja", "ja_JP", "jv", "jv_ID", "ka", "ka_GE", "kk", "kk_KZ",
-                "km", "km_KH", "kn", "kn_IN", "ko", "ko_KR", "ky", "ky_KG", "lo", "lo_LA",
-                "lt", "lt_LT", "lv", "lv_LV", "mk", "mk_MK", "ml", "ml_IN", "mn", "mn_MN",
-                "mr", "mr_IN", "ms", "ms_MY", "my", "my_MM", "nb", "nb_NO", "ne", "ne_NP",
-                "nl", "nl_NL", "no", "or", "or_IN", "pa", "pa_IN", "pl", "pl_PL", "ps", "ps_AF",
-                "pt", "pt_BR", "pt_PT", "ro", "ro_RO", "ru", "ru_RU", "sd", "sd_IN", "si",
-                "si_LK", "sk", "sk_SK", "sl", "sl_SI", "so", "so_SO", "sq", "sq_AL", "sr",
-                "sr_Cyrl_RS", "sr_Latn", "sr_RS", "sv", "sv_SE", "sw", "sw_TZ", "ta",
-                "ta_IN", "te", "te_IN", "th", "th_TH", "tk", "tk_TM", "tr", "tr_TR", "uk",
-                "uk_UA", "ur", "ur_PK", "uz", "uz_UZ", "vi", "vi_VN", "yue", "yue_Hant",
-                "yue_Hant_HK", "yue_HK", "zh", "zh_CN", "zh_Hans", "zh_Hans_CN", "zh_Hant",
-                "zh_Hant_TW", "zh_TW", "zu", "zu_ZA");
-            gKnownCanonicalizedCases = new HashSet<>(items);
-
-        }
-        return gKnownCanonicalizedCases.contains(name);
+    private static final class KnownLocalesHolder {
+        static final Set<String> KNOWN_LOCALES =
+                Set.of(
+                        "c",
+                        "en",
+                        "en_US",
+                        "af",
+                        "af_ZA",
+                        "am",
+                        "am_ET",
+                        "ar",
+                        "ar_001",
+                        "as",
+                        "as_IN",
+                        "az",
+                        "az_AZ",
+                        "be",
+                        "be_BY",
+                        "bg",
+                        "bg_BG",
+                        "bn",
+                        "bn_IN",
+                        "bs",
+                        "bs_BA",
+                        "ca",
+                        "ca_ES",
+                        "cs",
+                        "cs_CZ",
+                        "cy",
+                        "cy_GB",
+                        "da",
+                        "da_DK",
+                        "de",
+                        "de_DE",
+                        "el",
+                        "el_GR",
+                        "en_GB",
+                        "es",
+                        "es_419",
+                        "es_ES",
+                        "et",
+                        "et_EE",
+                        "eu",
+                        "eu_ES",
+                        "fa",
+                        "fa_IR",
+                        "fi",
+                        "fi_FI",
+                        "fil",
+                        "fil_PH",
+                        "fr",
+                        "fr_FR",
+                        "ga",
+                        "ga_IE",
+                        "gl",
+                        "gl_ES",
+                        "gu",
+                        "gu_IN",
+                        "he",
+                        "he_IL",
+                        "hi",
+                        "hi_IN",
+                        "hr",
+                        "hr_HR",
+                        "hu",
+                        "hu_HU",
+                        "hy",
+                        "hy_AM",
+                        "id",
+                        "id_ID",
+                        "is",
+                        "is_IS",
+                        "it",
+                        "it_IT",
+                        "ja",
+                        "ja_JP",
+                        "jv",
+                        "jv_ID",
+                        "ka",
+                        "ka_GE",
+                        "kk",
+                        "kk_KZ",
+                        "km",
+                        "km_KH",
+                        "kn",
+                        "kn_IN",
+                        "ko",
+                        "ko_KR",
+                        "ky",
+                        "ky_KG",
+                        "lo",
+                        "lo_LA",
+                        "lt",
+                        "lt_LT",
+                        "lv",
+                        "lv_LV",
+                        "mk",
+                        "mk_MK",
+                        "ml",
+                        "ml_IN",
+                        "mn",
+                        "mn_MN",
+                        "mr",
+                        "mr_IN",
+                        "ms",
+                        "ms_MY",
+                        "my",
+                        "my_MM",
+                        "nb",
+                        "nb_NO",
+                        "ne",
+                        "ne_NP",
+                        "nl",
+                        "nl_NL",
+                        "no",
+                        "or",
+                        "or_IN",
+                        "pa",
+                        "pa_IN",
+                        "pl",
+                        "pl_PL",
+                        "ps",
+                        "ps_AF",
+                        "pt",
+                        "pt_BR",
+                        "pt_PT",
+                        "ro",
+                        "ro_RO",
+                        "ru",
+                        "ru_RU",
+                        "sd",
+                        "sd_IN",
+                        "si",
+                        "si_LK",
+                        "sk",
+                        "sk_SK",
+                        "sl",
+                        "sl_SI",
+                        "so",
+                        "so_SO",
+                        "sq",
+                        "sq_AL",
+                        "sr",
+                        "sr_Cyrl_RS",
+                        "sr_Latn",
+                        "sr_RS",
+                        "sv",
+                        "sv_SE",
+                        "sw",
+                        "sw_TZ",
+                        "ta",
+                        "ta_IN",
+                        "te",
+                        "te_IN",
+                        "th",
+                        "th_TH",
+                        "tk",
+                        "tk_TM",
+                        "tr",
+                        "tr_TR",
+                        "uk",
+                        "uk_UA",
+                        "ur",
+                        "ur_PK",
+                        "uz",
+                        "uz_UZ",
+                        "vi",
+                        "vi_VN",
+                        "yue",
+                        "yue_Hant",
+                        "yue_Hant_HK",
+                        "yue_HK",
+                        "zh",
+                        "zh_CN",
+                        "zh_Hans",
+                        "zh_Hans_CN",
+                        "zh_Hant",
+                        "zh_Hant_TW",
+                        "zh_TW",
+                        "zu",
+                        "zu_ZA");
     }
 
-    private static Set<String> gKnownCanonicalizedCases = null;
+    private static boolean isKnownCanonicalizedLocale(String name) {
+        return KnownLocalesHolder.KNOWN_LOCALES.contains(name);
+    }
 
     /**
      * <strong>[icu]</strong> Given a keyword and a value, return a new locale with an updated
@@ -2413,7 +2580,7 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
     }
 
     /**
-     * <strong>[icu]</strong> Selector for <tt>getLocale()</tt> indicating the locale of the
+     * <strong>[icu]</strong> Selector for {@code getLocale()} indicating the locale of the
      * resource containing the data.  This is always at or above the
      * valid locale.  If the valid locale does not contain the
      * specific data being requested, then the actual locale will be
@@ -2425,7 +2592,7 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
     public static Type ACTUAL_LOCALE = new Type();
 
     /**
-     * <strong>[icu]</strong> Selector for <tt>getLocale()</tt> indicating the most specific
+     * <strong>[icu]</strong> Selector for {@code getLocale()} indicating the most specific
      * locale for which any data exists.  This is always at or above
      * the requested locale, and at or below the actual locale.  If
      * the requested locale does not correspond to any resource data,
@@ -2440,7 +2607,7 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
     public static Type VALID_LOCALE = new Type();
 
     /**
-     * Opaque selector enum for <tt>getLocale()</tt>.
+     * Opaque selector enum for {@code getLocale()}.
      * @see android.icu.util.ULocale
      * @see android.icu.util.ULocale#ACTUAL_LOCALE
      * @see android.icu.util.ULocale#VALID_LOCALE

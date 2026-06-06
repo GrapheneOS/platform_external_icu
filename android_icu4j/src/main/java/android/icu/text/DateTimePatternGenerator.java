@@ -419,7 +419,11 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
 
         if (list != null) {
             defaultHourFormatChar = defaultCharFromLocale != null ? defaultCharFromLocale : list[0].charAt(0);
-            allowedHourFormats = Arrays.copyOfRange(list, 1, list.length - 1);
+            if (list.length > 1) {
+                allowedHourFormats = Arrays.copyOfRange(list, 1, list.length);
+            } else {
+                allowedHourFormats = LAST_RESORT_ALLOWED_HOUR_FORMAT;
+            }
         } else {
             allowedHourFormats = LAST_RESORT_ALLOWED_HOUR_FORMAT;
             defaultHourFormatChar = (defaultCharFromLocale != null) ? defaultCharFromLocale : allowedHourFormats[0].charAt(0);
@@ -616,7 +620,85 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
     /**
      * Return the best pattern matching the input skeleton. It is guaranteed to
      * have all of the fields in the skeleton.
-     * <p>Example code:{@sample external/icu/android_icu4j/src/samples/java/android/icu/samples/text/datetimepatterngenerator/DateTimePatternGeneratorSample.java getBestPatternExample}
+     *
+     * <!-- From: android.icu.samples.text.datetimepatterngenerator.DateTimePatternGeneratorSample:getBestPatternExample -->
+     * <p>Example code:</p>
+     *
+     * <pre>
+     * import java.util.Date;
+     *
+     * import android.icu.text.DateFormat;
+     * import android.icu.text.DateTimePatternGenerator;
+     * import android.icu.text.SimpleDateFormat;
+     * import android.icu.util.GregorianCalendar;
+     * import android.icu.util.TimeZone;
+     * import android.icu.util.ULocale;
+     * ...
+     * final String[] skeletons = {
+     *         "yQQQQ", // year + full name of quarter, i.e., 4th quarter 1999
+     *         "yMMMM", // year + full name of month, i.e., October 1999
+     *         "MMMMd", // full name of month + day of the month, i.e., October 25
+     *         "hhmm",  // 12-hour-cycle format, i.e., 1:32 PM
+     *         "jjmm"   // preferred hour format for the given locale, i.e., 24-hour-cycle format for fr_FR
+     * };
+     * final ULocale[] locales = {
+     *         new ULocale ("en_US"),
+     *         new ULocale ("fr_FR"),
+     *         new ULocale ("zh_CN"),
+     * };
+     * DateTimePatternGenerator dtfg = null;
+     * Date date= new GregorianCalendar(1999,9,13,23,58,59).getTime();
+     * System.out.printf("%-20s%-35s%-35s%-35s\n\n", "Skeleton", "en_US", "fr_FR","zh_CN");
+     * for (String skeleton:skeletons) {
+     *     System.out.printf("%-20s", skeleton);
+     *     for (ULocale locale:locales) {
+     *         // create a DateTimePatternGenerator instance for given locale
+     *         dtfg = DateTimePatternGenerator.getInstance(locale);
+     *         // use getBestPattern method to get the best pattern for the given skeleton
+     *         String pattern = dtfg.getBestPattern(skeleton);
+     *         // Constructs a SimpleDateFormat with the best pattern generated above and the given locale
+     *         SimpleDateFormat sdf = new SimpleDateFormat(pattern, locale);
+     *         // Get the format of the given date
+     *         System.out.printf("%-35s",sdf.format(date));
+     *     }
+     *     System.out.println("\n");
+     * }
+     * /** output of the sample code:
+     *  *************************************************************************************************************
+     *    Skeleton            en_US                              fr_FR                              zh_CN
+     *    yQQQQ               4th quarter 1999                   4e trimestre 1999                  1999年第四季度
+     *    yMMMM               October 1999                       octobre 1999                       1999年10月
+     *    MMMMd               October 13                         13 octobre                         10月13日
+     *    hhmm                11:58 PM                           11:58 PM                           下午11:58
+     *    jjmm                11:58 PM                           23:58                              下午11:58
+     *  **************************************************************************************************************<code>/</code>
+     * // Use DateTime.getPatternInstance to produce the same Date/Time format with predefined constant field value
+     * final String[] dtfskeleton = {
+     *         DateFormat.YEAR_QUARTER, // year + full name of quarter, i.e., 4th quarter 1999
+     *         DateFormat.YEAR_MONTH,   // year + full name of month, i.e., October 1999
+     *         DateFormat.MONTH_DAY     // full name of month + day of the month, i.e., October 25
+     * };
+     * System.out.printf("%-20s%-35s%-35s%-35s\n\n", "Skeleton", "en_US", "fr_FR","zh_CN");
+     * for (String skeleton:dtfskeleton) {
+     *     System.out.printf("%-20s", skeleton);
+     *     for (ULocale locale:locales) {
+     *         // Use DateFormat.getPatternInstance to get the date/time format for the locale,
+     *         // and apply the format to the given date
+     *         String df=DateFormat.getPatternInstance(skeleton,locale).format(date);
+     *         System.out.printf("%-35s",df);
+     *     }
+     *     System.out.println("\n");
+     * }
+     *
+     * /** output of the sample code:
+     *  ************************************************************************************************************
+     *  Skeleton            en_US                              fr_FR                              zh_CN
+     *  yQQQQ               4th quarter 1999                   4e trimestre 1999                  1999年第四季度
+     *  yMMMM               October 1999                       octobre 1999                       1999年10月
+     *  MMMMd               October 13                         13 octobre                         10月13日
+     *  ************************************************************************************************************<code>/</code>
+     * </pre>
+     *
      * @param skeleton The skeleton is a pattern containing only the variable fields.
      *            For example, "MMMdd" and "mmhh" are skeletons.
      * @return Best pattern matching the input skeleton.
@@ -820,7 +902,31 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
      * <p>
      * Note that single-field patterns (like "MMM") are automatically added, and
      * don't need to be added explicitly!
-     * * <p>Example code:{@sample external/icu/android_icu4j/src/samples/java/android/icu/samples/text/datetimepatterngenerator/DateTimePatternGeneratorSample.java addPatternExample}
+     *
+     * <!-- From: android.icu.samples.text.datetimepatterngenerator.DateTimePatternGeneratorSample:addPatternExample -->
+     * <p>Example code:</p>
+     *
+     * <pre>
+     * Date date= new GregorianCalendar(1999,9,13,23,58,59).getTime();
+     * ULocale locale = ULocale.FRANCE;
+     * // Create an DateTimePatternGenerator instance for the given locale
+     * DateTimePatternGenerator gen = DateTimePatternGenerator.getInstance(locale);
+     * SimpleDateFormat format = new SimpleDateFormat(gen.getBestPattern("MMMMddHmm"), locale);
+     * DateTimePatternGenerator.PatternInfo returnInfo = new DateTimePatternGenerator.PatternInfo();
+     * // Add '. von' to the existing pattern
+     * gen.addPattern("dd'. von' MMMM", true, returnInfo);
+     * // Apply the new pattern
+     * format.applyPattern(gen.getBestPattern("MMMMddHmm"));
+     * System.out.println("New Pattern for FRENCH: "+format.toPattern());
+     * System.out.println("Date Time in new Pattern: "+format.format(date));
+     *
+     * /** output of the sample code:
+     *  **************************************************************************************************
+     *  New Pattern for FRENCH: dd. 'von' MMMM HH:mm
+     *  Date Time in new Pattern: 13. von octobre 23:58
+     *  *************************************************************************************************<code>/</code>
+     * </pre>
+     *
      * @param pattern Pattern to add.
      * @param override When existing values are to be overridden use true, otherwise
      *            use false.
@@ -1003,7 +1109,45 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
      * skeleton of "MMMMddhhmm", then the input pattern is adjusted to be
      * "dd-MMMM hh:mm". This is used internally to get the best match for the
      * input skeleton, but can also be used externally.
-     * <p>Example code:{@sample external/icu/android_icu4j/src/samples/java/android/icu/samples/text/datetimepatterngenerator/DateTimePatternGeneratorSample.java replaceFieldTypesExample}
+     *
+     * <!-- From: android.icu.samples.text.datetimepatterngenerator.DateTimePatternGeneratorSample:replaceFieldTypesExample -->
+     * <p>Example code:</p>
+     *
+     * <pre>
+     * Date date= new GregorianCalendar(1999,9,13,23,58,59).getTime();
+     * TimeZone zone = TimeZone.getTimeZone("Europe/Paris");
+     * ULocale locale = ULocale.FRANCE;
+     * DateTimePatternGenerator gen = DateTimePatternGenerator.getInstance(locale);
+     * SimpleDateFormat format = new SimpleDateFormat("EEEE d MMMM y HH:mm:ss zzzz",locale);
+     * format.setTimeZone(zone);
+     * String pattern = format.toPattern();
+     * System.out.println("Pattern before replacement:");
+     * System.out.println(pattern);
+     * System.out.println("Date/Time format in fr_FR:");
+     * System.out.println(format.format(date));
+     * // Replace zone "zzzz" in the pattern with "vvvv"
+     * String newPattern = gen.replaceFieldTypes(pattern, "vvvv");
+     * // Apply the new pattern
+     * format.applyPattern(newPattern);
+     * System.out.println("Pattern after replacement:");
+     * System.out.println(newPattern);
+     * System.out.println("Date/Time format in fr_FR:");
+     * System.out.println(format.format(date));
+     *
+     * /** output of the sample code:
+     * ***************************************************************************************************
+     *  Pattern before replacement:
+     *  EEEE d MMMM y HH:mm:ss zzzz
+     *  Date/Time format in fr_FR:
+     *  jeudi 14 octobre 1999 05:58:59 heure avancée d’Europe centrale
+     *  Pattern after replacement:
+     *  EEEE d MMMM y HH:mm:ss vvvv
+     *  Date/Time format in fr_FR:
+     *  jeudi 14 octobre 1999 05:58:59 heure de l’Europe centrale
+     *
+     * **************************************************************************************************<code>/</code>
+     * </pre>
+     *
      * @param pattern input pattern
      * @param skeleton For the pattern to match to.
      * @return pattern adjusted to match the skeleton fields widths and subtypes.
@@ -1171,7 +1315,7 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
                     output.add(pattern);
                 }
             }
-            ///CLOVER:OFF
+            //CLOVER:OFF
             //The following would never be called since the parameter is false
             //Eclipse stated the following is "dead code"
             /*if (false) { // ordered
@@ -1191,7 +1335,7 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
                     }
                 }
             }*/
-            ///CLOVER:ON
+            //CLOVER:ON
             return output;
         }
     }
@@ -1523,7 +1667,7 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
      */
     @Override
     public DateTimePatternGenerator cloneAsThawed() {
-        DateTimePatternGenerator result = (DateTimePatternGenerator) (this.clone());
+        DateTimePatternGenerator result = this.clone();
         frozen = false;
         return result;
     }
@@ -1534,9 +1678,9 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
      */
     @Override
     @SuppressWarnings("unchecked")
-    public Object clone() {
+    public DateTimePatternGenerator clone() {
         try {
-            DateTimePatternGenerator result = (DateTimePatternGenerator) (super.clone());
+            DateTimePatternGenerator result = (DateTimePatternGenerator) super.clone();
             result.skeleton2pattern = (TreeMap<DateTimeMatcher, PatternWithSkeletonFlag>) skeleton2pattern.clone();
             result.basePattern_pattern = (TreeMap<String, PatternWithSkeletonFlag>) basePattern_pattern.clone();
             result.dateTimeFormats = dateTimeFormats.clone();
@@ -1549,9 +1693,9 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
             result.frozen = false;
             return result;
         } catch (CloneNotSupportedException e) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             throw new ICUCloneNotSupportedException("Internal Error", e);
-            ///CLOVER:ON
+            //CLOVER:ON
         }
     }
 
@@ -2087,6 +2231,7 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
     // Cache for DateTimePatternGenerator
     private static ICUCache<String, DateTimePatternGenerator> DTPNG_CACHE = new SimpleCache<>();
 
+    @com.android.icu.optimization.NeverInline
     private void checkFrozen() {
         if (isFrozen()) {
             throw new UnsupportedOperationException("Attempt to modify frozen object");
@@ -2262,7 +2407,7 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
                     //    options bits can be used to override this.
                     // 2. There is a specified skeleton for the found pattern and one of the following is true:
                     //    a) The length of the field in the skeleton (skelFieldLen) is equal to reqFieldLen.
-                    //    b) The pattern field is numeric and the skeleton field is not, or vice versa.
+                    //    b) The pattern field is numeric and the requested field is not, or vice versa.
                     //
                     // Old behavior was:
                     // normally we just replace the field. However HOUR is special; we only change the length
@@ -2285,10 +2430,10 @@ public class DateTimePatternGenerator implements Freezable<DateTimePatternGenera
                         // https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table for more info)
                         int skelFieldLen = matcherWithSkeleton.original.getFieldLength(type);
                         boolean patFieldIsNumeric = variableField.isNumeric();
-                        boolean skelFieldIsNumeric = matcherWithSkeleton.fieldIsNumeric(type);
+                        boolean reqFieldIsNumeric = inputRequest.fieldIsNumeric(type);
                         if (skelFieldLen == reqFieldLen
-                                || (patFieldIsNumeric && !skelFieldIsNumeric)
-                                || (skelFieldIsNumeric && !patFieldIsNumeric)) {
+                                || (patFieldIsNumeric && !reqFieldIsNumeric)
+                                || (reqFieldIsNumeric && !patFieldIsNumeric)) {
                             // don't adjust the field length in the found pattern
                             adjFieldLen = fieldBuilder.length();
                         }

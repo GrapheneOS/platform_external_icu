@@ -12,10 +12,10 @@
 
 package com.ibm.icu.text;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
-import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -23,6 +23,9 @@ import java.util.Map;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 import java.util.Set;
+import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 
 import com.ibm.icu.impl.ICUData;
@@ -54,7 +57,7 @@ class TransliteratorRegistry {
      * RuleBasedTransliterator.Data, Transliterator.Factory, or one
      * of the entry classes defined here (AliasEntry or ResourceEntry).
      */
-    private Map<CaseInsensitiveString, Object[]> registry;
+    private final Map<CaseInsensitiveString, Object[]> registry;
 
     /**
      * DAG of visible IDs by spec.  Hashtable: source => (Hashtable:
@@ -67,12 +70,19 @@ class TransliteratorRegistry {
      * Values are Hashtable of (CaseInsensitiveString -> Vector of
      * CaseInsensitiveString)
      */
-    private Map<CaseInsensitiveString, Map<CaseInsensitiveString, List<CaseInsensitiveString>>> specDAG;
+    private final Map<
+                    CaseInsensitiveString, Map<CaseInsensitiveString, List<CaseInsensitiveString>>>
+            specDAG;
 
-    /**
-     * Vector of public full IDs (CaseInsensitiveString objects).
-     */
+    /** Vector of public full IDs (CaseInsensitiveString objects). */
     private final Set<CaseInsensitiveString> availableIDs;
+    /**
+     * CaseInsensitiveString refers to the key here, and thus according to the API doc of
+     * WeakHashMap, the value needs to be a WeakReference.
+     * We currently can't use `CaseInsensitiveString` as the key because IDEnumeration
+     * returns unfolded string, and we need to preserve the unfolded value of CaseInsensitiveString.
+     */
+    private final Map<String, WeakReference<CaseInsensitiveString>> stvStringPool;
 
     //----------------------------------------------------------------------
     // class Spec
@@ -222,7 +232,6 @@ class TransliteratorRegistry {
     // Entry classes
     //----------------------------------------------------------------------
 
-    // BEGIN Android patch: Lazily load transliterator rules.
     static class ResourceEntry {
         private final Supplier<String> resourceSupplier;
         public final int direction;
@@ -248,13 +257,11 @@ class TransliteratorRegistry {
                     return resource;
                 }
 
-                String str = resourceSupplier.get();
-                resource = str;
-                return str;
+                resource = resourceSupplier.get();
+                return resource;
             }
         }
     }
-    // END Android patch: Lazily load transliterator rules.
 
     // An entry representing a rule in a locale resource bundle
     static class LocaleEntry {
@@ -319,9 +326,10 @@ class TransliteratorRegistry {
     //----------------------------------------------------------------------
 
     public TransliteratorRegistry() {
-        registry = Collections.synchronizedMap(new HashMap<CaseInsensitiveString, Object[]>());
-        specDAG = Collections.synchronizedMap(new HashMap<CaseInsensitiveString, Map<CaseInsensitiveString, List<CaseInsensitiveString>>>());
+        registry = new ConcurrentHashMap<>();
+        specDAG = new ConcurrentHashMap<>();
         availableIDs = new LinkedHashSet<>();
+        stvStringPool = Collections.synchronizedMap(new WeakHashMap<>());
     }
 
     /**
@@ -335,7 +343,7 @@ class TransliteratorRegistry {
      * make aliasReturn empty before calling.
      */
     public Transliterator get(String ID,
-                              StringBuffer aliasReturn) {
+                              StringBuilder aliasReturn) {
         Object[] entry = find(ID);
         return (entry == null) ? null
             : instantiateEntry(ID, entry, aliasReturn);
@@ -375,14 +383,12 @@ class TransliteratorRegistry {
         registerEntry(ID, new ResourceEntry(resourceName, dir), visible);
     }
 
-    // BEGIN Android patch: Lazily load transliterator rules.
     void put(String ID,
             Supplier<String> resourceSupplier,
             int dir,
             boolean visible) {
         registerEntry(ID, new ResourceEntry(resourceSupplier, dir), visible);
     }
-    // END Android patch: Lazily load transliterator rules.
 
     /**
      * Register an ID and an alias ID.  This adds an entry to the
@@ -428,6 +434,7 @@ class TransliteratorRegistry {
      * An internal class that adapts an enumeration over
      * CaseInsensitiveStrings to an enumeration over Strings.
      */
+    @SuppressWarnings("JdkObsolete") // Because it is used to implement public methods returning `Enumeration`
     private static class IDEnumeration implements Enumeration<String> {
         Enumeration<CaseInsensitiveString> en;
 
@@ -531,6 +538,9 @@ class TransliteratorRegistry {
         String[] stv = TransliteratorIDParser.IDtoSTV(ID);
         // Only need to do this if ID.indexOf('-') < 0
         String id = TransliteratorIDParser.STVtoID(stv[0], stv[1], stv[2]);
+        if (ID.equals(id)) {
+            id = ID; // Deduplicate the ids if they are equal.
+        }
         registerEntry(id, stv[0], stv[1], stv[2], entry, visible);
     }
 
@@ -575,19 +585,13 @@ class TransliteratorRegistry {
                              String variant) {
         // assert(source.length() > 0);
         // assert(target.length() > 0);
-        CaseInsensitiveString cisrc = new CaseInsensitiveString(source);
-        CaseInsensitiveString citrg = new CaseInsensitiveString(target);
-        CaseInsensitiveString civar = new CaseInsensitiveString(variant);
-        Map<CaseInsensitiveString, List<CaseInsensitiveString>> targets = specDAG.get(cisrc);
-        if (targets == null) {
-            targets = Collections.synchronizedMap(new HashMap<CaseInsensitiveString, List<CaseInsensitiveString>>());
-            specDAG.put(cisrc, targets);
-        }
-        List<CaseInsensitiveString> variants = targets.get(citrg);
-        if (variants == null) {
-            variants = new ArrayList<CaseInsensitiveString>();
-            targets.put(citrg, variants);
-        }
+        CaseInsensitiveString cisrc = toInternedSTVString(source);
+        CaseInsensitiveString citrg = toInternedSTVString(target);
+        CaseInsensitiveString civar = toInternedSTVString(variant);
+        Map<CaseInsensitiveString, List<CaseInsensitiveString>> targets =
+                specDAG.computeIfAbsent(cisrc, key -> new ConcurrentHashMap<>());
+        List<CaseInsensitiveString> variants =
+                targets.computeIfAbsent(citrg, key -> new ArrayList<>(/* initialCapacity= */ 1));
         // assert(NO_VARIANT == "");
         // We add the variant string.  If it is the special "no variant"
         // string, that is, the empty string, we add it at position zero.
@@ -859,7 +863,7 @@ class TransliteratorRegistry {
     @SuppressWarnings("rawtypes")
     private Transliterator instantiateEntry(String ID,
                                             Object[] entryWrapper,
-                                            StringBuffer aliasReturn) {
+                                            StringBuilder aliasReturn) {
         // We actually modify the entry object in some cases.  If it
         // is a string, we may partially parse it and turn it into a
         // more processed precursor.  This makes the next
@@ -911,8 +915,6 @@ class TransliteratorRegistry {
             try {
 
                 ResourceEntry re = (ResourceEntry) entry;
-                // Android patch: Lazily load transliterator rules.
-                // parser.parse(re.resource, re.direction);
                 parser.parse(re.getResource(), re.direction);
 
             } catch (ClassCastException e) {
@@ -954,6 +956,28 @@ class TransliteratorRegistry {
                         parser.compoundFilter);
             }
         }
+    }
+
+
+    private CaseInsensitiveString toInternedSTVString(String key) {
+        AtomicReference<CaseInsensitiveString> ref = new AtomicReference<>();
+        stvStringPool.compute(key, (k, v) -> {
+            WeakReference<CaseInsensitiveString> holder = v;
+            CaseInsensitiveString newValue;
+            if (holder == null) {
+                newValue = new CaseInsensitiveString(k);
+                holder = new WeakReference<>(newValue);
+            } else {
+                newValue = holder.get();
+                if (newValue == null) {
+                    newValue = new CaseInsensitiveString(k);
+                    holder = new WeakReference<>(newValue);
+                }
+            }
+            ref.set(newValue);
+            return holder;
+        });
+        return ref.get();
     }
 }
 

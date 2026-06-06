@@ -114,6 +114,7 @@ public class Icu4jTransform {
       "android.icu.number.Scale",
       "android.icu.number.ScientificNotation",
       "android.icu.number.SimpleNotation",
+      "android.icu.number.SkeletonSyntaxException",
       "android.icu.number.UnlocalizedNumberFormatter",
       "android.icu.number.UnlocalizedNumberRangeFormatter",
       "android.icu.text.AlphabeticIndex",
@@ -731,12 +732,6 @@ public class Icu4jTransform {
       "field:android.icu.util.MeasureUnit#JIGGER",
       "field:android.icu.util.MeasureUnit#PINCH",
       "field:android.icu.util.MeasureUnit#QUART_IMPERIAL",
-      // Skeleton syntax can evolve over time. Currently, the skeleton APIs are not prioritized to
-      // be public. Android developers could easily miss the API version check for new syntax and
-      // cause app crashing on older devices.
-      // See the syntax details in https://github.com/unicode-org/icu/blob/master/docs/userguide/format_parse/numbers/skeletons.md.
-      "method:android.icu.number.NumberFormatterSettings#toSkeleton()",
-      "method:android.icu.number.NumberFormatter#forSkeleton(String)",
       "method:android.icu.text.BreakIterator#registerInstance(BreakIterator,Locale,int)",
       "method:android.icu.text.BreakIterator#registerInstance(BreakIterator,ULocale,int)",
       "method:android.icu.text.BreakIterator#unregister(Object)",
@@ -904,6 +899,7 @@ public class Icu4jTransform {
     private static final String COMMAND_USAGE = "Usage: " + Icu4jTransform.class.getCanonicalName()
             + " [--hide-non-allowlisted-api <allowlisted-api-file>]"
             + " [--flagged-api <flagged-api-file>]"
+            + " [--never-inline <never-inline-file>]"
             + " <source-dir>+ <target-dir> <core-platform-api-file> <intra-core-api-file>"
             + " <unsupported-app-usage-file>";
 
@@ -913,7 +909,7 @@ public class Icu4jTransform {
 
     public Icu4jRules(String[] args) {
       Path allowlistedApiPath = null;
-      if ("--hide-non-allowlisted-api".equals(args[0])) {
+      if (args.length >= 2 && "--hide-non-allowlisted-api".equals(args[0])) {
         allowlistedApiPath = Paths.get(args[1]);
         String[] newArgs = new String[args.length - 2];
         System.arraycopy(args, 2, newArgs, 0, args.length - 2);
@@ -921,8 +917,16 @@ public class Icu4jTransform {
       }
 
       Path flaggedApiListPath = null;
-      if ("--flagged-api".equals(args[0])) {
+      if (args.length >= 2 && "--flagged-api".equals(args[0])) {
         flaggedApiListPath = Paths.get(args[1]);
+        String[] newArgs = new String[args.length - 2];
+        System.arraycopy(args, 2, newArgs, 0, args.length - 2);
+        args = newArgs;
+      }
+
+      Path neverInlinePath = null;
+      if (args.length >= 2 && "--never-inline".equals(args[0])) {
+        neverInlinePath = Paths.get(args[1]);
         String[] newArgs = new String[args.length - 2];
         System.arraycopy(args, 2, newArgs, 0, args.length - 2);
         args = newArgs;
@@ -950,7 +954,7 @@ public class Icu4jTransform {
       }
 
       rules = createTransformRules(corePlatformApiFile, intraCoreApiFile,
-          unsupportedAppUsageFile, allowlistedApiPath, flaggedApiListPath);
+          unsupportedAppUsageFile, allowlistedApiPath, flaggedApiListPath, neverInlinePath);
       outputSourceFileGenerator = Icu4jTransformRules.createOutputFileGenerator(targetDir);
     }
 
@@ -989,7 +993,7 @@ public class Icu4jTransform {
     private static List<Rule> createTransformRules(Path corePlatformApiFile,
             Path intraCoreApiFile,
             Path unsupportedAppUsagePath,
-            Path allowlistedApiPath, Path flaggedApiListPath) {
+            Path allowlistedApiPath, Path flaggedApiListPath, Path neverInlinePath) {
       // The rules needed to repackage source code that declares or references com.ibm.icu code
       // so it references android.icu instead.
       Rule[] repackageRules = getRepackagingRules();
@@ -1003,6 +1007,9 @@ public class Icu4jTransform {
           // e.g. importantly in <code> blocks and unimportantly in non-Javadoc comments.
           createOptionalRule(
               new ReplaceTextCommentScanner(ORIGINAL_ICU_PACKAGE, ANDROID_ICU_PACKAGE)),
+
+          // Doc change: Change CLOVER Markdown style comments into line comments.
+          createOptionalRule(new ReplaceTextCommentScanner("///CLOVER:", "//CLOVER:")),
 
           // AST change: Hide all ICU public classes except those in the PUBLIC_API_CLASSES
           // allowlist.
@@ -1068,6 +1075,10 @@ public class Icu4jTransform {
       if (flaggedApiListPath != null) {
           // AST change: Add FlaggedApi to specified classes and members
           rulesList.add(createOptionalRule(Annotations.addFlaggedApi(flaggedApiListPath)));
+      }
+      if (neverInlinePath != null) {
+          // AST change: Add NeverInline to specified classes and members
+          rulesList.add(createOptionalRule(Annotations.addNeverInline(neverInlinePath)));
       }
       return rulesList;
     }

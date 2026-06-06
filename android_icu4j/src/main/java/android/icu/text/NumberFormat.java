@@ -176,7 +176,7 @@ import android.icu.util.UResourceBundle;
  * @author       Helena Shih
  * @author       Alan Liu
  */
-public abstract class NumberFormat extends UFormat {
+public abstract class NumberFormat extends UFormat implements Cloneable {
 
     /**
      * <strong>[icu]</strong> Constant to specify normal number style of format.
@@ -454,11 +454,11 @@ public abstract class NumberFormat extends UFormat {
      * @return a CurrencyAmount, or null upon failure
      */
     public CurrencyAmount parseCurrency(CharSequence text, ParsePosition pos) {
-        ///CLOVER:OFF
+        //CLOVER:OFF
         // Default implementation only -- subclasses should override
         Number n = parse(text.toString(), pos);
         return n == null ? null : new CurrencyAmount(n, getEffectiveCurrency());
-        ///CLOVER:ON
+        //CLOVER:ON
     }
 
     /**
@@ -980,7 +980,7 @@ public abstract class NumberFormat extends UFormat {
                 Class<?> cls = Class.forName("android.icu.text.NumberFormatServiceShim");
                 shim = (NumberFormatShim)cls.newInstance();
             }
-            ///CLOVER:OFF
+            //CLOVER:OFF
             catch (MissingResourceException e){
                 throw e;
             }
@@ -988,7 +988,7 @@ public abstract class NumberFormat extends UFormat {
                // e.printStackTrace();
                 throw new RuntimeException(e.getMessage());
             }
-            ///CLOVER:ON
+            //CLOVER:ON
         }
         return shim;
     }
@@ -1097,9 +1097,8 @@ public abstract class NumberFormat extends UFormat {
      * Overrides clone.
      */
     @Override
-    public Object clone() {
-        NumberFormat other = (NumberFormat) super.clone();
-        return other;
+    public NumberFormat clone() {
+        return (NumberFormat) super.clone();
     }
 
     /**
@@ -1250,7 +1249,7 @@ public abstract class NumberFormat extends UFormat {
     }
 
     /**
-     * Sets the <tt>Currency</tt> object used to display currency
+     * Sets the {@code Currency} object used to display currency
      * amounts.  This takes effect immediately, if this format is a
      * currency format.  If this format is not a currency format, then
      * the currency object is used if and when this object becomes a
@@ -1263,7 +1262,7 @@ public abstract class NumberFormat extends UFormat {
     }
 
     /**
-     * Returns the <tt>Currency</tt> object used to display currency
+     * Returns the {@code Currency} object used to display currency
      * amounts.  This may be null.
      */
     public Currency getCurrency() {
@@ -1556,7 +1555,7 @@ public abstract class NumberFormat extends UFormat {
          throws IOException, ClassNotFoundException
     {
         stream.defaultReadObject();
-        ///CLOVER:OFF
+        //CLOVER:OFF
         // we don't have serialization data for this format
         if (serialVersionOnStream < 1) {
             // Didn't have additional int fields, reassign to use them.
@@ -1569,7 +1568,7 @@ public abstract class NumberFormat extends UFormat {
             // Didn't have capitalizationSetting, set it to default
             capitalizationSetting = DisplayContext.CAPITALIZATION_NONE;
         }
-        ///CLOVER:ON
+        //CLOVER:ON
         /*Bug 4185761
           Validate the min and max fields [Richard/GCL]
         */
@@ -1617,7 +1616,7 @@ public abstract class NumberFormat extends UFormat {
 
 
     /**
-     * True if the the grouping (i.e. thousands) separator is used when
+     * True if the grouping (i.e. thousands) separator is used when
      * formatting and parsing numbers.
      *
      * @serial

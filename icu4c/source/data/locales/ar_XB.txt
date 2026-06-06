@@ -1,6 +1,6 @@
 ﻿// © 2016 and later: Unicode, Inc. and others.
 // License & terms of use: http://www.unicode.org/copyright.html
-// Generated using tools/cldr/cldr-to-icu/build-icu-data.xml
+// Generated using tools/cldr/cldr-to-icu/
 ar_XB{
     AuxExemplarCharacters{"[a b c d e f g h i j k l m n o p q r s t u v w x y z \u061C \u202E \u202C]"}
     NumberElements{
@@ -10,7 +10,7 @@ ar_XB{
         buddhist{
             eras{
                 abbreviated{
-                    "؜‮BE‬؜",
+                    0{"؜‮BE‬؜"}
                 }
             }
         }
@@ -36,6 +36,12 @@ ar_XB{
                 "{1}, {0}",
                 "{1}, {0}",
             }
+            DateTimePatterns%relative{
+                "{1} '؜‮at‬؜' {0}",
+                "{1} '؜‮at‬؜' {0}",
+                "{1}, {0}",
+                "{1}, {0}",
+            }
             DateTimeSkeletons{
                 "ahmmsszzzz",
                 "ahmmssz",
@@ -51,11 +57,13 @@ ar_XB{
                 Bhm{"h:mm B"}
                 Bhms{"h:mm:ss B"}
                 E{"ccc"}
+                EBh{"E h B"}
                 EBhm{"E h:mm B"}
                 EBhms{"E h:mm:ss B"}
                 EHm{"E HH:mm"}
                 EHms{"E HH:mm:ss"}
                 Ed{"d E"}
+                Eh{"E h a"}
                 Ehm{"E h:mm a"}
                 Ehms{"E h:mm:ss a"}
                 Gy{"r(U)"}
@@ -68,6 +76,7 @@ ar_XB{
                 H{"HH"}
                 Hm{"HH:mm"}
                 Hms{"HH:mm:ss"}
+                Hv{"HH v"}
                 M{"L"}
                 MEd{"E, M/d"}
                 MMM{"LLL"}
@@ -83,6 +92,7 @@ ar_XB{
                 h{"h a"}
                 hm{"h:mm a"}
                 hms{"h:mm:ss a"}
+                hv{"h a v"}
                 ms{"mm:ss"}
                 y{"r(U)"}
                 yyyy{"r(U)"}
@@ -285,6 +295,16 @@ ar_XB{
                 }
             }
         }
+        coptic{
+            eras{
+                abbreviated{
+                    1{"؜‮AM‬؜"}
+                }
+                wide{
+                    1{"؜‮Anno‬؜ ؜‮Martyrum‬؜"}
+                }
+            }
+        }
         generic{
             DateTimePatterns{
                 "h:mm:ss a zzzz",
@@ -294,7 +314,7 @@ ar_XB{
                 "EEEE, MMMM d, y G",
                 "MMMM d, y G",
                 "MMM d, y G",
-                "M/d/y GGGGG",
+                "M/d/y G",
                 "{1}, {0}",
                 "{1}, {0}",
                 "{1}, {0}",
@@ -302,6 +322,12 @@ ar_XB{
                 "{1}, {0}",
             }
             DateTimePatterns%atTime{
+                "{1} '؜‮at‬؜' {0}",
+                "{1} '؜‮at‬؜' {0}",
+                "{1}, {0}",
+                "{1}, {0}",
+            }
+            DateTimePatterns%relative{
                 "{1} '؜‮at‬؜' {0}",
                 "{1} '؜‮at‬؜' {0}",
                 "{1}, {0}",
@@ -335,21 +361,26 @@ ar_XB{
                 Bhm{"h:mm B"}
                 Bhms{"h:mm:ss B"}
                 E{"ccc"}
+                EBh{"E h B"}
                 EBhm{"E h:mm B"}
                 EBhms{"E h:mm:ss B"}
                 EHm{"E HH:mm"}
                 EHms{"E HH:mm:ss"}
                 Ed{"d E"}
+                Eh{"E h a"}
                 Ehm{"E h:mm a"}
                 Ehms{"E h:mm:ss a"}
                 Gy{"y G"}
+                GyM{"M/y G"}
+                GyMEd{"E, M/d/y G"}
                 GyMMM{"MMM y G"}
                 GyMMMEd{"E, MMM d, y G"}
                 GyMMMd{"MMM d, y G"}
-                GyMd{"M/d/y GGGGG"}
+                GyMd{"M/d/y G"}
                 H{"HH"}
                 Hm{"HH:mm"}
                 Hms{"HH:mm:ss"}
+                Hv{"HH v"}
                 M{"L"}
                 MEd{"E, M/d"}
                 MMM{"LLL"}
@@ -361,16 +392,17 @@ ar_XB{
                 h{"h a"}
                 hm{"h:mm a"}
                 hms{"h:mm:ss a"}
+                hv{"h a v"}
                 ms{"mm:ss"}
                 y{"y G"}
                 yyyy{"y G"}
-                yyyyM{"M/y GGGGG"}
-                yyyyMEd{"E, M/d/y GGGGG"}
+                yyyyM{"M/y G"}
+                yyyyMEd{"E, M/d/y G"}
                 yyyyMMM{"MMM y G"}
                 yyyyMMMEd{"E, MMM d, y G"}
                 yyyyMMMM{"MMMM y G"}
                 yyyyMMMd{"MMM d, y G"}
-                yyyyMd{"M/d/y GGGGG"}
+                yyyyMd{"M/d/y G"}
                 yyyyQQQ{"QQQ y G"}
                 yyyyQQQQ{"QQQQ y G"}
             }
@@ -389,15 +421,15 @@ ar_XB{
                     y{"y – y G"}
                 }
                 GyM{
-                    G{"M/y GGGGG – M/y GGGGG"}
-                    M{"M/y – M/y GGGGG"}
-                    y{"M/y – M/y GGGGG"}
+                    G{"M/y G – M/y G"}
+                    M{"M/y – M/y G"}
+                    y{"M/y – M/y G"}
                 }
                 GyMEd{
-                    G{"E, M/d/y GGGGG – E, M/d/y GGGGG"}
-                    M{"E, M/d/y – E, M/d/y GGGGG"}
-                    d{"E, M/d/y – E, M/d/y GGGGG"}
-                    y{"E, M/d/y – E, M/d/y GGGGG"}
+                    G{"E, M/d/y G – E, M/d/y G"}
+                    M{"E, M/d/y – E, M/d/y G"}
+                    d{"E, M/d/y – E, M/d/y G"}
+                    y{"E, M/d/y – E, M/d/y G"}
                 }
                 GyMMM{
                     G{"MMM y G – MMM y G"}
@@ -417,10 +449,10 @@ ar_XB{
                     y{"MMM d, y – MMM d, y G"}
                 }
                 GyMd{
-                    G{"M/d/y GGGGG – M/d/y GGGGG"}
-                    M{"M/d/y – M/d/y GGGGG"}
-                    d{"M/d/y – M/d/y GGGGG"}
-                    y{"M/d/y – M/d/y GGGGG"}
+                    G{"M/d/y G – M/d/y G"}
+                    M{"M/d/y – M/d/y G"}
+                    d{"M/d/y – M/d/y G"}
+                    y{"M/d/y – M/d/y G"}
                 }
                 H{
                     H{"HH – HH"}
@@ -484,13 +516,13 @@ ar_XB{
                     y{"y – y G"}
                 }
                 yM{
-                    M{"M/y – M/y GGGGG"}
-                    y{"M/y – M/y GGGGG"}
+                    M{"M/y – M/y G"}
+                    y{"M/y – M/y G"}
                 }
                 yMEd{
-                    M{"E, M/d/y – E, M/d/y GGGGG"}
-                    d{"E, M/d/y – E, M/d/y GGGGG"}
-                    y{"E, M/d/y – E, M/d/y GGGGG"}
+                    M{"E, M/d/y – E, M/d/y G"}
+                    d{"E, M/d/y – E, M/d/y G"}
+                    y{"E, M/d/y – E, M/d/y G"}
                 }
                 yMMM{
                     M{"MMM – MMM y G"}
@@ -511,9 +543,9 @@ ar_XB{
                     y{"MMM d, y – MMM d, y G"}
                 }
                 yMd{
-                    M{"M/d/y – M/d/y GGGGG"}
-                    d{"M/d/y – M/d/y GGGGG"}
-                    y{"M/d/y – M/d/y GGGGG"}
+                    M{"M/d/y – M/d/y G"}
+                    d{"M/d/y – M/d/y G"}
+                    y{"M/d/y – M/d/y G"}
                 }
             }
         }
@@ -555,6 +587,12 @@ ar_XB{
                 "{1}, {0}",
                 "{1}, {0}",
             }
+            DateTimePatterns%relative{
+                "{1} '؜‮at‬؜' {0}",
+                "{1} '؜‮at‬؜' {0}",
+                "{1}, {0}",
+                "{1}, {0}",
+            }
             DateTimeSkeletons{
                 "ahmmsszzzz",
                 "ahmmssz",
@@ -583,14 +621,18 @@ ar_XB{
                 Bhm{"h:mm B"}
                 Bhms{"h:mm:ss B"}
                 E{"ccc"}
+                EBh{"E h B"}
                 EBhm{"E h:mm B"}
                 EBhms{"E h:mm:ss B"}
                 EHm{"E HH:mm"}
                 EHms{"E HH:mm:ss"}
                 Ed{"d E"}
+                Eh{"E h a"}
                 Ehm{"E h:mm a"}
                 Ehms{"E h:mm:ss a"}
                 Gy{"y G"}
+                GyM{"M/y G"}
+                GyMEd{"E, M/d/y G"}
                 GyMMM{"MMM y G"}
                 GyMMMEd{"E, MMM d, y G"}
                 GyMMMd{"MMM d, y G"}
@@ -600,6 +642,7 @@ ar_XB{
                 Hms{"HH:mm:ss"}
                 Hmsv{"HH:mm:ss v"}
                 Hmv{"HH:mm v"}
+                Hv{"HH v"}
                 M{"L"}
                 MEd{"E, M/d"}
                 MMM{"LLL"}
@@ -617,6 +660,7 @@ ar_XB{
                 hms{"h:mm:ss a"}
                 hmsv{"h:mm:ss a v"}
                 hmv{"h:mm a v"}
+                hv{"h a v"}
                 ms{"mm:ss"}
                 y{"y"}
                 yM{"M/y"}
@@ -737,24 +781,24 @@ ar_XB{
             }
             eras{
                 abbreviated{
-                    "؜‮BC‬؜",
-                    "؜‮AD‬؜",
+                    0{"؜‮BC‬؜"}
+                    1{"؜‮AD‬؜"}
                 }
                 abbreviated%variant{
-                    "؜‮BCE‬؜",
-                    "؜‮CE‬؜",
+                    0{"؜‮BCE‬؜"}
+                    1{"؜‮CE‬؜"}
                 }
                 narrow{
-                    "؜‮B‬؜",
-                    "؜‮A‬؜",
+                    0{"؜‮B‬؜"}
+                    1{"؜‮A‬؜"}
                 }
                 wide{
-                    "؜‮Before‬؜ ؜‮Christ‬؜",
-                    "؜‮Anno‬؜ ؜‮Domini‬؜",
+                    0{"؜‮Before‬؜ ؜‮Christ‬؜"}
+                    1{"؜‮Anno‬؜ ؜‮Domini‬؜"}
                 }
                 wide%variant{
-                    "؜‮Before‬؜ ؜‮Common‬؜ ؜‮Era‬؜",
-                    "؜‮Common‬؜ ؜‮Era‬؜",
+                    0{"؜‮Before‬؜ ؜‮Common‬؜ ؜‮Era‬؜"}
+                    1{"؜‮Common‬؜ ؜‮Era‬؜"}
                 }
             }
             intervalFormats{
@@ -1044,7 +1088,7 @@ ar_XB{
             }
             eras{
                 abbreviated{
-                    "؜‮AM‬؜",
+                    0{"؜‮AM‬؜"}
                 }
             }
             intervalFormats{
@@ -1220,7 +1264,7 @@ ar_XB{
                 "EEEE, MMMM d, y G",
                 "MMMM d, y G",
                 "MMM d, y G",
-                "M/d/y GGGGG",
+                "M/d/y G",
                 "{1}, {0}",
                 "{1}, {0}",
                 "{1}, {0}",
@@ -1231,10 +1275,12 @@ ar_XB{
                 E{"ccc"}
                 Ed{"d E"}
                 Gy{"y G"}
+                GyM{"M/y G"}
+                GyMEd{"E, M/d/y G"}
                 GyMMM{"MMM y G"}
                 GyMMMEd{"E, MMM d, y G"}
                 GyMMMd{"MMM d, y G"}
-                GyMd{"M/d/y GGGGG"}
+                GyMd{"M/d/y G"}
                 M{"L"}
                 MEd{"E, M/d"}
                 MMM{"LLL"}
@@ -1245,19 +1291,24 @@ ar_XB{
                 d{"d"}
                 y{"y G"}
                 yyyy{"y G"}
-                yyyyM{"M/y GGGGG"}
-                yyyyMEd{"E, M/d/y GGGGG"}
+                yyyyM{"M/y G"}
+                yyyyMEd{"E, M/d/y G"}
                 yyyyMMM{"MMM y G"}
                 yyyyMMMEd{"E, MMM d, y G"}
                 yyyyMMMM{"MMMM y G"}
                 yyyyMMMd{"MMM d, y G"}
-                yyyyMd{"M/d/y GGGGG"}
+                yyyyMd{"M/d/y G"}
                 yyyyQQQ{"QQQ y G"}
                 yyyyQQQQ{"QQQQ y G"}
             }
             eras{
                 abbreviated{
-                    "؜‮AH‬؜",
+                    0{"؜‮AH‬؜"}
+                    1{"؜‮BH‬؜"}
+                }
+                wide{
+                    0{"؜‮Anno‬؜ ؜‮Hegirae‬؜"}
+                    1{"؜‮Before‬؜ ؜‮Hijrah‬؜"}
                 }
             }
             monthNames{
@@ -1315,6 +1366,12 @@ ar_XB{
                 "{1}, {0}",
                 "{1}, {0}",
             }
+            DateTimePatterns%relative{
+                "{1} '؜‮at‬؜' {0}",
+                "{1} '؜‮at‬؜' {0}",
+                "{1}, {0}",
+                "{1}, {0}",
+            }
             DateTimeSkeletons{
                 "ahmmsszzzz",
                 "ahmmssz",
@@ -1327,32 +1384,34 @@ ar_XB{
             }
             availableFormats{
                 E{"ccc"}
+                EEEEd{"EEEE d"}
                 Ed{"d E"}
                 Gy{"y G"}
+                GyM{"M/y GGGGG"}
+                GyMEd{"E, M/d/y GGGGG"}
                 GyMMM{"MMM y G"}
+                GyMMMEEEEd{"EEEE, MMM d, y G"}
                 GyMMMEd{"E, MMM d, y G"}
                 GyMMMd{"MMM d, y G"}
                 GyMd{"M/d/y GGGGG"}
-                H{"HH"}
-                Hms{"HH:mm:ss"}
                 M{"L"}
                 MEEEEd{"EEEE, M/d"}
                 MEd{"E, M/d"}
                 MMM{"LLL"}
+                MMMEEEEd{"EEEE, MMM d"}
                 MMMEd{"E, MMM d"}
                 MMMMd{"MMMM d"}
                 MMMd{"MMM d"}
                 Md{"M/d"}
                 d{"d"}
-                h{"h a"}
-                hm{"h:mm a"}
-                hms{"h:mm:ss a"}
                 y{"y G"}
                 yyyy{"y G"}
                 yyyyM{"M/y GGGGG"}
+                yyyyMEEEEd{"EEEE, MMMM d, y G"}
                 yyyyMEd{"E, M/d/y GGGGG"}
                 yyyyMM{"MM y GGGGG"}
                 yyyyMMM{"MMM y G"}
+                yyyyMMMEEEEd{"EEEE, MMMM d, y G"}
                 yyyyMMMEd{"E, MMM d, y G"}
                 yyyyMMMM{"MMMM y G"}
                 yyyyMMMd{"MMM d, y G"}
@@ -1362,482 +1421,482 @@ ar_XB{
             }
             eras{
                 abbreviated{
-                    "؜‮Taika‬؜",
-                    "؜‮Hakuchi‬؜",
-                    "؜‮Hakuhō‬؜",
-                    "؜‮Shuchō‬؜",
-                    "؜‮Taihō‬؜",
-                    "؜‮Keiun‬؜",
-                    "؜‮Wadō‬؜",
-                    "؜‮Reiki‬؜",
-                    "؜‮Yōrō‬؜",
-                    "؜‮Jinki‬؜",
-                    "؜‮Tenpyō‬؜",
-                    "؜‮Tenpyō‬؜-؜‮kanpō‬؜",
-                    "؜‮Tenpyō‬؜-؜‮shōhō‬؜",
-                    "؜‮Tenpyō‬؜-؜‮hōji‬؜",
-                    "؜‮Tenpyō‬؜-؜‮jingo‬؜",
-                    "؜‮Jingo‬؜-؜‮keiun‬؜",
-                    "؜‮Hōki‬؜",
-                    "؜‮Ten‬؜’؜‮ō‬؜",
-                    "؜‮Enryaku‬؜",
-                    "؜‮Daidō‬؜",
-                    "؜‮Kōnin‬؜",
-                    "؜‮Tenchō‬؜",
-                    "؜‮Jōwa‬؜",
-                    "؜‮Kashō‬؜",
-                    "؜‮Ninju‬؜",
-                    "؜‮Saikō‬؜",
-                    "؜‮Ten‬؜’؜‮an‬؜",
-                    "؜‮Jōgan‬؜",
-                    "؜‮Gangyō‬؜",
-                    "؜‮Ninna‬؜",
-                    "؜‮Kanpyō‬؜",
-                    "؜‮Shōtai‬؜",
-                    "؜‮Engi‬؜",
-                    "؜‮Enchō‬؜",
-                    "؜‮Jōhei‬؜",
-                    "؜‮Tengyō‬؜",
-                    "؜‮Tenryaku‬؜",
-                    "؜‮Tentoku‬؜",
-                    "؜‮Ōwa‬؜",
-                    "؜‮Kōhō‬؜",
-                    "؜‮Anna‬؜",
-                    "؜‮Tenroku‬؜",
-                    "؜‮Ten‬؜’؜‮en‬؜",
-                    "؜‮Jōgen‬؜",
-                    "؜‮Tengen‬؜",
-                    "؜‮Eikan‬؜",
-                    "؜‮Kanna‬؜",
-                    "؜‮Eien‬؜",
-                    "؜‮Eiso‬؜",
-                    "؜‮Shōryaku‬؜",
-                    "؜‮Chōtoku‬؜",
-                    "؜‮Chōhō‬؜",
-                    "؜‮Kankō‬؜",
-                    "؜‮Chōwa‬؜",
-                    "؜‮Kannin‬؜",
-                    "؜‮Jian‬؜",
-                    "؜‮Manju‬؜",
-                    "؜‮Chōgen‬؜",
-                    "؜‮Chōryaku‬؜",
-                    "؜‮Chōkyū‬؜",
-                    "؜‮Kantoku‬؜",
-                    "؜‮Eishō‬؜",
-                    "؜‮Tengi‬؜",
-                    "؜‮Kōhei‬؜",
-                    "؜‮Jiryaku‬؜",
-                    "؜‮Enkyū‬؜",
-                    "؜‮Jōhō‬؜",
-                    "؜‮Jōryaku‬؜",
-                    "؜‮Eihō‬؜",
-                    "؜‮Ōtoku‬؜",
-                    "؜‮Kanji‬؜",
-                    "؜‮Kahō‬؜",
-                    "؜‮Eichō‬؜",
-                    "؜‮Jōtoku‬؜",
-                    "؜‮Kōwa‬؜",
-                    "؜‮Chōji‬؜",
-                    "؜‮Kajō‬؜",
-                    "؜‮Tennin‬؜",
-                    "؜‮Ten‬؜’؜‮ei‬؜",
-                    "؜‮Eikyū‬؜",
-                    "؜‮Gen‬؜’؜‮ei‬؜",
-                    "؜‮Hōan‬؜",
-                    "؜‮Tenji‬؜",
-                    "؜‮Daiji‬؜",
-                    "؜‮Tenshō‬؜",
-                    "؜‮Chōshō‬؜",
-                    "؜‮Hōen‬؜",
-                    "؜‮Eiji‬؜",
-                    "؜‮Kōji‬؜",
-                    "؜‮Ten‬؜’؜‮yō‬؜",
-                    "؜‮Kyūan‬؜",
-                    "؜‮Ninpei‬؜",
-                    "؜‮Kyūju‬؜",
-                    "؜‮Hōgen‬؜",
-                    "؜‮Heiji‬؜",
-                    "؜‮Eiryaku‬؜",
-                    "؜‮Ōhō‬؜",
-                    "؜‮Chōkan‬؜",
-                    "؜‮Eiman‬؜",
-                    "؜‮Nin‬؜’؜‮an‬؜",
-                    "؜‮Kaō‬؜",
-                    "؜‮Jōan‬؜",
-                    "؜‮Angen‬؜",
-                    "؜‮Jishō‬؜",
-                    "؜‮Yōwa‬؜",
-                    "؜‮Juei‬؜",
-                    "؜‮Genryaku‬؜",
-                    "؜‮Bunji‬؜",
-                    "؜‮Kenkyū‬؜",
-                    "؜‮Shōji‬؜",
-                    "؜‮Kennin‬؜",
-                    "؜‮Genkyū‬؜",
-                    "؜‮Ken‬؜’؜‮ei‬؜",
-                    "؜‮Jōgen‬؜",
-                    "؜‮Kenryaku‬؜",
-                    "؜‮Kempo‬؜",
-                    "؜‮Jōkyū‬؜",
-                    "؜‮Jōō‬؜",
-                    "؜‮Gennin‬؜",
-                    "؜‮Karoku‬؜",
-                    "؜‮Antei‬؜",
-                    "؜‮Kangi‬؜",
-                    "؜‮Jōei‬؜",
-                    "؜‮Tenpuku‬؜",
-                    "؜‮Bunryaku‬؜",
-                    "؜‮Katei‬؜",
-                    "؜‮Ryakunin‬؜",
-                    "؜‮En‬؜’؜‮ō‬؜",
-                    "؜‮Ninji‬؜",
-                    "؜‮Kangen‬؜",
-                    "؜‮Hōji‬؜",
-                    "؜‮Kenchō‬؜",
-                    "؜‮Kōgen‬؜",
-                    "؜‮Shōka‬؜",
-                    "؜‮Shōgen‬؜",
-                    "؜‮Bun‬؜’؜‮ō‬؜",
-                    "؜‮Kōchō‬؜",
-                    "؜‮Bun‬؜’؜‮ei‬؜",
-                    "؜‮Kenji‬؜",
-                    "؜‮Kōan‬؜",
-                    "؜‮Shōō‬؜",
-                    "؜‮Einin‬؜",
-                    "؜‮Shōan‬؜",
-                    "؜‮Kengen‬؜",
-                    "؜‮Kagen‬؜",
-                    "؜‮Tokuji‬؜",
-                    "؜‮Enkyō‬؜",
-                    "؜‮Ōchō‬؜",
-                    "؜‮Shōwa‬؜",
-                    "؜‮Bunpō‬؜",
-                    "؜‮Gen‬؜’؜‮ō‬؜",
-                    "؜‮Genkō‬؜",
-                    "؜‮Shōchū‬؜",
-                    "؜‮Karyaku‬؜",
-                    "؜‮Gentoku‬؜",
-                    "؜‮Genkō‬؜",
-                    "؜‮Kenmu‬؜",
-                    "؜‮Engen‬؜",
-                    "؜‮Kōkoku‬؜",
-                    "؜‮Shōhei‬؜",
-                    "؜‮Kentoku‬؜",
-                    "؜‮Bunchū‬؜",
-                    "؜‮Tenju‬؜",
-                    "؜‮Kōryaku‬؜",
-                    "؜‮Kōwa‬؜",
-                    "؜‮Genchū‬؜",
-                    "؜‮Shitoku‬؜",
-                    "؜‮Kakei‬؜",
-                    "؜‮Kōō‬؜",
-                    "؜‮Meitoku‬؜",
-                    "؜‮Ōei‬؜",
-                    "؜‮Shōchō‬؜",
-                    "؜‮Eikyō‬؜",
-                    "؜‮Kakitsu‬؜",
-                    "؜‮Bun‬؜’؜‮an‬؜",
-                    "؜‮Hōtoku‬؜",
-                    "؜‮Kyōtoku‬؜",
-                    "؜‮Kōshō‬؜",
-                    "؜‮Chōroku‬؜",
-                    "؜‮Kanshō‬؜",
-                    "؜‮Bunshō‬؜",
-                    "؜‮Ōnin‬؜",
-                    "؜‮Bunmei‬؜",
-                    "؜‮Chōkyō‬؜",
-                    "؜‮Entoku‬؜",
-                    "؜‮Meiō‬؜",
-                    "؜‮Bunki‬؜",
-                    "؜‮Eishō‬؜",
-                    "؜‮Daiei‬؜",
-                    "؜‮Kyōroku‬؜",
-                    "؜‮Tenbun‬؜",
-                    "؜‮Kōji‬؜",
-                    "؜‮Eiroku‬؜",
-                    "؜‮Genki‬؜",
-                    "؜‮Tenshō‬؜",
-                    "؜‮Bunroku‬؜",
-                    "؜‮Keichō‬؜",
-                    "؜‮Genna‬؜",
-                    "؜‮Kan‬؜’؜‮ei‬؜",
-                    "؜‮Shōhō‬؜",
-                    "؜‮Keian‬؜",
-                    "؜‮Jōō‬؜",
-                    "؜‮Meireki‬؜",
-                    "؜‮Manji‬؜",
-                    "؜‮Kanbun‬؜",
-                    "؜‮Enpō‬؜",
-                    "؜‮Tenna‬؜",
-                    "؜‮Jōkyō‬؜",
-                    "؜‮Genroku‬؜",
-                    "؜‮Hōei‬؜",
-                    "؜‮Shōtoku‬؜",
-                    "؜‮Kyōhō‬؜",
-                    "؜‮Genbun‬؜",
-                    "؜‮Kanpō‬؜",
-                    "؜‮Enkyō‬؜",
-                    "؜‮Kan‬؜’؜‮en‬؜",
-                    "؜‮Hōreki‬؜",
-                    "؜‮Meiwa‬؜",
-                    "؜‮An‬؜’؜‮ei‬؜",
-                    "؜‮Tenmei‬؜",
-                    "؜‮Kansei‬؜",
-                    "؜‮Kyōwa‬؜",
-                    "؜‮Bunka‬؜",
-                    "؜‮Bunsei‬؜",
-                    "؜‮Tenpō‬؜",
-                    "؜‮Kōka‬؜",
-                    "؜‮Kaei‬؜",
-                    "؜‮Ansei‬؜",
-                    "؜‮Man‬؜’؜‮en‬؜",
-                    "؜‮Bunkyū‬؜",
-                    "؜‮Genji‬؜",
-                    "؜‮Keiō‬؜",
-                    "؜‮Meiji‬؜",
-                    "؜‮Taishō‬؜",
-                    "؜‮Shōwa‬؜",
-                    "؜‮Heisei‬؜",
-                    "؜‮Reiwa‬؜",
+                    0{"؜‮Taika‬؜"}
+                    1{"؜‮Hakuchi‬؜"}
+                    10{"؜‮Tenpyō‬؜"}
+                    100{"؜‮Kaō‬؜"}
+                    101{"؜‮Jōan‬؜"}
+                    102{"؜‮Angen‬؜"}
+                    103{"؜‮Jishō‬؜"}
+                    104{"؜‮Yōwa‬؜"}
+                    105{"؜‮Juei‬؜"}
+                    106{"؜‮Genryaku‬؜"}
+                    107{"؜‮Bunji‬؜"}
+                    108{"؜‮Kenkyū‬؜"}
+                    109{"؜‮Shōji‬؜"}
+                    11{"؜‮Tenpyō‬؜-؜‮kanpō‬؜"}
+                    110{"؜‮Kennin‬؜"}
+                    111{"؜‮Genkyū‬؜"}
+                    112{"؜‮Ken‬؜’؜‮ei‬؜"}
+                    113{"؜‮Jōgen‬؜"}
+                    114{"؜‮Kenryaku‬؜"}
+                    115{"؜‮Kempo‬؜"}
+                    116{"؜‮Jōkyū‬؜"}
+                    117{"؜‮Jōō‬؜"}
+                    118{"؜‮Gennin‬؜"}
+                    119{"؜‮Karoku‬؜"}
+                    12{"؜‮Tenpyō‬؜-؜‮shōhō‬؜"}
+                    120{"؜‮Antei‬؜"}
+                    121{"؜‮Kangi‬؜"}
+                    122{"؜‮Jōei‬؜"}
+                    123{"؜‮Tenpuku‬؜"}
+                    124{"؜‮Bunryaku‬؜"}
+                    125{"؜‮Katei‬؜"}
+                    126{"؜‮Ryakunin‬؜"}
+                    127{"؜‮En‬؜’؜‮ō‬؜"}
+                    128{"؜‮Ninji‬؜"}
+                    129{"؜‮Kangen‬؜"}
+                    13{"؜‮Tenpyō‬؜-؜‮hōji‬؜"}
+                    130{"؜‮Hōji‬؜"}
+                    131{"؜‮Kenchō‬؜"}
+                    132{"؜‮Kōgen‬؜"}
+                    133{"؜‮Shōka‬؜"}
+                    134{"؜‮Shōgen‬؜"}
+                    135{"؜‮Bun‬؜’؜‮ō‬؜"}
+                    136{"؜‮Kōchō‬؜"}
+                    137{"؜‮Bun‬؜’؜‮ei‬؜"}
+                    138{"؜‮Kenji‬؜"}
+                    139{"؜‮Kōan‬؜"}
+                    14{"؜‮Tenpyō‬؜-؜‮jingo‬؜"}
+                    140{"؜‮Shōō‬؜"}
+                    141{"؜‮Einin‬؜"}
+                    142{"؜‮Shōan‬؜"}
+                    143{"؜‮Kengen‬؜"}
+                    144{"؜‮Kagen‬؜"}
+                    145{"؜‮Tokuji‬؜"}
+                    146{"؜‮Enkyō‬؜"}
+                    147{"؜‮Ōchō‬؜"}
+                    148{"؜‮Shōwa‬؜"}
+                    149{"؜‮Bunpō‬؜"}
+                    15{"؜‮Jingo‬؜-؜‮keiun‬؜"}
+                    150{"؜‮Gen‬؜’؜‮ō‬؜"}
+                    151{"؜‮Genkō‬؜"}
+                    152{"؜‮Shōchū‬؜"}
+                    153{"؜‮Karyaku‬؜"}
+                    154{"؜‮Gentoku‬؜"}
+                    155{"؜‮Genkō‬؜"}
+                    156{"؜‮Kenmu‬؜"}
+                    157{"؜‮Engen‬؜"}
+                    158{"؜‮Kōkoku‬؜"}
+                    159{"؜‮Shōhei‬؜"}
+                    16{"؜‮Hōki‬؜"}
+                    160{"؜‮Kentoku‬؜"}
+                    161{"؜‮Bunchū‬؜"}
+                    162{"؜‮Tenju‬؜"}
+                    163{"؜‮Kōryaku‬؜"}
+                    164{"؜‮Kōwa‬؜"}
+                    165{"؜‮Genchū‬؜"}
+                    166{"؜‮Shitoku‬؜"}
+                    167{"؜‮Kakei‬؜"}
+                    168{"؜‮Kōō‬؜"}
+                    169{"؜‮Meitoku‬؜"}
+                    17{"؜‮Ten‬؜’؜‮ō‬؜"}
+                    170{"؜‮Ōei‬؜"}
+                    171{"؜‮Shōchō‬؜"}
+                    172{"؜‮Eikyō‬؜"}
+                    173{"؜‮Kakitsu‬؜"}
+                    174{"؜‮Bun‬؜’؜‮an‬؜"}
+                    175{"؜‮Hōtoku‬؜"}
+                    176{"؜‮Kyōtoku‬؜"}
+                    177{"؜‮Kōshō‬؜"}
+                    178{"؜‮Chōroku‬؜"}
+                    179{"؜‮Kanshō‬؜"}
+                    18{"؜‮Enryaku‬؜"}
+                    180{"؜‮Bunshō‬؜"}
+                    181{"؜‮Ōnin‬؜"}
+                    182{"؜‮Bunmei‬؜"}
+                    183{"؜‮Chōkyō‬؜"}
+                    184{"؜‮Entoku‬؜"}
+                    185{"؜‮Meiō‬؜"}
+                    186{"؜‮Bunki‬؜"}
+                    187{"؜‮Eishō‬؜"}
+                    188{"؜‮Daiei‬؜"}
+                    189{"؜‮Kyōroku‬؜"}
+                    19{"؜‮Daidō‬؜"}
+                    190{"؜‮Tenbun‬؜"}
+                    191{"؜‮Kōji‬؜"}
+                    192{"؜‮Eiroku‬؜"}
+                    193{"؜‮Genki‬؜"}
+                    194{"؜‮Tenshō‬؜"}
+                    195{"؜‮Bunroku‬؜"}
+                    196{"؜‮Keichō‬؜"}
+                    197{"؜‮Genna‬؜"}
+                    198{"؜‮Kan‬؜’؜‮ei‬؜"}
+                    199{"؜‮Shōhō‬؜"}
+                    2{"؜‮Hakuhō‬؜"}
+                    20{"؜‮Kōnin‬؜"}
+                    200{"؜‮Keian‬؜"}
+                    201{"؜‮Jōō‬؜"}
+                    202{"؜‮Meireki‬؜"}
+                    203{"؜‮Manji‬؜"}
+                    204{"؜‮Kanbun‬؜"}
+                    205{"؜‮Enpō‬؜"}
+                    206{"؜‮Tenna‬؜"}
+                    207{"؜‮Jōkyō‬؜"}
+                    208{"؜‮Genroku‬؜"}
+                    209{"؜‮Hōei‬؜"}
+                    21{"؜‮Tenchō‬؜"}
+                    210{"؜‮Shōtoku‬؜"}
+                    211{"؜‮Kyōhō‬؜"}
+                    212{"؜‮Genbun‬؜"}
+                    213{"؜‮Kanpō‬؜"}
+                    214{"؜‮Enkyō‬؜"}
+                    215{"؜‮Kan‬؜’؜‮en‬؜"}
+                    216{"؜‮Hōreki‬؜"}
+                    217{"؜‮Meiwa‬؜"}
+                    218{"؜‮An‬؜’؜‮ei‬؜"}
+                    219{"؜‮Tenmei‬؜"}
+                    22{"؜‮Jōwa‬؜"}
+                    220{"؜‮Kansei‬؜"}
+                    221{"؜‮Kyōwa‬؜"}
+                    222{"؜‮Bunka‬؜"}
+                    223{"؜‮Bunsei‬؜"}
+                    224{"؜‮Tenpō‬؜"}
+                    225{"؜‮Kōka‬؜"}
+                    226{"؜‮Kaei‬؜"}
+                    227{"؜‮Ansei‬؜"}
+                    228{"؜‮Man‬؜’؜‮en‬؜"}
+                    229{"؜‮Bunkyū‬؜"}
+                    23{"؜‮Kashō‬؜"}
+                    230{"؜‮Genji‬؜"}
+                    231{"؜‮Keiō‬؜"}
+                    232{"؜‮Meiji‬؜"}
+                    233{"؜‮Taishō‬؜"}
+                    234{"؜‮Shōwa‬؜"}
+                    235{"؜‮Heisei‬؜"}
+                    236{"؜‮Reiwa‬؜"}
+                    24{"؜‮Ninju‬؜"}
+                    25{"؜‮Saikō‬؜"}
+                    26{"؜‮Ten‬؜’؜‮an‬؜"}
+                    27{"؜‮Jōgan‬؜"}
+                    28{"؜‮Gangyō‬؜"}
+                    29{"؜‮Ninna‬؜"}
+                    3{"؜‮Shuchō‬؜"}
+                    30{"؜‮Kanpyō‬؜"}
+                    31{"؜‮Shōtai‬؜"}
+                    32{"؜‮Engi‬؜"}
+                    33{"؜‮Enchō‬؜"}
+                    34{"؜‮Jōhei‬؜"}
+                    35{"؜‮Tengyō‬؜"}
+                    36{"؜‮Tenryaku‬؜"}
+                    37{"؜‮Tentoku‬؜"}
+                    38{"؜‮Ōwa‬؜"}
+                    39{"؜‮Kōhō‬؜"}
+                    4{"؜‮Taihō‬؜"}
+                    40{"؜‮Anna‬؜"}
+                    41{"؜‮Tenroku‬؜"}
+                    42{"؜‮Ten‬؜’؜‮en‬؜"}
+                    43{"؜‮Jōgen‬؜"}
+                    44{"؜‮Tengen‬؜"}
+                    45{"؜‮Eikan‬؜"}
+                    46{"؜‮Kanna‬؜"}
+                    47{"؜‮Eien‬؜"}
+                    48{"؜‮Eiso‬؜"}
+                    49{"؜‮Shōryaku‬؜"}
+                    5{"؜‮Keiun‬؜"}
+                    50{"؜‮Chōtoku‬؜"}
+                    51{"؜‮Chōhō‬؜"}
+                    52{"؜‮Kankō‬؜"}
+                    53{"؜‮Chōwa‬؜"}
+                    54{"؜‮Kannin‬؜"}
+                    55{"؜‮Jian‬؜"}
+                    56{"؜‮Manju‬؜"}
+                    57{"؜‮Chōgen‬؜"}
+                    58{"؜‮Chōryaku‬؜"}
+                    59{"؜‮Chōkyū‬؜"}
+                    6{"؜‮Wadō‬؜"}
+                    60{"؜‮Kantoku‬؜"}
+                    61{"؜‮Eishō‬؜"}
+                    62{"؜‮Tengi‬؜"}
+                    63{"؜‮Kōhei‬؜"}
+                    64{"؜‮Jiryaku‬؜"}
+                    65{"؜‮Enkyū‬؜"}
+                    66{"؜‮Jōhō‬؜"}
+                    67{"؜‮Jōryaku‬؜"}
+                    68{"؜‮Eihō‬؜"}
+                    69{"؜‮Ōtoku‬؜"}
+                    7{"؜‮Reiki‬؜"}
+                    70{"؜‮Kanji‬؜"}
+                    71{"؜‮Kahō‬؜"}
+                    72{"؜‮Eichō‬؜"}
+                    73{"؜‮Jōtoku‬؜"}
+                    74{"؜‮Kōwa‬؜"}
+                    75{"؜‮Chōji‬؜"}
+                    76{"؜‮Kajō‬؜"}
+                    77{"؜‮Tennin‬؜"}
+                    78{"؜‮Ten‬؜’؜‮ei‬؜"}
+                    79{"؜‮Eikyū‬؜"}
+                    8{"؜‮Yōrō‬؜"}
+                    80{"؜‮Gen‬؜’؜‮ei‬؜"}
+                    81{"؜‮Hōan‬؜"}
+                    82{"؜‮Tenji‬؜"}
+                    83{"؜‮Daiji‬؜"}
+                    84{"؜‮Tenshō‬؜"}
+                    85{"؜‮Chōshō‬؜"}
+                    86{"؜‮Hōen‬؜"}
+                    87{"؜‮Eiji‬؜"}
+                    88{"؜‮Kōji‬؜"}
+                    89{"؜‮Ten‬؜’؜‮yō‬؜"}
+                    9{"؜‮Jinki‬؜"}
+                    90{"؜‮Kyūan‬؜"}
+                    91{"؜‮Ninpei‬؜"}
+                    92{"؜‮Kyūju‬؜"}
+                    93{"؜‮Hōgen‬؜"}
+                    94{"؜‮Heiji‬؜"}
+                    95{"؜‮Eiryaku‬؜"}
+                    96{"؜‮Ōhō‬؜"}
+                    97{"؜‮Chōkan‬؜"}
+                    98{"؜‮Eiman‬؜"}
+                    99{"؜‮Nin‬؜’؜‮an‬؜"}
                 }
                 narrow{
-                    "؜‮Taika‬؜",
-                    "؜‮Hakuchi‬؜",
-                    "؜‮Hakuhō‬؜",
-                    "؜‮Shuchō‬؜",
-                    "؜‮Taihō‬؜",
-                    "؜‮Keiun‬؜",
-                    "؜‮Wadō‬؜",
-                    "؜‮Reiki‬؜",
-                    "؜‮Yōrō‬؜",
-                    "؜‮Jinki‬؜",
-                    "؜‮Tenpyō‬؜",
-                    "؜‮Tenpyō‬؜-؜‮kanpō‬؜",
-                    "؜‮Tenpyō‬؜-؜‮shōhō‬؜",
-                    "؜‮Tenpyō‬؜-؜‮hōji‬؜",
-                    "؜‮Tenpyō‬؜-؜‮jingo‬؜",
-                    "؜‮Jingo‬؜-؜‮keiun‬؜",
-                    "؜‮Hōki‬؜",
-                    "؜‮Ten‬؜’؜‮ō‬؜",
-                    "؜‮Enryaku‬؜",
-                    "؜‮Daidō‬؜",
-                    "؜‮Kōnin‬؜",
-                    "؜‮Tenchō‬؜",
-                    "؜‮Jōwa‬؜",
-                    "؜‮Kashō‬؜",
-                    "؜‮Ninju‬؜",
-                    "؜‮Saikō‬؜",
-                    "؜‮Ten‬؜’؜‮an‬؜",
-                    "؜‮Jōgan‬؜",
-                    "؜‮Gangyō‬؜",
-                    "؜‮Ninna‬؜",
-                    "؜‮Kanpyō‬؜",
-                    "؜‮Shōtai‬؜",
-                    "؜‮Engi‬؜",
-                    "؜‮Enchō‬؜",
-                    "؜‮Jōhei‬؜",
-                    "؜‮Tengyō‬؜",
-                    "؜‮Tenryaku‬؜",
-                    "؜‮Tentoku‬؜",
-                    "؜‮Ōwa‬؜",
-                    "؜‮Kōhō‬؜",
-                    "؜‮Anna‬؜",
-                    "؜‮Tenroku‬؜",
-                    "؜‮Ten‬؜’؜‮en‬؜",
-                    "؜‮Jōgen‬؜",
-                    "؜‮Tengen‬؜",
-                    "؜‮Eikan‬؜",
-                    "؜‮Kanna‬؜",
-                    "؜‮Eien‬؜",
-                    "؜‮Eiso‬؜",
-                    "؜‮Shōryaku‬؜",
-                    "؜‮Chōtoku‬؜",
-                    "؜‮Chōhō‬؜",
-                    "؜‮Kankō‬؜",
-                    "؜‮Chōwa‬؜",
-                    "؜‮Kannin‬؜",
-                    "؜‮Jian‬؜",
-                    "؜‮Manju‬؜",
-                    "؜‮Chōgen‬؜",
-                    "؜‮Chōryaku‬؜",
-                    "؜‮Chōkyū‬؜",
-                    "؜‮Kantoku‬؜",
-                    "؜‮Eishō‬؜",
-                    "؜‮Tengi‬؜",
-                    "؜‮Kōhei‬؜",
-                    "؜‮Jiryaku‬؜",
-                    "؜‮Enkyū‬؜",
-                    "؜‮Jōhō‬؜",
-                    "؜‮Jōryaku‬؜",
-                    "؜‮Eihō‬؜",
-                    "؜‮Ōtoku‬؜",
-                    "؜‮Kanji‬؜",
-                    "؜‮Kahō‬؜",
-                    "؜‮Eichō‬؜",
-                    "؜‮Jōtoku‬؜",
-                    "؜‮Kōwa‬؜",
-                    "؜‮Chōji‬؜",
-                    "؜‮Kajō‬؜",
-                    "؜‮Tennin‬؜",
-                    "؜‮Ten‬؜’؜‮ei‬؜",
-                    "؜‮Eikyū‬؜",
-                    "؜‮Gen‬؜’؜‮ei‬؜",
-                    "؜‮Hōan‬؜",
-                    "؜‮Tenji‬؜",
-                    "؜‮Daiji‬؜",
-                    "؜‮Tenshō‬؜",
-                    "؜‮Chōshō‬؜",
-                    "؜‮Hōen‬؜",
-                    "؜‮Eiji‬؜",
-                    "؜‮Kōji‬؜",
-                    "؜‮Ten‬؜’؜‮yō‬؜",
-                    "؜‮Kyūan‬؜",
-                    "؜‮Ninpei‬؜",
-                    "؜‮Kyūju‬؜",
-                    "؜‮Hōgen‬؜",
-                    "؜‮Heiji‬؜",
-                    "؜‮Eiryaku‬؜",
-                    "؜‮Ōhō‬؜",
-                    "؜‮Chōkan‬؜",
-                    "؜‮Eiman‬؜",
-                    "؜‮Nin‬؜’؜‮an‬؜",
-                    "؜‮Kaō‬؜",
-                    "؜‮Jōan‬؜",
-                    "؜‮Angen‬؜",
-                    "؜‮Jishō‬؜",
-                    "؜‮Yōwa‬؜",
-                    "؜‮Juei‬؜",
-                    "؜‮Genryaku‬؜",
-                    "؜‮Bunji‬؜",
-                    "؜‮Kenkyū‬؜",
-                    "؜‮Shōji‬؜",
-                    "؜‮Kennin‬؜",
-                    "؜‮Genkyū‬؜",
-                    "؜‮Ken‬؜’؜‮ei‬؜",
-                    "؜‮Jōgen‬؜",
-                    "؜‮Kenryaku‬؜",
-                    "؜‮Kempo‬؜",
-                    "؜‮Jōkyū‬؜",
-                    "؜‮Jōō‬؜",
-                    "؜‮Gennin‬؜",
-                    "؜‮Karoku‬؜",
-                    "؜‮Antei‬؜",
-                    "؜‮Kangi‬؜",
-                    "؜‮Jōei‬؜",
-                    "؜‮Tenpuku‬؜",
-                    "؜‮Bunryaku‬؜",
-                    "؜‮Katei‬؜",
-                    "؜‮Ryakunin‬؜",
-                    "؜‮En‬؜’؜‮ō‬؜",
-                    "؜‮Ninji‬؜",
-                    "؜‮Kangen‬؜",
-                    "؜‮Hōji‬؜",
-                    "؜‮Kenchō‬؜",
-                    "؜‮Kōgen‬؜",
-                    "؜‮Shōka‬؜",
-                    "؜‮Shōgen‬؜",
-                    "؜‮Bun‬؜’؜‮ō‬؜",
-                    "؜‮Kōchō‬؜",
-                    "؜‮Bun‬؜’؜‮ei‬؜",
-                    "؜‮Kenji‬؜",
-                    "؜‮Kōan‬؜",
-                    "؜‮Shōō‬؜",
-                    "؜‮Einin‬؜",
-                    "؜‮Shōan‬؜",
-                    "؜‮Kengen‬؜",
-                    "؜‮Kagen‬؜",
-                    "؜‮Tokuji‬؜",
-                    "؜‮Enkyō‬؜",
-                    "؜‮Ōchō‬؜",
-                    "؜‮Shōwa‬؜",
-                    "؜‮Bunpō‬؜",
-                    "؜‮Gen‬؜’؜‮ō‬؜",
-                    "؜‮Genkō‬؜",
-                    "؜‮Shōchū‬؜",
-                    "؜‮Karyaku‬؜",
-                    "؜‮Gentoku‬؜",
-                    "؜‮Genkō‬؜",
-                    "؜‮Kenmu‬؜",
-                    "؜‮Engen‬؜",
-                    "؜‮Kōkoku‬؜",
-                    "؜‮Shōhei‬؜",
-                    "؜‮Kentoku‬؜",
-                    "؜‮Bunchū‬؜",
-                    "؜‮Tenju‬؜",
-                    "؜‮Kōryaku‬؜",
-                    "؜‮Kōwa‬؜",
-                    "؜‮Genchū‬؜",
-                    "؜‮Shitoku‬؜",
-                    "؜‮Kakei‬؜",
-                    "؜‮Kōō‬؜",
-                    "؜‮Meitoku‬؜",
-                    "؜‮Ōei‬؜",
-                    "؜‮Shōchō‬؜",
-                    "؜‮Eikyō‬؜",
-                    "؜‮Kakitsu‬؜",
-                    "؜‮Bun‬؜’؜‮an‬؜",
-                    "؜‮Hōtoku‬؜",
-                    "؜‮Kyōtoku‬؜",
-                    "؜‮Kōshō‬؜",
-                    "؜‮Chōroku‬؜",
-                    "؜‮Kanshō‬؜",
-                    "؜‮Bunshō‬؜",
-                    "؜‮Ōnin‬؜",
-                    "؜‮Bunmei‬؜",
-                    "؜‮Chōkyō‬؜",
-                    "؜‮Entoku‬؜",
-                    "؜‮Meiō‬؜",
-                    "؜‮Bunki‬؜",
-                    "؜‮Eishō‬؜",
-                    "؜‮Daiei‬؜",
-                    "؜‮Kyōroku‬؜",
-                    "؜‮Tenbun‬؜",
-                    "؜‮Kōji‬؜",
-                    "؜‮Eiroku‬؜",
-                    "؜‮Genki‬؜",
-                    "؜‮Tenshō‬؜",
-                    "؜‮Bunroku‬؜",
-                    "؜‮Keichō‬؜",
-                    "؜‮Genna‬؜",
-                    "؜‮Kan‬؜’؜‮ei‬؜",
-                    "؜‮Shōhō‬؜",
-                    "؜‮Keian‬؜",
-                    "؜‮Jōō‬؜",
-                    "؜‮Meireki‬؜",
-                    "؜‮Manji‬؜",
-                    "؜‮Kanbun‬؜",
-                    "؜‮Enpō‬؜",
-                    "؜‮Tenna‬؜",
-                    "؜‮Jōkyō‬؜",
-                    "؜‮Genroku‬؜",
-                    "؜‮Hōei‬؜",
-                    "؜‮Shōtoku‬؜",
-                    "؜‮Kyōhō‬؜",
-                    "؜‮Genbun‬؜",
-                    "؜‮Kanpō‬؜",
-                    "؜‮Enkyō‬؜",
-                    "؜‮Kan‬؜’؜‮en‬؜",
-                    "؜‮Hōreki‬؜",
-                    "؜‮Meiwa‬؜",
-                    "؜‮An‬؜’؜‮ei‬؜",
-                    "؜‮Tenmei‬؜",
-                    "؜‮Kansei‬؜",
-                    "؜‮Kyōwa‬؜",
-                    "؜‮Bunka‬؜",
-                    "؜‮Bunsei‬؜",
-                    "؜‮Tenpō‬؜",
-                    "؜‮Kōka‬؜",
-                    "؜‮Kaei‬؜",
-                    "؜‮Ansei‬؜",
-                    "؜‮Man‬؜’؜‮en‬؜",
-                    "؜‮Bunkyū‬؜",
-                    "؜‮Genji‬؜",
-                    "؜‮Keiō‬؜",
-                    "؜‮M‬؜",
-                    "؜‮T‬؜",
-                    "؜‮S‬؜",
-                    "؜‮H‬؜",
-                    "؜‮R‬؜",
+                    0{"؜‮Taika‬؜"}
+                    1{"؜‮Hakuchi‬؜"}
+                    10{"؜‮Tenpyō‬؜"}
+                    100{"؜‮Kaō‬؜"}
+                    101{"؜‮Jōan‬؜"}
+                    102{"؜‮Angen‬؜"}
+                    103{"؜‮Jishō‬؜"}
+                    104{"؜‮Yōwa‬؜"}
+                    105{"؜‮Juei‬؜"}
+                    106{"؜‮Genryaku‬؜"}
+                    107{"؜‮Bunji‬؜"}
+                    108{"؜‮Kenkyū‬؜"}
+                    109{"؜‮Shōji‬؜"}
+                    11{"؜‮Tenpyō‬؜-؜‮kanpō‬؜"}
+                    110{"؜‮Kennin‬؜"}
+                    111{"؜‮Genkyū‬؜"}
+                    112{"؜‮Ken‬؜’؜‮ei‬؜"}
+                    113{"؜‮Jōgen‬؜"}
+                    114{"؜‮Kenryaku‬؜"}
+                    115{"؜‮Kempo‬؜"}
+                    116{"؜‮Jōkyū‬؜"}
+                    117{"؜‮Jōō‬؜"}
+                    118{"؜‮Gennin‬؜"}
+                    119{"؜‮Karoku‬؜"}
+                    12{"؜‮Tenpyō‬؜-؜‮shōhō‬؜"}
+                    120{"؜‮Antei‬؜"}
+                    121{"؜‮Kangi‬؜"}
+                    122{"؜‮Jōei‬؜"}
+                    123{"؜‮Tenpuku‬؜"}
+                    124{"؜‮Bunryaku‬؜"}
+                    125{"؜‮Katei‬؜"}
+                    126{"؜‮Ryakunin‬؜"}
+                    127{"؜‮En‬؜’؜‮ō‬؜"}
+                    128{"؜‮Ninji‬؜"}
+                    129{"؜‮Kangen‬؜"}
+                    13{"؜‮Tenpyō‬؜-؜‮hōji‬؜"}
+                    130{"؜‮Hōji‬؜"}
+                    131{"؜‮Kenchō‬؜"}
+                    132{"؜‮Kōgen‬؜"}
+                    133{"؜‮Shōka‬؜"}
+                    134{"؜‮Shōgen‬؜"}
+                    135{"؜‮Bun‬؜’؜‮ō‬؜"}
+                    136{"؜‮Kōchō‬؜"}
+                    137{"؜‮Bun‬؜’؜‮ei‬؜"}
+                    138{"؜‮Kenji‬؜"}
+                    139{"؜‮Kōan‬؜"}
+                    14{"؜‮Tenpyō‬؜-؜‮jingo‬؜"}
+                    140{"؜‮Shōō‬؜"}
+                    141{"؜‮Einin‬؜"}
+                    142{"؜‮Shōan‬؜"}
+                    143{"؜‮Kengen‬؜"}
+                    144{"؜‮Kagen‬؜"}
+                    145{"؜‮Tokuji‬؜"}
+                    146{"؜‮Enkyō‬؜"}
+                    147{"؜‮Ōchō‬؜"}
+                    148{"؜‮Shōwa‬؜"}
+                    149{"؜‮Bunpō‬؜"}
+                    15{"؜‮Jingo‬؜-؜‮keiun‬؜"}
+                    150{"؜‮Gen‬؜’؜‮ō‬؜"}
+                    151{"؜‮Genkō‬؜"}
+                    152{"؜‮Shōchū‬؜"}
+                    153{"؜‮Karyaku‬؜"}
+                    154{"؜‮Gentoku‬؜"}
+                    155{"؜‮Genkō‬؜"}
+                    156{"؜‮Kenmu‬؜"}
+                    157{"؜‮Engen‬؜"}
+                    158{"؜‮Kōkoku‬؜"}
+                    159{"؜‮Shōhei‬؜"}
+                    16{"؜‮Hōki‬؜"}
+                    160{"؜‮Kentoku‬؜"}
+                    161{"؜‮Bunchū‬؜"}
+                    162{"؜‮Tenju‬؜"}
+                    163{"؜‮Kōryaku‬؜"}
+                    164{"؜‮Kōwa‬؜"}
+                    165{"؜‮Genchū‬؜"}
+                    166{"؜‮Shitoku‬؜"}
+                    167{"؜‮Kakei‬؜"}
+                    168{"؜‮Kōō‬؜"}
+                    169{"؜‮Meitoku‬؜"}
+                    17{"؜‮Ten‬؜’؜‮ō‬؜"}
+                    170{"؜‮Ōei‬؜"}
+                    171{"؜‮Shōchō‬؜"}
+                    172{"؜‮Eikyō‬؜"}
+                    173{"؜‮Kakitsu‬؜"}
+                    174{"؜‮Bun‬؜’؜‮an‬؜"}
+                    175{"؜‮Hōtoku‬؜"}
+                    176{"؜‮Kyōtoku‬؜"}
+                    177{"؜‮Kōshō‬؜"}
+                    178{"؜‮Chōroku‬؜"}
+                    179{"؜‮Kanshō‬؜"}
+                    18{"؜‮Enryaku‬؜"}
+                    180{"؜‮Bunshō‬؜"}
+                    181{"؜‮Ōnin‬؜"}
+                    182{"؜‮Bunmei‬؜"}
+                    183{"؜‮Chōkyō‬؜"}
+                    184{"؜‮Entoku‬؜"}
+                    185{"؜‮Meiō‬؜"}
+                    186{"؜‮Bunki‬؜"}
+                    187{"؜‮Eishō‬؜"}
+                    188{"؜‮Daiei‬؜"}
+                    189{"؜‮Kyōroku‬؜"}
+                    19{"؜‮Daidō‬؜"}
+                    190{"؜‮Tenbun‬؜"}
+                    191{"؜‮Kōji‬؜"}
+                    192{"؜‮Eiroku‬؜"}
+                    193{"؜‮Genki‬؜"}
+                    194{"؜‮Tenshō‬؜"}
+                    195{"؜‮Bunroku‬؜"}
+                    196{"؜‮Keichō‬؜"}
+                    197{"؜‮Genna‬؜"}
+                    198{"؜‮Kan‬؜’؜‮ei‬؜"}
+                    199{"؜‮Shōhō‬؜"}
+                    2{"؜‮Hakuhō‬؜"}
+                    20{"؜‮Kōnin‬؜"}
+                    200{"؜‮Keian‬؜"}
+                    201{"؜‮Jōō‬؜"}
+                    202{"؜‮Meireki‬؜"}
+                    203{"؜‮Manji‬؜"}
+                    204{"؜‮Kanbun‬؜"}
+                    205{"؜‮Enpō‬؜"}
+                    206{"؜‮Tenna‬؜"}
+                    207{"؜‮Jōkyō‬؜"}
+                    208{"؜‮Genroku‬؜"}
+                    209{"؜‮Hōei‬؜"}
+                    21{"؜‮Tenchō‬؜"}
+                    210{"؜‮Shōtoku‬؜"}
+                    211{"؜‮Kyōhō‬؜"}
+                    212{"؜‮Genbun‬؜"}
+                    213{"؜‮Kanpō‬؜"}
+                    214{"؜‮Enkyō‬؜"}
+                    215{"؜‮Kan‬؜’؜‮en‬؜"}
+                    216{"؜‮Hōreki‬؜"}
+                    217{"؜‮Meiwa‬؜"}
+                    218{"؜‮An‬؜’؜‮ei‬؜"}
+                    219{"؜‮Tenmei‬؜"}
+                    22{"؜‮Jōwa‬؜"}
+                    220{"؜‮Kansei‬؜"}
+                    221{"؜‮Kyōwa‬؜"}
+                    222{"؜‮Bunka‬؜"}
+                    223{"؜‮Bunsei‬؜"}
+                    224{"؜‮Tenpō‬؜"}
+                    225{"؜‮Kōka‬؜"}
+                    226{"؜‮Kaei‬؜"}
+                    227{"؜‮Ansei‬؜"}
+                    228{"؜‮Man‬؜’؜‮en‬؜"}
+                    229{"؜‮Bunkyū‬؜"}
+                    23{"؜‮Kashō‬؜"}
+                    230{"؜‮Genji‬؜"}
+                    231{"؜‮Keiō‬؜"}
+                    232{"؜‮M‬؜"}
+                    233{"؜‮T‬؜"}
+                    234{"؜‮S‬؜"}
+                    235{"؜‮H‬؜"}
+                    236{"؜‮R‬؜"}
+                    24{"؜‮Ninju‬؜"}
+                    25{"؜‮Saikō‬؜"}
+                    26{"؜‮Ten‬؜’؜‮an‬؜"}
+                    27{"؜‮Jōgan‬؜"}
+                    28{"؜‮Gangyō‬؜"}
+                    29{"؜‮Ninna‬؜"}
+                    3{"؜‮Shuchō‬؜"}
+                    30{"؜‮Kanpyō‬؜"}
+                    31{"؜‮Shōtai‬؜"}
+                    32{"؜‮Engi‬؜"}
+                    33{"؜‮Enchō‬؜"}
+                    34{"؜‮Jōhei‬؜"}
+                    35{"؜‮Tengyō‬؜"}
+                    36{"؜‮Tenryaku‬؜"}
+                    37{"؜‮Tentoku‬؜"}
+                    38{"؜‮Ōwa‬؜"}
+                    39{"؜‮Kōhō‬؜"}
+                    4{"؜‮Taihō‬؜"}
+                    40{"؜‮Anna‬؜"}
+                    41{"؜‮Tenroku‬؜"}
+                    42{"؜‮Ten‬؜’؜‮en‬؜"}
+                    43{"؜‮Jōgen‬؜"}
+                    44{"؜‮Tengen‬؜"}
+                    45{"؜‮Eikan‬؜"}
+                    46{"؜‮Kanna‬؜"}
+                    47{"؜‮Eien‬؜"}
+                    48{"؜‮Eiso‬؜"}
+                    49{"؜‮Shōryaku‬؜"}
+                    5{"؜‮Keiun‬؜"}
+                    50{"؜‮Chōtoku‬؜"}
+                    51{"؜‮Chōhō‬؜"}
+                    52{"؜‮Kankō‬؜"}
+                    53{"؜‮Chōwa‬؜"}
+                    54{"؜‮Kannin‬؜"}
+                    55{"؜‮Jian‬؜"}
+                    56{"؜‮Manju‬؜"}
+                    57{"؜‮Chōgen‬؜"}
+                    58{"؜‮Chōryaku‬؜"}
+                    59{"؜‮Chōkyū‬؜"}
+                    6{"؜‮Wadō‬؜"}
+                    60{"؜‮Kantoku‬؜"}
+                    61{"؜‮Eishō‬؜"}
+                    62{"؜‮Tengi‬؜"}
+                    63{"؜‮Kōhei‬؜"}
+                    64{"؜‮Jiryaku‬؜"}
+                    65{"؜‮Enkyū‬؜"}
+                    66{"؜‮Jōhō‬؜"}
+                    67{"؜‮Jōryaku‬؜"}
+                    68{"؜‮Eihō‬؜"}
+                    69{"؜‮Ōtoku‬؜"}
+                    7{"؜‮Reiki‬؜"}
+                    70{"؜‮Kanji‬؜"}
+                    71{"؜‮Kahō‬؜"}
+                    72{"؜‮Eichō‬؜"}
+                    73{"؜‮Jōtoku‬؜"}
+                    74{"؜‮Kōwa‬؜"}
+                    75{"؜‮Chōji‬؜"}
+                    76{"؜‮Kajō‬؜"}
+                    77{"؜‮Tennin‬؜"}
+                    78{"؜‮Ten‬؜’؜‮ei‬؜"}
+                    79{"؜‮Eikyū‬؜"}
+                    8{"؜‮Yōrō‬؜"}
+                    80{"؜‮Gen‬؜’؜‮ei‬؜"}
+                    81{"؜‮Hōan‬؜"}
+                    82{"؜‮Tenji‬؜"}
+                    83{"؜‮Daiji‬؜"}
+                    84{"؜‮Tenshō‬؜"}
+                    85{"؜‮Chōshō‬؜"}
+                    86{"؜‮Hōen‬؜"}
+                    87{"؜‮Eiji‬؜"}
+                    88{"؜‮Kōji‬؜"}
+                    89{"؜‮Ten‬؜’؜‮yō‬؜"}
+                    9{"؜‮Jinki‬؜"}
+                    90{"؜‮Kyūan‬؜"}
+                    91{"؜‮Ninpei‬؜"}
+                    92{"؜‮Kyūju‬؜"}
+                    93{"؜‮Hōgen‬؜"}
+                    94{"؜‮Heiji‬؜"}
+                    95{"؜‮Eiryaku‬؜"}
+                    96{"؜‮Ōhō‬؜"}
+                    97{"؜‮Chōkan‬؜"}
+                    98{"؜‮Eiman‬؜"}
+                    99{"؜‮Nin‬؜’؜‮an‬؜"}
                 }
             }
             intervalFormats{
@@ -2048,8 +2107,8 @@ ar_XB{
             }
             eras{
                 abbreviated{
-                    "؜‮B‬؜.؜‮R‬؜.؜‮O‬؜.؜‮C‬؜.",
-                    "؜‮Minguo‬؜",
+                    0{"؜‮B‬؜.؜‮R‬؜.؜‮O‬؜.؜‮C‬؜."}
+                    1{"؜‮Minguo‬؜"}
                 }
             }
             intervalFormats{

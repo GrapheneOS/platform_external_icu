@@ -15,7 +15,7 @@ import android.icu.util.ULocale;
 
 /**
  * An abstract class that extends {@link java.text.Format} to provide
- * additional ICU protocol, specifically, the <tt>getLocale()</tt>
+ * additional ICU protocol, specifically, the {@code getLocale()}
  * API.  All ICU format classes are subclasses of this class.
  *
  * @see android.icu.util.ULocale
@@ -54,9 +54,9 @@ public abstract class UFormat extends Format {
      * Return the locale that was used to create this object, or null.
      * This may may differ from the locale requested at the time of
      * this object's creation.  For example, if an object is created
-     * for locale <tt>en_US_CALIFORNIA</tt>, the actual data may be
-     * drawn from <tt>en</tt> (the <i>actual</i> locale), and
-     * <tt>en_US</tt> may be the most specific locale that exists (the
+     * for locale {@code en_US_CALIFORNIA}, the actual data may be
+     * drawn from {@code en} (the <i>actual</i> locale), and
+     * {@code en_US} may be the most specific locale that exists (the
      * <i>valid</i> locale).
      *
      * <p>Note: This method will be implemented in ICU 3.0; ICU 2.8
@@ -98,9 +98,9 @@ public abstract class UFormat extends Format {
     final void setLocale(ULocale valid, ULocale actual) {
         // Change the following to an assertion later
         if ((valid == null) != (actual == null)) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             throw new IllegalArgumentException();
-            ///CLOVER:ON
+            //CLOVER:ON
         }
         // Another check we could do is that the actual locale is at
         // the same level or less specific than the valid locale.

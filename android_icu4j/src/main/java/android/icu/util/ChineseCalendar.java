@@ -59,10 +59,10 @@ import android.icu.util.ULocale.Category;
  * obtain a formatter for this calendar.
  *
  * <p>References:<ul>
- * 
+ *
  * <li>Dershowitz and Reingold, <i>Calendrical Calculations</i>,
  * Cambridge University Press, 1997</li>
- * 
+ *
  * <li>The <a href="http://www.tondering.dk/claus/calendar.html">
  * Calendar FAQ</a></li>
  *
@@ -71,7 +71,7 @@ import android.icu.util.ULocale.Category;
  * <p>
  * This class should not be subclassed.</p>
  * <p>
- * ChineseCalendar usually should be instantiated using 
+ * ChineseCalendar usually should be instantiated using
  * {@link android.icu.util.Calendar#getInstance(ULocale)} passing in a <code>ULocale</code>
  * with the tag <code>"@calendar=chinese"</code>.</p>
  *
@@ -84,7 +84,7 @@ public class ChineseCalendar extends Calendar {
 
     //------------------------------------------------------------------
     // Developer Notes
-    // 
+    //
     // Time is represented as a scalar in two ways in this class.  One is
     // the usual UTC epoch millis, that is, milliseconds after January 1,
     // 1970 Gregorian, 0:00:00.000 UTC.  The other is in terms of 'local
@@ -94,15 +94,10 @@ public class ChineseCalendar extends Calendar {
     // 1970 0:00 Asia/Shanghai.  Conversion of local days to and from
     // standard epoch milliseconds is accomplished by the daysToMillis()
     // and millisToDays() methods.
-    // 
+    //
     // Several methods use caches to improve performance.  Caches are at
     // the object, not class level, under the assumption that typical
     // usage will be to have one instance of ChineseCalendar at a time.
- 
-    /**
-     * The start year of this Chinese calendar instance. 
-     */
-    private int epochYear;
 
     /**
      * The zone used for the astronomical calculation of this Chinese
@@ -128,7 +123,7 @@ public class ChineseCalendar extends Calendar {
      * 1813 and 2033, the leap month is after the Winter Solstice of that year. So
      * this value could be false for a date prior to the Winter Solstice of that
      * year but that year still has a leap month and therefor is a leap year.
-     * @see #computeChineseFields
+     * @see #computeMonthInfo
      */
     private transient boolean hasLeapMonthBetweenWinterSolstices;
 
@@ -140,7 +135,7 @@ public class ChineseCalendar extends Calendar {
      * Construct a <code>ChineseCalendar</code> with the default time zone and locale.
      */
     public ChineseCalendar() {
-        this(TimeZone.getDefault(), ULocale.getDefault(Category.FORMAT), CHINESE_EPOCH_YEAR, CHINA_ZONE);
+        this(TimeZone.getDefault(), ULocale.getDefault(Category.FORMAT), CHINA_ZONE);
     }
 
     /**
@@ -149,7 +144,7 @@ public class ChineseCalendar extends Calendar {
      * @param date The date to which the new calendar is set.
      */
     public ChineseCalendar(Date date) {
-        this(TimeZone.getDefault(), ULocale.getDefault(Category.FORMAT), CHINESE_EPOCH_YEAR, CHINA_ZONE);
+        this(TimeZone.getDefault(), ULocale.getDefault(Category.FORMAT), CHINA_ZONE);
         setTime(date);
     }
 
@@ -190,7 +185,7 @@ public class ChineseCalendar extends Calendar {
     public ChineseCalendar(int year, int month, int isLeapMonth, int date, int hour,
                              int minute, int second)
     {
-        this(TimeZone.getDefault(), ULocale.getDefault(Category.FORMAT), CHINESE_EPOCH_YEAR, CHINA_ZONE);
+        this(TimeZone.getDefault(), ULocale.getDefault(Category.FORMAT), CHINA_ZONE);
 
         // The current time is set at this point, so ERA field is already
         // set to the current era.
@@ -208,69 +203,69 @@ public class ChineseCalendar extends Calendar {
         this.set(SECOND, second);
     }
 
-    /** 
-     * Constructs a <code>ChineseCalendar</code> with the given date set 
-     * in the default time zone with the default <code>FORMAT</code> locale. 
-     * 
-     * @param era       The value used to set the calendar's {@link #ERA ERA} time field. 
-     * @param year      The value used to set the calendar's {@link #YEAR YEAR} time field. 
-     * @param month     The value used to set the calendar's {@link #MONTH MONTH} time field. 
-     *                  The value is 0-based. e.g., 0 for January. 
+    /**
+     * Constructs a <code>ChineseCalendar</code> with the given date set
+     * in the default time zone with the default <code>FORMAT</code> locale.
+     *
+     * @param era       The value used to set the calendar's {@link #ERA ERA} time field.
+     * @param year      The value used to set the calendar's {@link #YEAR YEAR} time field.
+     * @param month     The value used to set the calendar's {@link #MONTH MONTH} time field.
+     *                  The value is 0-based. e.g., 0 for January.
      * @param isLeapMonth The value used to set the Chinese calendar's {@link #IS_LEAP_MONTH}
-     *                  time field. 
+     *                  time field.
      * @param date      The value used to set the calendar's {@link #DATE DATE} time field.
      * @see Category#FORMAT
-     */ 
-    public ChineseCalendar(int era, int year, int month, int isLeapMonth, int date) 
-    { 
+     */
+    public ChineseCalendar(int era, int year, int month, int isLeapMonth, int date)
+    {
         this(era, year, month, isLeapMonth, date, 0, 0, 0);
-    } 
-  
-    /** 
-     * Constructs a <code>ChineseCalendar</code> with the given date 
-     * and time set for the default time zone with the default <code>FORMAT</code> locale. 
-     * 
-     * @param era   the value used to set the calendar's {@link #ERA ERA} time field. 
-     * @param year  the value used to set the {@link #YEAR YEAR} time field in the calendar. 
-     * @param month the value used to set the {@link #MONTH MONTH} time field in the calendar. 
-     *              Note that the month value is 0-based. e.g., 0 for January. 
-     * @param isLeapMonth the value used to set the {@link #IS_LEAP_MONTH} time field 
-     *              in the calendar. 
-     * @param date  the value used to set the {@link #DATE DATE} time field in the calendar. 
-     * @param hour  the value used to set the {@link #HOUR_OF_DAY HOUR_OF_DAY} time field 
-     *              in the calendar. 
-     * @param minute the value used to set the {@link #MINUTE MINUTE} time field 
-     *              in the calendar. 
-     * @param second the value used to set the {@link #SECOND SECOND} time field 
+    }
+
+    /**
+     * Constructs a <code>ChineseCalendar</code> with the given date
+     * and time set for the default time zone with the default <code>FORMAT</code> locale.
+     *
+     * @param era   the value used to set the calendar's {@link #ERA ERA} time field.
+     * @param year  the value used to set the {@link #YEAR YEAR} time field in the calendar.
+     * @param month the value used to set the {@link #MONTH MONTH} time field in the calendar.
+     *              Note that the month value is 0-based. e.g., 0 for January.
+     * @param isLeapMonth the value used to set the {@link #IS_LEAP_MONTH} time field
+     *              in the calendar.
+     * @param date  the value used to set the {@link #DATE DATE} time field in the calendar.
+     * @param hour  the value used to set the {@link #HOUR_OF_DAY HOUR_OF_DAY} time field
+     *              in the calendar.
+     * @param minute the value used to set the {@link #MINUTE MINUTE} time field
+     *              in the calendar.
+     * @param second the value used to set the {@link #SECOND SECOND} time field
      *              in the calendar.
      * @see Category#FORMAT
      */
-    public ChineseCalendar(int era, int year, int month, int isLeapMonth, int date, int hour, 
-                           int minute, int second) 
-    { 
-        this(TimeZone.getDefault(), ULocale.getDefault(Category.FORMAT), CHINESE_EPOCH_YEAR, CHINA_ZONE);
+    public ChineseCalendar(int era, int year, int month, int isLeapMonth, int date, int hour,
+                           int minute, int second)
+    {
+        this(TimeZone.getDefault(), ULocale.getDefault(Category.FORMAT), CHINA_ZONE);
 
-        // Set 0 to millisecond field 
-        this.set(MILLISECOND, 0); 
+        // Set 0 to millisecond field
+        this.set(MILLISECOND, 0);
 
-        // Then, set the given field values. 
-        this.set(ERA, era); 
-        this.set(YEAR, year); 
-        this.set(MONTH, month); 
-        this.set(IS_LEAP_MONTH, isLeapMonth); 
-        this.set(DATE, date); 
-        this.set(HOUR_OF_DAY, hour); 
-        this.set(MINUTE, minute); 
-        this.set(SECOND, second); 
-    }     
-    
+        // Then, set the given field values.
+        this.set(ERA, era);
+        this.set(YEAR, year);
+        this.set(MONTH, month);
+        this.set(IS_LEAP_MONTH, isLeapMonth);
+        this.set(DATE, date);
+        this.set(HOUR_OF_DAY, hour);
+        this.set(MINUTE, minute);
+        this.set(SECOND, second);
+    }
+
     /**
      * Constructs a <code>ChineseCalendar</code> based on the current time
      * in the default time zone with the given locale.
      * @param aLocale The given locale
      */
     public ChineseCalendar(Locale aLocale) {
-        this(TimeZone.forLocaleOrDefault(aLocale), ULocale.forLocale(aLocale), CHINESE_EPOCH_YEAR, CHINA_ZONE);
+        this(TimeZone.forLocaleOrDefault(aLocale), ULocale.forLocale(aLocale), CHINA_ZONE);
     }
 
     /**
@@ -280,7 +275,7 @@ public class ChineseCalendar extends Calendar {
      * @see Category#FORMAT
      */
     public ChineseCalendar(TimeZone zone) {
-        this(zone, ULocale.getDefault(Category.FORMAT), CHINESE_EPOCH_YEAR, CHINA_ZONE);
+        this(zone, ULocale.getDefault(Category.FORMAT), CHINA_ZONE);
     }
 
     /**
@@ -290,7 +285,7 @@ public class ChineseCalendar extends Calendar {
      * @param aLocale the given locale
      */
     public ChineseCalendar(TimeZone zone, Locale aLocale) {
-        this(zone, ULocale.forLocale(aLocale), CHINESE_EPOCH_YEAR, CHINA_ZONE);
+        this(zone, ULocale.forLocale(aLocale), CHINA_ZONE);
     }
 
     /**
@@ -300,7 +295,7 @@ public class ChineseCalendar extends Calendar {
      * @param locale the given ulocale
      */
     public ChineseCalendar(ULocale locale) {
-        this(TimeZone.forULocaleOrDefault(locale), locale, CHINESE_EPOCH_YEAR, CHINA_ZONE);
+        this(TimeZone.forULocaleOrDefault(locale), locale, CHINA_ZONE);
     }
 
     /**
@@ -310,7 +305,7 @@ public class ChineseCalendar extends Calendar {
      * @param locale the given ulocale
      */
     public ChineseCalendar(TimeZone zone, ULocale locale) {
-        this(zone, locale, CHINESE_EPOCH_YEAR, CHINA_ZONE);
+        this(zone, locale, CHINA_ZONE);
     }
 
     /**
@@ -318,13 +313,11 @@ public class ChineseCalendar extends Calendar {
      * with the given time zone, the locale, the epoch year and the time zone
      * used for astronomical calculation.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
      * @hide draft / provisional / internal are hidden on Android
      */
     @Deprecated
-    protected ChineseCalendar(TimeZone zone, ULocale locale, int epochYear, TimeZone zoneAstroCalc) {
+    protected ChineseCalendar(TimeZone zone, ULocale locale, TimeZone zoneAstroCalc) {
         super(zone, locale);
-        this.epochYear = epochYear;
         this.zoneAstro = zoneAstroCalc;
         setTimeInMillis(System.currentTimeMillis());
     }
@@ -413,6 +406,7 @@ public class ChineseCalendar extends Calendar {
     /**
      * Override Calendar to return the limit value for the given field.
      */
+    @Override
     protected int handleGetLimit(int field, int limitType) {
         return LIMITS[field][limitType];
     }
@@ -423,6 +417,7 @@ public class ChineseCalendar extends Calendar {
      * YEAR field as the cycle and year-of-cycle, or the EXTENDED_YEAR
      * field as the continuous year count, depending on which is newer.
      */
+    @Override
     protected int handleGetExtendedYear() {
         int year;
         if (newestStamp(ERA, YEAR, UNSET) <= getStamp(EXTENDED_YEAR)) {
@@ -430,7 +425,7 @@ public class ChineseCalendar extends Calendar {
         } else {
             int cycle = internalGet(ERA, 1) - 1; // 0-based cycle
             // adjust to the instance specific epoch
-            year = cycle * 60 + internalGet(YEAR, 1) - (epochYear - CHINESE_EPOCH_YEAR);
+            year = cycle * 60 + internalGet(YEAR, 1) + CYCLE_EPOCH - CHINESE_EPOCH_YEAR;
         }
         return year;
     }
@@ -442,8 +437,14 @@ public class ChineseCalendar extends Calendar {
      * <p>Note: This method also reads the IS_LEAP_MONTH field to determine
      * whether or not the given month is a leap month.
      */
+    @Override
     protected int handleGetMonthLength(int extendedYear, int month) {
-        int thisStart = handleComputeMonthStart(extendedYear, month, true) -
+        int isLeapMonth = internalGet(IS_LEAP_MONTH);
+        return handleGetMonthLengthWithLeap(extendedYear, month, isLeapMonth);
+    }
+
+    private int handleGetMonthLengthWithLeap(int extendedYear, int month, int isLeap) {
+        int thisStart = handleComputeMonthStartWithLeap(extendedYear, month, isLeap) -
             EPOCH_JULIAN_DAY + 1; // Julian day -> local days
         int nextStart = newMoonNear(thisStart + SYNODIC_GAP, true);
         return nextStart - thisStart;
@@ -452,6 +453,7 @@ public class ChineseCalendar extends Calendar {
     /**
      * {@inheritDoc}
      */
+    @Override
     protected DateFormat handleGetDateFormat(String pattern, String override, ULocale locale) {
         // Note: ICU 50 or later versions no longer use ChineseDateFormat.
         // The super class's handleGetDateFormat will create an instance of
@@ -490,6 +492,7 @@ public class ChineseCalendar extends Calendar {
      * Override Calendar to add IS_LEAP_MONTH to the field resolution
      * table.
      */
+    @Override
     protected int[][][] getFieldResolutionTable() {
         return CHINESE_DATE_PRECEDENCE;
     }
@@ -535,6 +538,7 @@ public class ChineseCalendar extends Calendar {
     /**
      * Override Calendar to handle leap months properly.
      */
+    @Override
     public void add(int field, int amount) {
         switch (field) {
         case MONTH:
@@ -542,7 +546,7 @@ public class ChineseCalendar extends Calendar {
             if (amount != 0) {
                 int dom = get(DAY_OF_MONTH);
                 int day = get(JULIAN_DAY) - EPOCH_JULIAN_DAY; // Get local day
-                int moon = day - dom + 1; // New moon 
+                int moon = day - dom + 1; // New moon
                 offsetMonth(moon, dom, amount);
             }
             break;
@@ -555,6 +559,7 @@ public class ChineseCalendar extends Calendar {
     /**
      * Override Calendar to handle leap months properly.
      */
+    @Override
     public void roll(int field, int amount) {
         switch (field) {
         case MONTH:
@@ -613,14 +618,19 @@ public class ChineseCalendar extends Calendar {
     //------------------------------------------------------------------
     // Support methods and constants
     //------------------------------------------------------------------
-   
+
     /**
-     * The start year of the Chinese calendar, the 61st year of the reign
-     * of Huang Di.  Some sources use the first year of his reign,
-     * resulting in EXTENDED_YEAR values 60 years greater and ERA (cycle)
-     * values one greater.
+     * The start year of the Chinese calendar, 1CE.
      */
-    private static final int CHINESE_EPOCH_YEAR = -2636; // Gregorian year
+    private static final int CHINESE_EPOCH_YEAR = 1; // Gregorian year
+
+    /**
+     * The start year of the Chinese calendar for the cycle calculation,
+     * the 61st year of the reign
+     * of Huang Di.  Some sources use the first year of his reign,
+     * ERA (cycle) values one greater.
+     */
+    private static final int CYCLE_EPOCH = -2636; // Gregorian year
 
     /**
      * The time zone used for performing astronomical computations.
@@ -638,13 +648,13 @@ public class ChineseCalendar extends Calendar {
 
     /**
      * Convert local days to UTC epoch milliseconds.
-     * This is not an accurate conversion in terms that getTimezoneOffset 
-     * takes the milliseconds in GMT (not local time).  In theory, more 
-     * accurate algorithm can be implemented but practically we do not need 
-     * to go through that complication as long as the historically timezone 
-     * changes did not happen around the 'tricky' new moon (new moon around 
-     * the midnight). 
-     *  
+     * This is not an accurate conversion in terms that getTimezoneOffset
+     * takes the milliseconds in GMT (not local time).  In theory, more
+     * accurate algorithm can be implemented but practically we do not need
+     * to go through that complication as long as the historically timezone
+     * changes did not happen around the 'tricky' new moon (new moon around
+     * the midnight).
+     *
      * @param days days after January 1, 1970 0:00 in the astronomical base zone
      * @return milliseconds after January 1, 1970 0:00 GMT
      */
@@ -665,7 +675,7 @@ public class ChineseCalendar extends Calendar {
     //------------------------------------------------------------------
     // Astronomical computations
     //------------------------------------------------------------------
-    
+
     /**
      * Return the major solar term on or after December 15 of the given
      * Gregorian year, that is, the winter solstice of the given year.
@@ -685,7 +695,7 @@ public class ChineseCalendar extends Calendar {
             // PST 1298 with a final result of Dec 14 10:31:59 PST 1299.
             long ms = daysToMillis(computeGregorianMonthStart(gyear, DECEMBER) +
                                    1 - EPOCH_JULIAN_DAY);
-            
+
             // Winter solstice is 270 degrees solar longitude aka Dongzhi
             long solarLong = (new CalendarAstronomer(ms)).getSunTime(CalendarAstronomer.WINTER_SOLSTICE,
                                               true);
@@ -706,7 +716,7 @@ public class ChineseCalendar extends Calendar {
      */
     private int newMoonNear(int days, boolean after) {
         long newMoon = (new CalendarAstronomer(daysToMillis(days))).getMoonTime(CalendarAstronomer.NEW_MOON, after);
-        
+
         return millisToDays(newMoon);
     }
 
@@ -742,7 +752,7 @@ public class ChineseCalendar extends Calendar {
      * moon
      */
     private boolean hasNoMajorSolarTerm(int newMoon) {
-        
+
         int mst = majorSolarTerm(newMoon);
         int nmn = newMoonNear(newMoon + SYNODIC_GAP, true);
         int mstt = majorSolarTerm(nmn);
@@ -756,7 +766,7 @@ public class ChineseCalendar extends Calendar {
     //------------------------------------------------------------------
     // Time to fields
     //------------------------------------------------------------------
-    
+
     /**
      * Return true if there is a leap month on or after month newMoon1 and
      * at or before month newMoon2.
@@ -791,39 +801,71 @@ public class ChineseCalendar extends Calendar {
      * <li>DAY_OF_MONTH
      * <li>DAY_OF_YEAR
      * <li>EXTENDED_YEAR</ul>
-     * 
+     *
      * The DAY_OF_WEEK and DOW_LOCAL fields are already set when this
      * method is called.  The getGregorianXxx() methods return Gregorian
      * calendar equivalents for the given Julian day.
      *
      * <p>Compute the ChineseCalendar-specific field IS_LEAP_MONTH.
      */
+    @Override
     protected void handleComputeFields(int julianDay) {
+        int days = julianDay - EPOCH_JULIAN_DAY; // local days
+        int gyear = getGregorianYear();
+        int gmonth = getGregorianMonth();
+        MonthInfo info = computeMonthInfo(days, gyear);
 
-        computeChineseFields(julianDay - EPOCH_JULIAN_DAY, // local days
-                             getGregorianYear(), getGregorianMonth(),
-                             true); // set all fields
+        // Extended year and cycle year is based on the epoch year
+        int extended_year = gyear - CHINESE_EPOCH_YEAR;
+        int cycle_year = gyear - CYCLE_EPOCH;
+        if (info.month < 10 ||  // TODO(ICU-23198) < 10 or < 11 ????
+            gmonth >= JULY) {
+            extended_year++;
+            cycle_year++;
+        }
+        int dayOfMonth = days - info.thisMoon + 1;
+
+        // 0->0,60  1->1,1  60->1,60  61->2,1  etc.
+        int[] yearOfCycle = new int[1];
+        int cycle = floorDivide(cycle_year-1, 60, yearOfCycle);
+
+        // Days will be before the first new year we compute if this
+        // date is in month 11, leap 11, 12.  There is never a leap 12.
+        // New year computations are cached so this should be cheap in
+        // the long run.
+        int newYear = newYear(gyear);
+        if (days < newYear) {
+            newYear = newYear(gyear-1);
+        }
+
+        hasLeapMonthBetweenWinterSolstices = info.hasLeapMonthBetweenWinterSolstices;
+        internalSet(EXTENDED_YEAR, extended_year);
+        internalSet(ERA, cycle+1);
+        internalSet(YEAR, yearOfCycle[0]+1);
+        internalSet(MONTH, info.month); // Convert from 1-based to 0-based
+        internalSet(ORDINAL_MONTH, info.ordinalMonth);
+        internalSet(DAY_OF_MONTH, dayOfMonth);
+        internalSet(IS_LEAP_MONTH, info.isLeapMonth?1:0);
+        internalSet(DAY_OF_YEAR, days - newYear + 1);
     }
 
-    /**
-     * Compute fields for the Chinese calendar system.  This method can
-     * either set all relevant fields, as required by
-     * <code>handleComputeFields()</code>, or it can just set the MONTH and
-     * IS_LEAP_MONTH fields, as required by
-     * <code>handleComputeMonthStart()</code>.
-     *
-     * <p>As a side effect, this method sets {@link #hasLeapMonthBetweenWinterSolstices}.
-     * @param days days after January 1, 1970 0:00 astronomical base zone of the
-     * date to compute fields for
-     * @param gyear the Gregorian year of the given date
-     * @param gmonth the Gregorian month of the given date
-     * @param setAllFields if true, set the EXTENDED_YEAR, ERA, YEAR,
-     * DAY_OF_MONTH, and DAY_OF_YEAR fields.  In either case set the MONTH
-     * and IS_LEAP_MONTH fields.
-     */
-    private void computeChineseFields(int days, int gyear, int gmonth,
-                                      boolean setAllFields) {
+    class MonthInfo {
+        int month;
+        int ordinalMonth;
+        int thisMoon;
+        boolean isLeapMonth;
+        boolean hasLeapMonthBetweenWinterSolstices;
+        MonthInfo(int month, int ordinalMonth, int thisMoon, boolean isLeapMonth,
+                boolean hasLeapMonthBetweenWinterSolstices) {
+            this.month = month;
+            this.ordinalMonth = ordinalMonth;
+            this.thisMoon = thisMoon;
+            this.isLeapMonth = isLeapMonth;
+            this.hasLeapMonthBetweenWinterSolstices = hasLeapMonthBetweenWinterSolstices;
+        }
+    };
 
+    private MonthInfo computeMonthInfo(int days, int gyear) {
         // Find the winter solstices before and after the target date.
         // These define the boundaries of this Chinese year, specifically,
         // the position of month 11, which always contains the solstice.
@@ -843,8 +885,8 @@ public class ChineseCalendar extends Calendar {
         int firstMoon = newMoonNear(solsticeBefore + 1, true);
         int lastMoon = newMoonNear(solsticeAfter + 1, false);
         int thisMoon = newMoonNear(days + 1, false); // Start of this month
-        // Note: hasLeapMonthBetweenWinterSolstices is a member variable
-        hasLeapMonthBetweenWinterSolstices = synodicMonthsBetween(firstMoon, lastMoon) == 12;
+
+        boolean hasLeapMonthBetweenWinterSolstices = synodicMonthsBetween(firstMoon, lastMoon) == 12;
 
         int month = synodicMonthsBetween(firstMoon, thisMoon);
         int theNewYear = newYear(gyear);
@@ -866,48 +908,13 @@ public class ChineseCalendar extends Calendar {
             hasNoMajorSolarTerm(thisMoon) &&
             !isLeapMonthBetween(firstMoon, newMoonNear(thisMoon - SYNODIC_GAP, false));
 
-        internalSet(MONTH, month-1); // Convert from 1-based to 0-based
-        internalSet(ORDINAL_MONTH, ordinalMonth);
-        internalSet(IS_LEAP_MONTH, isLeapMonth?1:0);
-
-        if (setAllFields) {
-
-            // Extended year and cycle year is based on the epoch year
-            int extended_year = gyear - epochYear;
-            int cycle_year = gyear - CHINESE_EPOCH_YEAR;
-            if (month < 11 ||
-                gmonth >= JULY) {
-                extended_year++;
-                cycle_year++;
-            }
-            int dayOfMonth = days - thisMoon + 1;
-
-            internalSet(EXTENDED_YEAR, extended_year);
-
-            // 0->0,60  1->1,1  60->1,60  61->2,1  etc.
-            int[] yearOfCycle = new int[1];
-            int cycle = floorDivide(cycle_year-1, 60, yearOfCycle);
-            internalSet(ERA, cycle+1);
-            internalSet(YEAR, yearOfCycle[0]+1);
-
-            internalSet(DAY_OF_MONTH, dayOfMonth);
-
-            // Days will be before the first new year we compute if this
-            // date is in month 11, leap 11, 12.  There is never a leap 12.
-            // New year computations are cached so this should be cheap in
-            // the long run.
-            int newYear = newYear(gyear);
-            if (days < newYear) {
-                newYear = newYear(gyear-1);
-            }
-            internalSet(DAY_OF_YEAR, days - newYear + 1);
-        }
+        return new MonthInfo(month-1, ordinalMonth, thisMoon, isLeapMonth, hasLeapMonthBetweenWinterSolstices);
     }
 
     //------------------------------------------------------------------
     // Fields to time
     //------------------------------------------------------------------
-    
+
     /**
      * Return the Chinese new year of the given Gregorian year.
      * @param gyear a Gregorian year
@@ -925,7 +932,7 @@ public class ChineseCalendar extends Calendar {
             int newMoon1 = newMoonNear(solsticeBefore + 1, true);
             int newMoon2 = newMoonNear(newMoon1 + SYNODIC_GAP, true);
             int newMoon11 = newMoonNear(solsticeAfter + 1, false);
-            
+
             if (synodicMonthsBetween(newMoon1, newMoon11) == 12 &&
                 (hasNoMajorSolarTerm(newMoon1) || hasNoMajorSolarTerm(newMoon2))) {
                 cacheValue = newMoonNear(newMoon2 + SYNODIC_GAP, true);
@@ -941,7 +948,7 @@ public class ChineseCalendar extends Calendar {
     /**
      * Return the Julian day number of day before the first day of the
      * given month in the given extended year.
-     * 
+     *
      * <p>Note: This method reads the IS_LEAP_MONTH field to determine
      * whether the given month is a leap month.
      * @param eyear the extended year
@@ -950,7 +957,16 @@ public class ChineseCalendar extends Calendar {
      * @return the Julian day number of the day before the first
      * day of the given month and year
      */
+    @Override
     protected int handleComputeMonthStart(int eyear, int month, boolean useMonth) {
+        int isLeapMonth = 0;
+        if (useMonth) {
+            isLeapMonth = internalGet(IS_LEAP_MONTH);
+        }
+        return handleComputeMonthStartWithLeap(eyear, month, isLeapMonth);
+    }
+
+    private int handleComputeMonthStartWithLeap(int eyear, int month, int isLeapMonth) {
 
         // If the month is out of range, adjust it into range, and
         // modify the extended year value accordingly.
@@ -960,35 +976,22 @@ public class ChineseCalendar extends Calendar {
             month = rem[0];
         }
 
-        int gyear = eyear + epochYear - 1; // Gregorian year
+        int gyear = eyear; // Gregorian year
         int newYear = newYear(gyear);
         int newMoon = newMoonNear(newYear + month * 29, true);
-        
+
         int julianDay = newMoon + EPOCH_JULIAN_DAY;
 
-        // Save fields for later restoration
-        int saveMonth = internalGet(MONTH);
-        int saveOrdinalMonth = internalGet(ORDINAL_MONTH);
-        int saveIsLeapMonth = internalGet(IS_LEAP_MONTH);
-
-        // Ignore IS_LEAP_MONTH field if useMonth is false
-        int isLeapMonth = useMonth ? saveIsLeapMonth : 0;
-
         computeGregorianFields(julianDay);
-        
-        // This will modify the MONTH and IS_LEAP_MONTH fields (only)
-        computeChineseFields(newMoon, getGregorianYear(),
-                             getGregorianMonth(), false);        
 
-        if (month != internalGet(MONTH) ||
-            isLeapMonth != internalGet(IS_LEAP_MONTH)) {
+        // This will modify the MONTH and IS_LEAP_MONTH fields (only)
+        MonthInfo info = computeMonthInfo(newMoon, getGregorianYear());
+
+        if (month != info.month ||
+            info.isLeapMonth != (isLeapMonth != 0) ) {
             newMoon = newMoonNear(newMoon + SYNODIC_GAP, true);
             julianDay = newMoon + EPOCH_JULIAN_DAY;
         }
-
-        internalSet(MONTH, saveMonth);
-        internalSet(ORDINAL_MONTH, saveOrdinalMonth);
-        internalSet(IS_LEAP_MONTH, saveIsLeapMonth);
 
         return julianDay - 1;
     }
@@ -996,6 +999,7 @@ public class ChineseCalendar extends Calendar {
     /**
      * {@inheritDoc}
      */
+    @Override
     public String getType() {
         return "chinese";
     }
@@ -1006,6 +1010,7 @@ public class ChineseCalendar extends Calendar {
      * @hide original deprecated declaration
      * @hide draft / provisional / internal are hidden on Android
      */
+    @Override
     @Deprecated
     public boolean haveDefaultCentury() {
         return false;
@@ -1017,7 +1022,6 @@ public class ChineseCalendar extends Calendar {
     private void readObject(ObjectInputStream stream)
         throws IOException, ClassNotFoundException
     {
-        epochYear = CHINESE_EPOCH_YEAR;
         zoneAstro = CHINA_ZONE;
 
         stream.defaultReadObject();
@@ -1042,6 +1046,7 @@ public class ChineseCalendar extends Calendar {
      *               defined leap year. False otherwise.
      */
     @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
+    @Override
     public boolean inTemporalLeapYear() {
         return getActualMaximum(DAY_OF_YEAR) > 360;
     }
@@ -1062,6 +1067,7 @@ public class ChineseCalendar extends Calendar {
      * @return       One of 24 possible strings in {"M01".."M12", "M01L".."M12L"}.
      */
     @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
+    @Override
     public String getTemporalMonthCode() {
         // We need to call get, not internalGet, to force the calculation
         // from ORDINAL_MONTH.
@@ -1084,6 +1090,7 @@ public class ChineseCalendar extends Calendar {
      *  "M12L"}.
      */
     @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
+    @Override
     public void setTemporalMonthCode( String temporalMonth ) {
         if (temporalMonth.length() != 4 || temporalMonth.charAt(0) != 'M' || temporalMonth.charAt(3) != 'L') {
             set(IS_LEAP_MONTH, 0);
@@ -1109,13 +1116,14 @@ public class ChineseCalendar extends Calendar {
      * @deprecated This API is ICU internal only.
      * @hide draft / provisional / internal are hidden on Android
      */
+    @Override
     @Deprecated
     protected int internalGetMonth()
     {
         if (resolveFields(MONTH_PRECEDENCE) == MONTH) {
             return internalGet(MONTH);
         }
-        Calendar temp = (Calendar) clone();
+        Calendar temp = clone();
         temp.set(Calendar.MONTH, 0);
         temp.set(Calendar.IS_LEAP_MONTH, 0);
         temp.set(Calendar.DATE, 1);
@@ -1132,6 +1140,7 @@ public class ChineseCalendar extends Calendar {
      * @deprecated This API is ICU internal only.
      * @hide draft / provisional / internal are hidden on Android
      */
+    @Override
     @Deprecated
     protected int internalGetMonth(int defaultValue)
     {
@@ -1139,6 +1148,26 @@ public class ChineseCalendar extends Calendar {
             return internalGet(MONTH, defaultValue);
         }
         return internalGetMonth();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+    @Override
+    public int getActualMaximum(int field) {
+        if (field == DAY_OF_MONTH) {
+            Calendar cal = clone();
+            cal.setLenient(true);
+            cal.prepareGetActual(field, false);
+            int eyear = cal.get(EXTENDED_YEAR);
+            int month = cal.get(MONTH);
+            int isLeap = cal.get(IS_LEAP_MONTH);
+
+            return handleGetMonthLengthWithLeap(eyear, month, isLeap);
+        }
+        return super.getActualMaximum(field);
+
     }
 
     /*

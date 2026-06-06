@@ -226,6 +226,12 @@ public final class VersionInfo implements Comparable<VersionInfo>
     public static final VersionInfo UNICODE_16_0;
 
     /**
+     * Unicode 17.0 version
+     * @stable ICU 78
+     */
+    public static final VersionInfo UNICODE_17_0;
+
+    /**
      * ICU4J current release version
      * @stable ICU 2.8
      */
@@ -239,7 +245,7 @@ public final class VersionInfo implements Comparable<VersionInfo>
      * @deprecated This API is ICU internal only.
      */
     @Deprecated
-    public static final String ICU_DATA_VERSION_PATH = "76b";
+    public static final String ICU_DATA_VERSION_PATH = "78b";
 
     /**
      * Data version in ICU4J.
@@ -583,10 +589,11 @@ public final class VersionInfo implements Comparable<VersionInfo>
         UNICODE_15_0   = getInstance(15, 0, 0, 0);
         UNICODE_15_1   = getInstance(15, 1, 0, 0);
         UNICODE_16_0   = getInstance(16, 0, 0, 0);
+        UNICODE_17_0   = getInstance(17, 0, 0, 0);
 
-        ICU_VERSION   = getInstance(76, 1, 0, 0);
+        ICU_VERSION   = getInstance(78, 3, 0, 0);
         ICU_DATA_VERSION = ICU_VERSION;
-        UNICODE_VERSION = UNICODE_16_0;
+        UNICODE_VERSION = UNICODE_17_0;
 
         UCOL_RUNTIME_VERSION = getInstance(9);
         UCOL_BUILDER_VERSION = getInstance(9);

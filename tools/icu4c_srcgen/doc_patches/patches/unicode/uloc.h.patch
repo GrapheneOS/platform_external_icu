@@ -1,5 +1,5 @@
---- libicu/ndk_headers/unicode/uloc.h	2021-07-29 18:38:27.301302935 +0100
-+++ libicu/ndk_headers/unicode/uloc.h	2021-07-29 18:38:27.461304332 +0100
+--- libicu/ndk_headers/unicode/uloc.h	2026-03-19 14:50:34.735206680 +0000
++++ libicu/ndk_headers/unicode/uloc.h	2026-03-19 14:50:34.885966988 +0000
 @@ -368,6 +368,9 @@
   *   and unchanged even when uloc_setDefault() is called.
   *   The returned storage is owned by ICU, and must not be altered or deleted

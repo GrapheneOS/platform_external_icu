@@ -76,7 +76,7 @@ class TransliteratorParser {
      * rule.  segmentStandins.charAt(0) is the standin for "$1" and corresponds
      * to StringMatcher object segmentObjects.elementAt(0), etc.
      */
-    private StringBuffer segmentStandins;
+    private StringBuilder segmentStandins;
 
     /**
      * Vector of StringMatcher objects for segments.  Used during the
@@ -410,7 +410,7 @@ class TransliteratorParser {
         public int parse(String rule, int pos, int limit,
                          TransliteratorParser parser) {
             int start = pos;
-            StringBuffer buf = new StringBuffer();
+            StringBuilder buf = new StringBuilder();
             pos = parseSection(rule, pos, limit, parser, buf, ILLEGAL_TOP, false);
             text = buf.toString();
 
@@ -446,7 +446,7 @@ class TransliteratorParser {
          */
         private int parseSection(String rule, int pos, int limit,
                                  TransliteratorParser parser,
-                                 StringBuffer buf,
+                                 StringBuilder buf,
                                  UnicodeSet illegal,
                                  boolean isSegment) {
             int start = pos;
@@ -468,12 +468,12 @@ class TransliteratorParser {
                 }
                 // HALF_ENDERS is all chars that end a rule half: "<>=;"
                 if (HALF_ENDERS.indexOf(c) >= 0) {
-                    ///CLOVER:OFF
+                    //CLOVER:OFF
                     // isSegment is always false
                     if (isSegment) {
                         syntaxError("Unclosed segment", rule, start);
                     }
-                    ///CLOVER:ON
+                    //CLOVER:ON
                     break main;
                 }
                 if (anchorEnd) {
@@ -501,7 +501,7 @@ class TransliteratorParser {
                     int escaped = Utility.cpFromCodePointAndLength(cpAndLength);
                     pos += Utility.lengthFromCodePointAndLength(cpAndLength);
                     parser.checkVariableRange(escaped, rule, start);
-                    UTF16.append(buf, escaped);
+                    buf.appendCodePoint(escaped);
                     continue;
                 }
                 // Handle quoted matter
@@ -687,14 +687,14 @@ class TransliteratorParser {
                     //  $v+     matches  xyxyxy if $v == xy
                     //  (seg)+  matches  segsegseg
                     {
-                        ///CLOVER:OFF
+                        //CLOVER:OFF
                         // isSegment is always false
                         if (isSegment && buf.length() == bufStart) {
                             // The */+ immediately follows '('
                             syntaxError("Misplaced quantifier", rule, start);
                             break;
                         }
-                        ///CLOVER:ON
+                        //CLOVER:ON
 
                         int qstart, qlimit;
                         // The */+ follows an isolated character or quote
@@ -1143,7 +1143,7 @@ class TransliteratorParser {
         char operator = 0;
 
         // Set up segments data
-        segmentStandins = new StringBuffer();
+        segmentStandins = new StringBuilder();
         segmentObjects = new ArrayList<>();
 
         RuleHalf left  = new RuleHalf();
@@ -1338,7 +1338,7 @@ class TransliteratorParser {
     // (The following method is part of an unimplemented feature.
     // Remove this clover pragma after the feature is implemented.
     // 2003-06-11 ICU 2.6 Alan)
-    ///CLOVER:OFF
+    //CLOVER:OFF
     /**
      * Set the maximum backup to 'backup', in response to a pragma
      * statement.
@@ -1347,12 +1347,12 @@ class TransliteratorParser {
         //TODO Finish
         throw new IllegalIcuArgumentException("use maximum backup pragma not implemented yet");
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
     // (The following method is part of an unimplemented feature.
     // Remove this clover pragma after the feature is implemented.
     // 2003-06-11 ICU 2.6 Alan)
-    ///CLOVER:OFF
+    //CLOVER:OFF
     /**
      * Begin normalizing all rules using the given mode, in response
      * to a pragma statement.
@@ -1361,7 +1361,7 @@ class TransliteratorParser {
         //TODO Finish
         throw new IllegalIcuArgumentException("use normalize rules pragma not implemented yet");
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
     /**
      * Return true if the given rule looks like a pragma.
@@ -1536,10 +1536,10 @@ class TransliteratorParser {
 
     /**
      * Append the value of the given variable name to the given
-     * StringBuffer.
+     * StringBuilder.
      * @exception IllegalIcuArgumentException if the name is unknown.
      */
-    private void appendVariableDef(String name, StringBuffer buf) {
+    private void appendVariableDef(String name, StringBuilder buf) {
         char[] ch = variableNames.get(name);
         if (ch == null) {
             // We allow one undefined variable so that variable definition

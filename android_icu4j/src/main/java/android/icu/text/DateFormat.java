@@ -15,6 +15,8 @@ import java.text.FieldPosition;
 import java.text.Format;
 import java.text.ParseException;
 import java.text.ParsePosition;
+import java.time.DayOfWeek;
+import java.time.Month;
 import java.time.temporal.Temporal;
 import java.util.Arrays;
 import java.util.Date;
@@ -577,6 +579,9 @@ public abstract class DateFormat extends UFormat {
     {
         if (obj instanceof Calendar) {
             return format( (Calendar)obj, toAppendTo, fieldPosition );
+        } else if (obj instanceof java.util.Calendar) {
+            return format(JavaTimeConverters.convertCalendar((java.util.Calendar)obj),
+                    toAppendTo, fieldPosition );
         } else if (obj instanceof Date) {
             return format( (Date)obj, toAppendTo, fieldPosition );
         } else if (obj instanceof Number) {
@@ -584,6 +589,12 @@ public abstract class DateFormat extends UFormat {
                           toAppendTo, fieldPosition );
         } else if (obj instanceof Temporal) {
             return format( (Temporal)obj, toAppendTo, fieldPosition );
+        } else if (obj instanceof DayOfWeek) {
+            return format(JavaTimeConverters.dayOfWeekToCalendar((DayOfWeek) obj),
+                    toAppendTo, fieldPosition);
+        } else if (obj instanceof Month) {
+            return format(JavaTimeConverters.monthToCalendar((Month) obj),
+                    toAppendTo, fieldPosition);
         } else {
             throw new IllegalArgumentException("Cannot format given Object (" +
                                                obj.getClass().getName() + ") as a Date");
@@ -677,9 +688,8 @@ public abstract class DateFormat extends UFormat {
      *   timezone pattern character 'z'.
      *
      * @return the formatted date/time string.
-     *
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
     public StringBuffer format(Temporal date, StringBuffer toAppendTo,
             FieldPosition fieldPosition) {
         return format(JavaTimeConverters.temporalToCalendar(date), toAppendTo, fieldPosition);
@@ -690,9 +700,8 @@ public abstract class DateFormat extends UFormat {
      *
      * @param date the time value to be formatted into a time string.
      * @return the formatted time string.
-     *
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
     public final String format(Temporal date)
     {
         return format(date, new StringBuffer(64),new FieldPosition(0)).toString();
@@ -1553,7 +1562,7 @@ public abstract class DateFormat extends UFormat {
      */
     public void setNumberFormat(NumberFormat newNumberFormat)
     {
-        numberFormat = (NumberFormat)newNumberFormat.clone();
+        numberFormat = newNumberFormat.clone();
         fixNumberFormatForDates(numberFormat);
     }
 
@@ -1724,14 +1733,14 @@ public abstract class DateFormat extends UFormat {
     /**
      * Overrides hashCode.
      */
-    ///CLOVER:OFF
+    //CLOVER:OFF
     // turn off code coverage since all subclasses override this
     @Override
     public int hashCode() {
         return numberFormat.hashCode();
         // just enough fields for a reasonable distribution
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
     /**
      * Overrides equals.
@@ -1752,12 +1761,12 @@ public abstract class DateFormat extends UFormat {
      * Overrides clone.
      */
     @Override
-    public Object clone()
+    public DateFormat clone()
     {
         DateFormat other = (DateFormat) super.clone();
-        other.calendar = (Calendar) calendar.clone();
+        other.calendar = calendar.clone();
         if (numberFormat != null) {
-            other.numberFormat = (NumberFormat) numberFormat.clone();
+            other.numberFormat = numberFormat.clone();
         }
         return other;
     }
@@ -1796,10 +1805,10 @@ public abstract class DateFormat extends UFormat {
                  cal.getLocale(ULocale.ACTUAL_LOCALE));
             return result;
         } catch (MissingResourceException e) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             // coverage requires separate run with no data, so skip
             return new SimpleDateFormat("M/d/yy h:mm a");
-            ///CLOVER:ON
+            //CLOVER:ON
         }
     }
 
@@ -2457,18 +2466,18 @@ public abstract class DateFormat extends UFormat {
          */
         @Override
         protected Object readResolve() throws InvalidObjectException {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             if (this.getClass() != DateFormat.Field.class) {
                 throw new InvalidObjectException(
                     "A subclass of DateFormat.Field must implement readResolve.");
             }
-            ///CLOVER:ON
+            //CLOVER:ON
             Object o = FIELD_NAME_MAP.get(this.getName());
-            ///CLOVER:OFF
+            //CLOVER:OFF
             if (o == null) {
                 throw new InvalidObjectException("Unknown attribute name.");
             }
-            ///CLOVER:ON
+            //CLOVER:ON
             return o;
         }
     }

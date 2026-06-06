@@ -28,9 +28,11 @@ package {
 
 cc_library_shared {
     name: "libicu_jni",
+    defaults: ["icu_common_cflags"],
     host_supported: true,
     visibility: [
         "//art/tools/ahat",
+        "//art/test",
         "//packages/modules/RuntimeI18n/apex",
     ],
     header_libs: ["jni_headers"],
@@ -47,7 +49,6 @@ cc_library_shared {
     ],
     cflags: [
         "-Wall",
-        "-Wextra",
         "-Werror",
     ],
     cppflags: ["-DU_USING_ICU_NAMESPACE=0"],

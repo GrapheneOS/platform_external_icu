@@ -1385,7 +1385,7 @@ public class IBMCalendarTest extends CalendarTestFmwk {
         assertEquals("Default repeated wall time option", cal.getRepeatedWallTimeOption(), Calendar.WALLTIME_LAST);
         assertEquals("Default skipped wall time option", cal.getSkippedWallTimeOption(), Calendar.WALLTIME_LAST);
 
-        Calendar cal2 = (Calendar)cal.clone();
+        Calendar cal2 = cal.clone();
 
         assertTrue("Equality", cal2.equals(cal));
         assertTrue("Hash code", cal.hashCode() == cal2.hashCode());
@@ -1717,6 +1717,7 @@ public class IBMCalendarTest extends CalendarTestFmwk {
 
     @Test
     public void TestAddRollEra0AndEraBounds() {
+        // When era 0 is deleted in some calendars, this test will need to be modified
         final String[] localeIDs = {
             // calendars with non-modern era 0 that goes backwards, max era == 1
             "en@calendar=gregorian",
@@ -2243,7 +2244,7 @@ public class IBMCalendarTest extends CalendarTestFmwk {
         Calendar base = Calendar.getInstance(TimeZone.GMT_ZONE, new ULocale(locale));
         Date test = Calendar.getInstance().getTime();
 
-        Calendar r = (Calendar)base.clone();
+        Calendar r = base.clone();
         int lastDay = 1;
         String type = base.getType();
         boolean ignoreOrdinaryMonth12Bug = (!quick) && (type.equals("chinese") || type.equals("dangi"));

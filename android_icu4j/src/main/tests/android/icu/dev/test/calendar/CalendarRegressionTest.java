@@ -996,12 +996,12 @@ public class CalendarRegressionTest extends CoreTestFmwk {
          * case (although it does work currently with the given test).
          */
         Calendar a = Calendar.getInstance();
-        Calendar b = (Calendar)a.clone();
+        Calendar b = a.clone();
         if (a.hashCode() != b.hashCode()) {
             errln("Calendar hash code unequal for cloned objects");
         }
         TimeZone atz1 = a.getTimeZone();
-        TimeZone atz2 = (TimeZone)atz1.clone();
+        TimeZone atz2 = atz1.clone();
         if(!atz1.equals(atz2)){
             errln("The clone timezones are not equal");
         }
@@ -1041,7 +1041,7 @@ public class CalendarRegressionTest extends CoreTestFmwk {
         b.getTimeZone().setRawOffset(a.getTimeZone().getRawOffset());
 
         GregorianCalendar c = new GregorianCalendar();
-        GregorianCalendar d = (GregorianCalendar)c.clone();
+        GregorianCalendar d = c.clone();
         if (c.hashCode() != d.hashCode()) {
             errln("GregorianCalendar hash code unequal for clones objects");
         }
@@ -1058,7 +1058,7 @@ public class CalendarRegressionTest extends CoreTestFmwk {
     @Test
     public void Test4141665() {
         GregorianCalendar cal = new GregorianCalendar();
-        GregorianCalendar cal2 = (GregorianCalendar)cal.clone();
+        GregorianCalendar cal2 = cal.clone();
         Date cut = cal.getGregorianChange();
         Date cut2 = new Date(cut.getTime() + 100*24*60*60*1000L); // 100 days
                                                                   // later
@@ -1344,7 +1344,7 @@ public class CalendarRegressionTest extends CoreTestFmwk {
                     calendar.setGregorianChange(new Date(Long.MAX_VALUE));
                 }
 
-                format.setCalendar((Calendar)calendar.clone());
+                format.setCalendar(calendar.clone());
 
                 Date dateBefore = calendar.getTime();
 
@@ -2200,7 +2200,7 @@ public class CalendarRegressionTest extends CoreTestFmwk {
         // Android patch end.
 
         String[] ALL = Calendar.getKeywordValuesForLocale("calendar", ULocale.getDefault(), false);
-        HashSet ALLSET = new HashSet();
+        HashSet<String> ALLSET = new HashSet<>();
         for (int i = 0; i < ALL.length; i++) {
             if (ALL[i] == "unknown") {
                 errln("Calendar.getKeywordValuesForLocale should not return \"unknown\"");
@@ -2725,5 +2725,33 @@ public class CalendarRegressionTest extends CoreTestFmwk {
 
     }
 
+    @Test
+    public void TestMaxActualLimitsWithoutGet23006() {
+        Calendar calendar = Calendar.getInstance(new Locale("zh_zh@calendar=chinese"));
+        // set day equal to 8th August 2025 in Gregorian calendar
+        // this is a leap month in Chinese calendar
+        GregorianCalendar gc = new GregorianCalendar(TimeZone.GMT_ZONE);
+        gc.clear();
+        gc.set(2025, Calendar.AUGUST, 8);
+        calendar.setTimeInMillis(gc.getTimeInMillis());
+        int actualMaximumBeforeCallingGet = calendar.getActualMaximum(Calendar.DAY_OF_MONTH);
+        assertTrue("get(ERA)", calendar.get(Calendar.ERA) > 0); // calling get will cause to compute fields
+        int actualMaximumAfterCallingGet = calendar.getActualMaximum(Calendar.DAY_OF_MONTH);
+        assertEquals("calling getActualMaximum before/after calling get should be the same",
+            actualMaximumBeforeCallingGet, actualMaximumAfterCallingGet);
+        assertEquals("calling getActualMaximum before should return 29",
+            29, actualMaximumBeforeCallingGet);
+
+        gc.set(2026, Calendar.AUGUST, 8);
+        calendar.setTimeInMillis(gc.getTimeInMillis());
+        actualMaximumBeforeCallingGet = calendar.getActualMaximum(Calendar.DAY_OF_MONTH);
+        assertTrue("get(ERA)", calendar.get(Calendar.ERA) > 0); // calling get will cause to compute fields
+        actualMaximumAfterCallingGet = calendar.getActualMaximum(Calendar.DAY_OF_MONTH);
+        assertEquals("calling getActualMaximum before/after calling get should be the same",
+            actualMaximumBeforeCallingGet, actualMaximumAfterCallingGet);
+        assertEquals("calling getActualMaximum before should return 30",
+            30, actualMaximumBeforeCallingGet);
+
+    }
 }
 //eof

@@ -323,7 +323,7 @@ public abstract class NumberFormatterSettings<T extends NumberFormatterSettings<
      * @see DecimalFormatSymbols
      */
     public T symbols(DecimalFormatSymbols symbols) {
-        symbols = (DecimalFormatSymbols) symbols.clone();
+        symbols = symbols.clone();
         return create(KEY_SYMBOLS, symbols);
     }
 
@@ -609,8 +609,8 @@ public abstract class NumberFormatterSettings<T extends NumberFormatterSettings<
      * @return A number skeleton string with behavior corresponding to this number formatter.
      * @throws UnsupportedOperationException
      *             If the number formatter has an option that cannot be represented in a skeleton string.
-     * @hide unsupported on Android
      */
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
     public String toSkeleton() {
         return NumberSkeletonImpl.generate(resolve());
     }
@@ -630,12 +630,14 @@ public abstract class NumberFormatterSettings<T extends NumberFormatterSettings<
         long seen = 0;
         NumberFormatterSettings<?> current = this;
         while (current != null) {
-            long keyBitmask = (1L << current.key);
-            if (0 != (seen & keyBitmask)) {
-                current = current.parent;
-                continue;
+            if (current.key != KEY_MACROS) {
+                long keyBitmask = (1L << current.key);
+                if (0 != (seen & keyBitmask)) {
+                    current = current.parent;
+                    continue;
+                }
+                seen |= keyBitmask;
             }
-            seen |= keyBitmask;
             switch (current.key) {
             case KEY_MACROS:
                 macros.fallback((MacroProps) current.value);

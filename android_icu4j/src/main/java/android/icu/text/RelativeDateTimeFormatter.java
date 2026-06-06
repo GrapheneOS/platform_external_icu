@@ -149,50 +149,50 @@ public final class RelativeDateTimeFormatter {
 
         /**
          * Quarters
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
         QUARTERS,
 
         /**
          * Sundays
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
         SUNDAYS,
 
         /**
          * Mondays
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
         MONDAYS,
 
         /**
          * Tuesdays
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
         TUESDAYS,
 
         /**
          * Wednesdays
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
         WEDNESDAYS,
 
         /**
          * Thursdays
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
         THURSDAYS,
 
         /**
          * Fridays
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
         FRIDAYS,
 
         /**
          * Saturdays
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
         SATURDAYS,
     }
 
@@ -573,7 +573,7 @@ public final class RelativeDateTimeFormatter {
         if (nf == null) {
             nf = NumberFormat.getInstance(locale);
         } else {
-            nf = (NumberFormat) nf.clone();
+            nf = nf.clone();
         }
         return new RelativeDateTimeFormatter(
                 data.qualitativeUnitMap,
@@ -982,7 +982,7 @@ public final class RelativeDateTimeFormatter {
         // This class is thread-safe, yet numberFormat is not. To ensure thread-safety of this
         // class we must guarantee that only one thread at a time uses our numberFormat.
         synchronized (numberFormat) {
-            return (NumberFormat) numberFormat.clone();
+            return numberFormat.clone();
         }
     }
 

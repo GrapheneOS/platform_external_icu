@@ -44,3 +44,25 @@ flag {
     # ICU is used before SettingsProvider starts
     is_fixed_read_only: true
 }
+
+flag {
+    namespace: "core_libraries"
+    name: "icu_26q2_api"
+    is_exported: true
+    description: "This flag controls whether exposing new APIs in 26Q2"
+    bug: "437414022"
+    # ICU is used before SettingsProvider starts
+    is_fixed_read_only: true
+}
+
+flag {
+    namespace: "location"
+    # namespace: "location" is used by the Android System Time team for feature flags.
+    name: "enable_multi_country_override_parsing"
+    description: "Enable parsing of multi-country overrides to fix b/414758970."
+    bug: "414758970"
+    is_fixed_read_only: true
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}

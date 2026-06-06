@@ -1,5 +1,5 @@
---- android_icu4j/src/main/java/android/icu/text/Normalizer.java	2021-01-19 16:26:30.646693139 +0000
-+++ android_icu4j/src/main/java/android/icu/text/Normalizer.java	2021-01-19 16:26:51.170838831 +0000
+--- android_icu4j/src/main/java/android/icu/text/Normalizer.java	2026-03-19 14:49:02.781423701 +0000
++++ android_icu4j/src/main/java/android/icu/text/Normalizer.java	2026-03-19 14:49:22.664728678 +0000
 @@ -1178,9 +1178,6 @@
       *
       *

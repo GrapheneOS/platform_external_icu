@@ -39,9 +39,9 @@ package {
 filegroup {
     name: "android_icu4j_public_api_files",
     srcs: [
-        ":android_icu4j_repackaged_src_files",
+        ":android_icu4j_api_stubs_files",
     ],
-    path: "src/main/java",
+    path: "api_stubs",
 }
 
 filegroup {
@@ -100,6 +100,7 @@ java_library_static {
     // The resource files are generated in the downstream branch master-icu-dev.
     java_resource_dirs: ["resources"],
     libs: [
+        "icu-neverinline-stub",
         "unsupportedappusage",
         // Need framework-api-annotations-lib for @FlaggedApi.
         // Put framework-api-annotations into libs to avoid exposing the definition of framework's
@@ -210,10 +211,11 @@ java_sdk_library {
     defaults: ["libcore_icu_bridge_defaults"],
     srcs: [
         // Added to make sure that no private classes leak out in stubs.
-        ":android_icu4j_repackaged_src_files",
-        ":android_icu4j_public_api_files",
+        ":android_icu4j_api_stubs_files",
     ],
     libs: [
+        // Needed for FlaggedApi and possibly others.
+        "framework-api-annotations-lib",
         "icu_aconfig_flags_lib",
     ],
     droiddoc_options: [
@@ -270,7 +272,8 @@ java_sdk_library {
     name: "i18n.module.intra.core.api",
     defaults: ["libcore_icu_bridge_defaults"],
     srcs: [
-        ":android_icu4j_repackaged_src_files",
+        ":android_icu4j_api_stubs_files",
+        ":framework-api-annotations",
     ],
     stub_only_libs: [
         "stub-annotations",
@@ -294,8 +297,6 @@ java_sdk_library {
     system_modules: "art-module-intra-core-api-stubs-system-modules",
 
     droiddoc_options: [
-        "--hide-annotation libcore.api.Hide ",
-        "--show-single-annotation libcore.api.IntraCoreApi ",
         // Exclude FlaggedApi as Metalava cannot resolve the flags reference
         // because this is not given the flags library on the classpath as
         // doing so creates a cycle.
@@ -416,7 +417,7 @@ java_sdk_library {
     name: "legacy.i18n.module.platform.api",
     defaults: ["libcore_icu_bridge_defaults"],
     srcs: [
-        ":android_icu4j_repackaged_src_files",
+        ":android_icu4j_api_stubs_files",
     ],
     visibility: [
         "//build/soong/java/core-libraries",
@@ -440,11 +441,6 @@ java_sdk_library {
         api_surface: "core-platform-legacy",
     },
 
-    droiddoc_options: [
-        "--hide-annotation libcore.api.Hide ",
-        "--show-single-annotation libcore.api.CorePlatformApi ",
-    ],
-
     libs: [
         "icu_aconfig_flags_lib",
     ],
@@ -461,7 +457,7 @@ java_sdk_library {
     name: "stable.i18n.module.platform.api",
     defaults: ["libcore_icu_bridge_defaults"],
     srcs: [
-        ":android_icu4j_repackaged_src_files",
+        ":android_icu4j_api_stubs_files",
     ],
     visibility: [
         "//build/soong/java/core-libraries",
@@ -477,11 +473,6 @@ java_sdk_library {
     api_only: true,
     sdk_version: "none",
     system_modules: "art-module-lib-api-stubs-system-modules",
-
-    droiddoc_options: [
-        "--hide-annotation libcore.api.Hide ",
-        "--show-single-annotation libcore.api.CorePlatformApi\\(status=libcore.api.CorePlatformApi.Status.STABLE\\)",
-    ],
 
     public: {
         // Select api-surface defined in build/soong/java/metalava/main-config.xml
@@ -585,4 +576,17 @@ java_test {
         // This test takes too much time and hits the timeout.
         "src/main/tests/android/icu/dev/test/rbbi/RBBIMonkeyTest.java",
     ],
+}
+
+java_library {
+    name: "icu-neverinline-stub",
+    srcs: ["stub/com/android/icu/optimization/NeverInline.java"],
+    sdk_version: "core_current",
+    visibility: ["//visibility:private"],
+}
+
+filegroup {
+    name: "android_icu4j_api_stubs_files",
+    srcs: ["api_stubs/**/*.java"],
+    path: "api_stubs",
 }

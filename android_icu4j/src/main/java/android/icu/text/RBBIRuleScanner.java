@@ -864,7 +864,7 @@ class RBBIRuleScanner {
         // Main loop for the rule parsing state machine.
         //   Runs once per state transition.
         //   Each time through optionally performs, depending on the state table,
-        //      - an advance to the the next input char
+        //      - an advance to the next input char
         //      - an action to be performed.
         //      - pushing or popping a state to/from the local state return stack.
         //
@@ -1011,7 +1011,7 @@ class RBBIRuleScanner {
     //  printNodeStack     for debugging...
     //
     //---------------------------------------------------------------------------------
-    ///CLOVER:OFF
+    //CLOVER:OFF
     void printNodeStack(String title) {
         int i;
         System.out.println(title + ".  Dumping node stack...\n");
@@ -1019,7 +1019,7 @@ class RBBIRuleScanner {
             fNodeStack[i].printTree(true);
         }
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
     //---------------------------------------------------------------------------------
     //

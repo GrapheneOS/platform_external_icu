@@ -13,23 +13,23 @@ The below contains the steps and commands in order to upgrade the ICU version in
 2. Generate a github read-access token and setup a local ~/.m2/setting.xml
    * See http://cldr.unicode.org/development/maven. This is required to download
      the prebuilt ICU to break the circular dependency between CLDR and icu.
-3. Check out aosp/main
-   * http://go/repo-init/aosp-main-with-phones
+3. Check out goog/main
+   * http://go/repo-init/git_main
 
 # Branch Structure
 1. `external/icu` project in the AOSP,
    * We **rebase** Android-specific patches on the `icu-staging` branch. Then we merge into
-     `aosp/main` later.
+     `goog/main` later.
 2. `external/cldr` project
-   * We use the **`aosp/upstream-release-cldr** as the mirror of the upstream release branch.
+   * We use the **`goog/upstream-release-cldr** as the mirror of the upstream release branch.
      We don’t modify this branch with Android patches, but merge this branch
-     into aosp/main where the Android patches are located.
+     into goog/main where the Android patches are located.
 
 # Verifying the cleanliness
 1. Build the clean source of AOSP
    ```shell
    source build/envsetup.sh
-   lunch aosp_cf_x86_64_phone-trunk_staging-userdebug
+   lunch cf_x86_64_phone-trunk_staging-userdebug
    m
    ```
    The build should succeed. Otherwise, your local repo may be broken. Please consider to re-sync.
@@ -56,9 +56,16 @@ The below contains the steps and commands in order to upgrade the ICU version in
    export ICU_MINOR_VERSION=1
    export CLDR_VERSION=46
    export ICU_UPGRADE_BUG=1234567890 # buganizer bug
-   # Initially empty directory to store upstream source
-   export UPSTREAM_CLDR_GIT=/media/user/disk/icu-git/cldr
-   export UPSTREAM_ICU_GIT=/media/user/disk/icu-git/icu
+   ```
+   * Set the path where you want to store the upstream ICU and CLDR sources
+   ```shell
+   export UPSTREAM_CLDR_GIT=</path/to/directory/on/your/disk/cldr>
+   export UPSTREAM_ICU_GIT=</path/to/directory/on/your/disk/icu>
+   ```
+   * Initialize empty directories to store upstream sources if the above directories needs to be created.
+   ```shell
+   mkdir -p ${UPSTREAM_CLDR_GIT}
+   mkdir -p ${UPSTREAM_ICU_GIT}
    ```
 
 2. Copy the CLDR sources into the `upstream-release-cldr` branch
@@ -68,8 +75,8 @@ The below contains the steps and commands in order to upgrade the ICU version in
     export CLDR_UPSTREAM_BRANCH=release-${CLDR_VERSION}
 
     cd ${ANDROID_BUILD_TOP}/external/cldr
-    git fetch aosp upstream-release-cldr
-    git branch ${CLDR_UPSTREAM_BRANCH} --track aosp/upstream-release-cldr
+    git fetch goog upstream-release-cldr
+    git branch ${CLDR_UPSTREAM_BRANCH} --track goog/upstream-release-cldr
     git checkout ${CLDR_UPSTREAM_BRANCH}
 
     git clone https://github.com/unicode-org/cldr.git ${UPSTREAM_CLDR_GIT}
@@ -87,16 +94,16 @@ The below contains the steps and commands in order to upgrade the ICU version in
     Test: n/a
     EOF
     # Upload this CL to upstream-release-cldr branch
-    repo upload --cbr .
+    repo upload --cbr -o nokeycheck -o uploadvalidator~skip --no-verify .
     ```
 
-   2b. Merge the upstream sources with patches in `aosp/main`
+   2b. Merge the upstream sources with patches in `goog/main`
     ```shell
     export CLDR_BRANCH=cldr${CLDR_VERSION}-main
-    git branch ${CLDR_BRANCH} --track aosp/main
+    git branch ${CLDR_BRANCH} --track goog/main
     git checkout ${CLDR_BRANCH}
     git merge ${CLDR_UPSTREAM_BRANCH} -m "
-    Merge CLDR ${CLDR_VERSION} in upstream-release-cldr into aosp/main
+    Merge CLDR ${CLDR_VERSION} in upstream-release-cldr into goog/main
 
     Bug: ${ICU_UPGRADE_BUG}
     Test: external/icu/tools/updatecldrdata.py
@@ -111,45 +118,46 @@ The below contains the steps and commands in order to upgrade the ICU version in
 
    2d. Upload the CL to main branch
     ```shell
-    repo upload --cbr .
+    repo upload --cbr -o nokeycheck -o uploadvalidator~skip --no-verify .
     ```
+      * Note: if the remote server fails when uploading the merge commit, take a look at the workarounds in http://b/365619260
 
 3. Copy ICU upstream sources into external/icu
     ```shell
     cd ${ANDROID_BUILD_TOP}/external/icu
     export ICU_BRANCH=icu-staging
-    export UPSTREAM_RELEASE_TAG=release-${ICU_VERSION}-${ICU_MINOR_VERSION}
-    git fetch aosp main ${ICU_BRANCH}
-    git branch ${ICU_BRANCH} --track aosp/${ICU_BRANCH}
+    export UPSTREAM_RELEASE_TAG=release-${ICU_VERSION}.${ICU_MINOR_VERSION}
+    git fetch goog main ${ICU_BRANCH}
+    git branch ${ICU_BRANCH} --track goog/${ICU_BRANCH}
     git checkout ${ICU_BRANCH}
     # Merge main into the staging branch.
-    git merge --no-ff aosp/main -m
+    git merge --no-ff goog/main -m
     "
-    Merge branch aosp/main into ${ICU_BRANCH}
+    Merge branch goog/main into ${ICU_BRANCH}
 
     Bug: ${ICU_UPGRADE_BUG}
     Test: n/a
     "
     # Clone the upstream CLDR repo locally to ${UPSTREAM_ICU_GIT}
-    test -d ${UPSTREAM_ICU_GIT} || git clone https://github.com/unicode-org/icu.git ${UPSTREAM_ICU_GIT}
+    test -d ${UPSTREAM_ICU_GIT}/.git || git clone https://github.com/unicode-org/icu.git ${UPSTREAM_ICU_GIT}
 
     git --git-dir=${UPSTREAM_ICU_GIT}/.git --work-tree=${UPSTREAM_ICU_GIT} fetch
     git --git-dir=${UPSTREAM_ICU_GIT}/.git --work-tree=${UPSTREAM_ICU_GIT} checkout ${UPSTREAM_RELEASE_TAG}
-    find icu4j/ -type f,d ! -regex ".*/\(Android.mk\|Android.bp\|adjust_icudt_path.mk\|liblayout-jarjar-rules.txt\|.gitignore\|AndroidTest.xml\)" -delete
-    find icu4c/ -type f,d ! -regex ".*/\(Android.mk\|Android.bp\|.gitignore\|AndroidTest.xml\)" -delete
-    cp -r ${UPSTREAM_ICU_GIT}/icu4j .
-    cp -r ${UPSTREAM_ICU_GIT}/icu4c .
-    git checkout HEAD -- icu4c/.gitignore icu4j/.gitignore # Android has extra .gitignores. Use our version.
-    rm -r tools/cldr
-    cp -r ${UPSTREAM_ICU_GIT}/tools/cldr tools/cldr
+    find icu4j/ -type f,d ! -regex ".*/\(Android.mk\|Android.bp\|adjust_icudt_path.mk\|liblayout-jarjar-rules.txt\|.gitignore\|AndroidTest.xml\)" -delete && \
+    find icu4c/ -type f,d ! -regex ".*/\(Android.mk\|Android.bp\|.gitignore\|AndroidTest.xml\|robo-jarjar-rules.txt\)" -delete && \
+    cp -r ${UPSTREAM_ICU_GIT}/icu4j . && \
+    cp -r ${UPSTREAM_ICU_GIT}/icu4c . && \
+    git checkout HEAD -- icu4c/.gitignore icu4j/.gitignore  && # Android has extra .gitignores. Use our version. \
+    rm -r tools/cldr && \
+    cp -r ${UPSTREAM_ICU_GIT}/tools/cldr tools/cldr && \
 
-    git add -A
+    git add -A && \
     git commit -F- <<EOF
-    Copy ICU ${UPSTREAM_RELEASE_TAG} into aosp/${ICU_BRANCH}
+    Copy ICU ${UPSTREAM_RELEASE_TAG} into goog/${ICU_BRANCH}
 
     Copy the files with the following commands:
     find icu4j/ -type f,d ! -regex ".*/\(Android.mk\|Android.bp\|adjust_icudt_path.mk\|liblayout-jarjar-rules.txt\|.gitignore\|AndroidTest.xml\)" -delete
-    find icu4c/ -type f,d ! -regex ".*/\(Android.mk\|Android.bp\|.gitignore\|AndroidTest.xml\)" -delete
+    find icu4c/ -type f,d ! -regex ".*/\(Android.mk\|Android.bp\|.gitignore\|AndroidTest.xml\|robo-jarjar-rules.txt\)" -delete
     cp -r \${UPSTREAM_ICU_GIT}/icu4j .
     cp -r \${UPSTREAM_ICU_GIT}/icu4c .
     git checkout HEAD -- icu4c/.gitignore icu4j/.gitignore
@@ -166,12 +174,17 @@ The below contains the steps and commands in order to upgrade the ICU version in
         ```shell
         git cherry-pick <first_patch_in_the_chain>~1..<last_patch_in_the_chain>
         ```
-   4b. Cherry-pick the patches since the ICU upgrade
+      * If any cherry-picks causes conflicts, please resolve them carefully.
+          * If the patch and a upstream commit resolves the same issue, or the patch has been upstreamed, the patch can be discarded.
+
+   4b. Cherry-pick theq patches since the ICU upgrade
       * Find the patches with this query.
-           https://r.android.com/q/%2522Android+patch%2522+project:platform/external/icu+status:merged+-owner:automerger+-owner:android-build-coastguard-worker%2540google.com+branch:main
+         * AOSP gerrit: https://r.android.com/q/%2522Android+patch%2522+project:platform/external/icu+status:merged+-owner:automerger+-owner:android-build-coastguard-worker%2540google.com+branch:main
+         * Internal gerrit: https://googleplex-android-review.git.corp.google.com/q/%2522Android+patch%2522+project:platform/external/icu+status:merged+-owner:automerger+-owner:android-build-coastguard-worker%2540google.com+branch:main
+
    4c. Reset `Change-Id` in the cherry-picked CLs
       * ```shell
-        THE_COPY_COMMIT=$(git log --pretty=format:'%h' -n 1 --grep "Copy ICU ${UPSTREAM_RELEASE_TAG} into aosp/${ICU_BRANCH}")
+        THE_COPY_COMMIT=$(git log --pretty=format:'%h' -n 1 --grep "Copy ICU ${UPSTREAM_RELEASE_TAG} into goog/${ICU_BRANCH}")
         git filter-branch -f --msg-filter 'sed "s/Change-Id: .*//g"' ${THE_COPY_COMMIT}..HEAD
         git rebase -i ${THE_COPY_COMMIT} # It should open vim
         # Replace pick with reword in vim `%s/pick /reword /g`
@@ -184,9 +197,9 @@ The below contains the steps and commands in order to upgrade the ICU version in
    5a. Update icu source data files
    ```shell
    croot external/icu
-   tools/updatecldrdata.py
+   tools/updatecldrdata.py  && \
 
-   git add -A
+   git add -A && \
    git commit  -F- <<EOF
    Regenerated source data files with Android CLDR patches
 
@@ -199,10 +212,10 @@ The below contains the steps and commands in order to upgrade the ICU version in
 
    5b. Update icu binary data files
    ```shell
-   tools/updateicudata.py
-   git add -A
+   tools/updateicudata.py  && \
+   git add -A && \
    git commit -F- <<EOF
-   Regenerated binary data files with Android CLDR patches
+   Regenerated binary data files with Android ICU patches
 
    Binary data files updated using:
    tools/updateicudata.py
@@ -214,8 +227,8 @@ The below contains the steps and commands in order to upgrade the ICU version in
    5c. Pin the public API surface temporarily
       * We will later expose the new APIs after submitting the version upgrade CLs.
    ```shell
-   ./tools/srcgen/generate_allowlisted_public_api.sh
-   git add -A
+   ./tools/srcgen/generate_allowlisted_public_api.sh && \
+   git add -A && \
    git commit -F- <<EOF
    Pin the current API list
 
@@ -226,9 +239,9 @@ The below contains the steps and commands in order to upgrade the ICU version in
    5d. Regenerate android_icu4j/
       * Commands
       ```shell
-      tools/srcgen/generate_android_icu4j.sh
+      tools/srcgen/generate_android_icu4j.sh && \
 
-      git add -A
+      git add -A && \
       git commit -F- <<EOF
       Regenerate android_icu4j/ from icu4j/
 
@@ -241,7 +254,7 @@ The below contains the steps and commands in order to upgrade the ICU version in
       * If any java patches are not applied perfectly, remove the .orig and
          .rej files with the following command
       ```shell
-      find android_icu4j/ -name *.orig -delete
+      find android_icu4j/ \( -name "*.orig" -o -name "*.rej" \) -delete
       # Please manually update and resolve conflict of the java doc in android_icu4j/
       git commit -amend
       # Regenerate the patch files
@@ -303,8 +316,8 @@ The below contains the steps and commands in order to upgrade the ICU version in
    ```shell
    cd $ANDROID_BUILD_TOP/system/timezone
    repo start ${ICU_BRANCH} .
-   ./update-tzdata.py
-   git add -A
+   ./update-tzdata.py && \
+   git add -A && \
    git commit -F- <<EOF
    Regenerate data files for ICU ${ICU_VERSION} upgrade
 
@@ -338,23 +351,19 @@ The below contains the steps and commands in order to upgrade the ICU version in
      android-libcore-team@ how to deal with the updates, because they may need to cherry-pick
      them into tzdata module updates.
 
-   5i. Update the version numbers in the METADATA
-      1. Update the external/icu/README.version
-      2. Update version and upgrade date in external/cldr/METADATA
-      3. `git commit` the file change
-
-   5j. Regenerate frameworks/base/libs/androidfw/LocaleDataTables.cpp
+   5i. Regenerate frameworks/base/libs/androidfw/LocaleDataLookup.cpp
    ```shell
    croot frameworks/base
-   ./tools/localedata/extract_icu_data.py $ANDROID_BUILD_TOP > libs/androidfw/LocaleDataTables.cpp
+   repo start icu${ICU_VERSION} .
+   ./tools/localedata/extract_icu_data.py $ANDROID_BUILD_TOP > libs/androidfw/LocaleDataLookup.cpp
    git commit -a -F- <<EOF
-   Regenerate LocaleDataTables.cpp due to ICU ${ICU_VERSION} upgrade
+   Regenerate LocaleDataLookup.cpp due to ICU ${ICU_VERSION} upgrade
 
    The command:
-   ./tools/localedata/extract_icu_data.py \$ANDROID_BUILD_TOP > libs/androidfw/LocaleDataTables.cpp
+   ./tools/localedata/extract_icu_data.py \$ANDROID_BUILD_TOP > libs/androidfw/LocaleDataLookup.cpp
 
    Bug: ${ICU_UPGRADE_BUG}
-   Test: atest FrameworksCoreTests:android.text.format
+   Test: atest libandroidfw_tests FrameworksCoreTests:android.text.format
    EOF
    ```
 6. Build and run test
@@ -362,6 +371,16 @@ The below contains the steps and commands in order to upgrade the ICU version in
    6a. Build by `m droid cts`
 
    6b. Run the device tests by `atest CtsIcu4cTestCases CtsIcuTestCases CtsLibcoreTestCases CtsLibcoreOjTestCases CtsBionicTestCases CtsTextTestCases minikin_tests -- --abi x86_64 # the primary ABI`
+      * If running `CtsIcu4cTestCases` causes a native crash, e.g. `exit code 137`, check `adb logcat` for native crash dump.
+      * If the native crash dump isn't found, try to run the following shell command before checking the logcat again.
+      * ```shell
+        m CtsIcu4cTestCases && \
+        adb push out/soong/.intermediates/external/icu/icu4c/source/test/intltest/intltest64/android_x86_64_silvermont/intltest64 /data/local/tmp/intltest && \ # replace android_x86_64_silvermont if you are not using cuttlefish.
+        adb push out/host/linux-x86/testcases/CtsIcu4cTestCases/icu4c_test_data.zip /data/local/tmp/icu4c_test_data.zip && \
+        adb shell unzip -o -d /data/local/tmp/ /data/local/tmp/icu4c_test_data.zip && \
+        adb shell chmod a+x /data/local/tmp/intltest && \
+        adb shell /data/local/tmp/intltest -w -x /data/local/tmp/intltest_res.xml
+        ```
 
    6c. [No longer needed] Run the host-side test by
       * ICU4J host-side test `ant check`
@@ -372,22 +391,27 @@ The below contains the steps and commands in order to upgrade the ICU version in
       * To verify the test change in ART MTS, run `m mts && mts-tradefed run mts-art` on Android S.
       * To verify the test change on LUCI bot, run `art/tools/run-libcore-tests.sh --mode=host`, because LUCI uses older ICU versions.
 
-7. Upload the CLs to gerrit for code reviews from `aosp/icu${ICU_VERSION}` in `external/icu` and `aosp/upstream-release-cldr` in `external/cldr`
+7. Upload the CLs to gerrit for code reviews from `goog/icu-staging` in `external/icu` and `goog/upstream-release-cldr` in `external/cldr`
     ```shell
     repo upload --cbr -o nokeycheck -o uploadvalidator~skip --no-verify .
     ```
-8. Merge `aosp/icu*` branch to aosp/main
+8. Merge `goog/icu*` branch to goog/main
     ```shell
     cd $ANDROID_BUILD_TOP/external/icu
     repo start icu${ICU_VERSION}-main .
-    git merge --no-ff icu${ICU_VERSION} -m "
-    Merge branch aosp/icu${ICU_VERSION} into aosp/main
+    git merge --no-ff icu-staging -m "
+    Merge branch goog/icu-staging into goog/main
 
     Bug: ${ICU_UPGRADE_BUG}
     Test: atest CtsIcu4cTestCases CtsIcuTestCases CtsLibcoreTestCases CtsLibcoreOjTestCases CtsBionicTestCases CtsTextTestCases minikin_tests
     "
     ```
-9. Upload and submit changes from external/icu, external/cldr, libcore, frameworks/base, system/timezone
+9. Update the version numbers in the METADATA
+   9a. Update the external/icu/METADATA in `git_main`
+   9b. Update version and upgrade date in external/cldr/METADATA
+   9c. `git commit` the file change
+
+10. Upload and submit changes from external/icu, external/cldr, libcore, frameworks/base, system/timezone
 
     10a. `repo upload --cbr -o uploadvalidator~skip --no-verify .`
 
@@ -396,10 +420,11 @@ The below contains the steps and commands in order to upgrade the ICU version in
           app compatibility issues if the app depends on them. However, app
          has been warned to check the availability before invoking them.
           https://developer.android.com/reference/android/icu/text/Transliterator#getAvailableIDs()
-10. After submitting all the CLs to aosp/main, expose the new stable ICU4J APIs to Android SDK
+
+11. After submitting all the CLs to goog/main, expose the new stable ICU4J APIs to Android SDK
     ```shell
     rm tools/srcgen/allowlisted-public-api.txt
-    ./tools/generate_android_icu4j.sh
+    ./tools/srcgen/generate_android_icu4j.sh
     # Modify Icu4jTransform.java to allowlist more classes if needed. Check the error message for the details
     m update-api droid
 
@@ -413,20 +438,18 @@ The below contains the steps and commands in order to upgrade the ICU version in
     Test: atest CtsIcuTestCases
     EOF
     ```
-11. Send email android-libcore@ and icu-team@ to announce this.
+12. Send email android-libcore@ and icu-team@ to announce this.
     1. Some Android teams may have dependency on the new ICU version for other features.
     2. Email template
    ```text
    Hi, Libcore and ICU team,
 
    ICU <version> just landed Android AOSP.
-   https://android.googlesource.com/platform/external/icu/+/main/README.version
-   as well as Android S (or Android 12).
-   https://googleplex-android.googlesource.com/platform/external/icu/+/sc-dev/README.version
+   https://googleplex-android.googlesource.com/platform/external/icu/+/main/METADATA
 
    Note:
    - Contains bug fixes / build changes with a small set of API methods added.
-   - Unicode stays at version 14, and no new version has been published yet.
+   - Unicode stays at version 16, and no new version has been published yet.
    ```
 
 

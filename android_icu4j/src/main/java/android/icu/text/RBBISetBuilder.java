@@ -47,7 +47,7 @@ class RBBISetBuilder {
            int                fNum = 0;               // runtime-mapped input value for this range.
            boolean            fIncludesDict = false;  // True if the range includes $dictionary.
            boolean            fFirstInGroup = false;  // True if first range in a group with the same fNum.
-           List<RBBINode>     fIncludesSets;          // vector of the the original
+           List<RBBINode>     fIncludesSets;          // vector of the original
                                                       //   Unicode sets that include this range.
                                                       //    (Contains ptrs to uset nodes)
             RangeDescriptor   fNext;                  // Next RangeDescriptor in the linked list.
@@ -481,7 +481,7 @@ class RBBISetBuilder {
     //                              dump out all of the range definitions.
     //
     //------------------------------------------------------------------------
-    ///CLOVER:OFF
+    //CLOVER:OFF
     void printRanges() {
         RangeDescriptor       rlRange;
         int                    i;
@@ -505,7 +505,7 @@ class RBBISetBuilder {
             System.out.println("");
         }
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
 
     //------------------------------------------------------------------------
@@ -514,7 +514,7 @@ class RBBISetBuilder {
     //                                dump out all of the range groups.
     //
     //------------------------------------------------------------------------
-    ///CLOVER:OFF
+    //CLOVER:OFF
     void printRangeGroups() {
         int                    i;
 
@@ -556,7 +556,7 @@ class RBBISetBuilder {
         }
         System.out.print("\n");
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
 
     //------------------------------------------------------------------------
@@ -565,7 +565,7 @@ class RBBISetBuilder {
     //                              dump out all of the set definitions.
     //
     //------------------------------------------------------------------------
-    ///CLOVER:OFF
+    //CLOVER:OFF
     void printSets() {
         int                   i;
         System.out.print("\n\nUnicode Sets List\n------------------\n");
@@ -597,5 +597,5 @@ class RBBISetBuilder {
         }
         System.out.print("\n");
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 }

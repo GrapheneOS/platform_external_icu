@@ -39,17 +39,17 @@ final class CollatorServiceShim extends Collator.ServiceShim {
             ULocale[] actualLoc = new ULocale[1];
             Collator coll = (Collator)service.get(locale, actualLoc);
             if (coll == null) {
-                ///CLOVER:OFF
+                //CLOVER:OFF
                 //Can't really change coll after it's been initialized
                 throw new MissingResourceException("Could not locate Collator data", "", "");
-                ///CLOVER:ON
+                //CLOVER:ON
             }
-            return (Collator) coll.clone();
+            return coll.clone();
         }
         catch (CloneNotSupportedException e) {
-        ///CLOVER:OFF
+        //CLOVER:OFF
             throw new ICUCloneNotSupportedException(e);
-        ///CLOVER:ON
+        //CLOVER:ON
         }
     }
 
@@ -161,7 +161,7 @@ final class CollatorServiceShim extends Collator.ServiceShim {
             return "";
         }
 
-        ///CLOVER:OFF
+        //CLOVER:OFF
         // The following method can not be reached by testing
         @Override
         protected Object handleDefault(Key key, String[] actualIDReturn) {
@@ -175,7 +175,7 @@ final class CollatorServiceShim extends Collator.ServiceShim {
                 return null;
             }
         }
-        ///CLOVER:ON
+        //CLOVER:ON
     }
 
     // Ported from C++ Collator::makeInstance().

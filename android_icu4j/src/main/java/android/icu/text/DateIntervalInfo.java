@@ -379,7 +379,7 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
             // Marking fIntervalPatterns read-only makes cloning cheaper.
             fIntervalPatternsReadOnly = true;
             // We freeze what goes in the cache without freezing this object.
-            DIICACHE.put(key, ((DateIntervalInfo) clone()).freeze());
+            DIICACHE.put(key, clone().freeze());
         } else {
             initializeFromReadOnlyPatterns(dii);
         }
@@ -920,7 +920,7 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
      * @return     a copy of the object
      */
     @Override
-    public Object clone()
+    public DateIntervalInfo clone()
     {
         if ( frozen ) {
             return this;
@@ -933,7 +933,7 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
      * Clone an unfrozen DateIntervalInfo object.
      * @return     a copy of the object
      */
-    private Object cloneUnfrozenDII() //throws IllegalStateException
+    private DateIntervalInfo cloneUnfrozenDII() //throws IllegalStateException
     {
         try {
             DateIntervalInfo other = (DateIntervalInfo) super.clone();
@@ -949,9 +949,9 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
             other.frozen = false;
             return other;
         } catch ( CloneNotSupportedException e ) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             throw new  ICUCloneNotSupportedException("clone is not supported", e);
-            ///CLOVER:ON
+            //CLOVER:ON
         }
     }
 

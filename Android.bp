@@ -58,7 +58,12 @@ filegroup {
 }
 
 cc_defaults {
+    name: "icu_common_cflags",
+}
+
+cc_defaults {
     name: "icu4c_defaults",
+    defaults: ["icu_common_cflags"],
     cflags: [
         "-Wall",
         "-Werror",
@@ -101,6 +106,7 @@ java_aconfig_library {
     libs: [
         "aconfig-annotations-lib-sdk-none",
         "aconfig_storage_stub_none",
+        "checks-sdk-int-at-least-annotation-sdk-none",
         "unsupportedappusage-sdk-none",
     ],
     apex_available: [

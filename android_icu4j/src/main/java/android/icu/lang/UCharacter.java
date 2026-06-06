@@ -16,6 +16,9 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.PrimitiveIterator;
+import java.util.stream.IntStream;
 
 import android.icu.impl.CaseMapImpl;
 import android.icu.impl.EmojiProps;
@@ -1157,6 +1160,33 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
         @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
         public static final int TULU_TIGALARI_ID = 338; /*[11380]*/
 
+        // New blocks in Unicode 17.0.0
+
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final int BERIA_ERFE_ID = 339; /*[16EA0]*/
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final int CJK_UNIFIED_IDEOGRAPHS_EXTENSION_J_ID = 340; /*[323B0]*/
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final int MISCELLANEOUS_SYMBOLS_SUPPLEMENT_ID = 341; /*[1CEC0]*/
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final int SHARADA_SUPPLEMENT_ID = 342; /*[11B60]*/
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final int SIDETIC_ID = 343; /*[10940]*/
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final int TAI_YO_ID = 344; /*[1E6C0]*/
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final int TANGUT_COMPONENTS_SUPPLEMENT_ID = 345; /*[18D80]*/
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final int TOLONG_SIKI_ID = 346; /*[11DB0]*/
+
         /**
          * One more than the highest normal UnicodeBlock value.
          * The highest value is available via UCharacter.getIntPropertyMaxValue(UProperty.BLOCK).
@@ -1165,7 +1195,7 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
          * @hide unsupported on Android
          */
         @Deprecated
-        public static final int COUNT = 339;
+        public static final int COUNT = 347;
 
         // blocks objects ---------------------------------------------------
 
@@ -2469,6 +2499,37 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
         public static final UnicodeBlock TULU_TIGALARI =
                 new UnicodeBlock("TULU_TIGALARI", TULU_TIGALARI_ID);
 
+        // New blocks in Unicode 17.0.0
+
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final UnicodeBlock BERIA_ERFE = new UnicodeBlock("BERIA_ERFE", BERIA_ERFE_ID);
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final UnicodeBlock CJK_UNIFIED_IDEOGRAPHS_EXTENSION_J =
+                new UnicodeBlock("CJK_UNIFIED_IDEOGRAPHS_EXTENSION_J", CJK_UNIFIED_IDEOGRAPHS_EXTENSION_J_ID);
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final UnicodeBlock MISCELLANEOUS_SYMBOLS_SUPPLEMENT =
+                new UnicodeBlock("MISCELLANEOUS_SYMBOLS_SUPPLEMENT", MISCELLANEOUS_SYMBOLS_SUPPLEMENT_ID);
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final UnicodeBlock SHARADA_SUPPLEMENT =
+                new UnicodeBlock("SHARADA_SUPPLEMENT", SHARADA_SUPPLEMENT_ID);
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final UnicodeBlock SIDETIC = new UnicodeBlock("SIDETIC", SIDETIC_ID);
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final UnicodeBlock TAI_YO = new UnicodeBlock("TAI_YO", TAI_YO_ID);
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final UnicodeBlock TANGUT_COMPONENTS_SUPPLEMENT =
+                new UnicodeBlock("TANGUT_COMPONENTS_SUPPLEMENT", TANGUT_COMPONENTS_SUPPLEMENT_ID);
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final UnicodeBlock TOLONG_SIKI = new UnicodeBlock("TOLONG_SIKI", TOLONG_SIKI_ID);
+
         /**
          */
         public static final UnicodeBlock INVALID_CODE
@@ -3020,6 +3081,10 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
         @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
         public static final int KASHMIRI_YEH = 104;
 
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final int THIN_NOON = 105;
+
         /**
          * One more than the highest normal JoiningGroup value.
          * The highest value is available via UCharacter.getIntPropertyMaxValue(UProperty.JoiningGroup).
@@ -3028,7 +3093,7 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
          * @hide unsupported on Android
          */
         @Deprecated
-        public static final int COUNT = 105;
+        public static final int COUNT = 106;
     }
 
     /**
@@ -3375,6 +3440,9 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
         public static final int VIRAMA_FINAL = 46;  /*[VF]*/
         /***/
         public static final int VIRAMA = 47;  /*[VI]*/
+        /***/
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
+        public static final int UNAMBIGUOUS_HYPHEN = 48;  /*[HH]*/
         /**
          * One more than the highest normal LineBreak value.
          * The highest value is available via UCharacter.getIntPropertyMaxValue(UProperty.LINE_BREAK).
@@ -3383,7 +3451,7 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
          * @hide unsupported on Android
          */
         @Deprecated
-        public static final int COUNT = 48;
+        public static final int COUNT = 49;
     }
 
     /**
@@ -3609,16 +3677,15 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
      *
      * @see UProperty#INDIC_CONJUNCT_BREAK
      * @hide Only a subset of ICU is exposed in Android
-     * @hide draft / provisional / internal are hidden on Android
      */
     public enum IndicConjunctBreak {
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         NONE,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         CONSONANT,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         EXTEND,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         LINKER,
     }
 
@@ -3644,12 +3711,11 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
      *
      * @see UProperty#IDENTIFIER_STATUS
      * @hide Only a subset of ICU is exposed in Android
-     * @hide draft / provisional / internal are hidden on Android
      */
     public enum IdentifierStatus {
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         RESTRICTED,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         ALLOWED,
     }
 
@@ -3658,33 +3724,32 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
      * See https://www.unicode.org/reports/tr39/#Identifier_Status_and_Type.
      *
      * @see UProperty#IDENTIFIER_TYPE
-     * @hide Only a subset of ICU is exposed in Android
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
     public enum IdentifierType {
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         NOT_CHARACTER,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         DEPRECATED,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         DEFAULT_IGNORABLE,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         NOT_NFKC,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         NOT_XID,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         EXCLUSION,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         OBSOLETE,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         TECHNICAL,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         UNCOMMON_USE,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         LIMITED_USE,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         INCLUSION,
-        /** @hide draft / provisional / internal are hidden on Android*/
+        /***/
         RECOMMENDED,
     }
 
@@ -4167,8 +4232,8 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
      * @param c code point
      * @param type Identifier_Type to check
      * @return true if type is in Identifier_Type(c)
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
     public static final boolean hasIdentifierType(int c, IdentifierType type) {
         return UCharacterProperty.INSTANCE.hasIDType(c, type);
     }
@@ -4191,8 +4256,8 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
      * @param c code point
      * @param types output set
      * @return number of values in c's Identifier_Type
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
     public static final int getIdentifierTypes(int c, EnumSet<IdentifierType> types) {
         return UCharacterProperty.INSTANCE.getIDTypes(c, types);
     }
@@ -5660,7 +5725,7 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
      * @hide draft / provisional / internal are hidden on Android
      */
     @Deprecated
-    ///CLOVER:OFF
+    //CLOVER:OFF
     public static String getStringPropertyValue(int propertyEnum, int codepoint, int nameChoice) {
         if ((propertyEnum >= UProperty.BINARY_START && propertyEnum < UProperty.BINARY_LIMIT) ||
                 (propertyEnum >= UProperty.INT_START && propertyEnum < UProperty.INT_LIMIT)) {
@@ -5688,7 +5753,7 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
         }
         throw new IllegalArgumentException("Illegal Property Enum");
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
     /**
      * <strong>[icu]</strong> Returns the minimum value for an integer/binary Unicode property type.
@@ -5797,13 +5862,142 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
     public static final int MIN_CODE_POINT = Character.MIN_CODE_POINT;
 
     /**
+     * Is cp a Unicode code point U+0000..U+10FFFF?
+     * See <a href="https://www.unicode.org/glossary/#code_point">Unicode Glossary: Code Point</a>.
      * Equivalent to {@link Character#isValidCodePoint}.
      *
      * @param cp the code point to check
      * @return true if cp is a valid code point
+     * @see allCodePoints
+     * @see allCodePointsStream
+     * @see isScalarValue
      */
     public static final boolean isValidCodePoint(int cp) {
         return cp >= 0 && cp <= MAX_CODE_POINT;
+    }
+
+    /**
+     * <strong>[icu]</strong> Is cp a Unicode scalar value, that is, a non-surrogate code point?
+     * Only scalar values can be represented in well-formed UTF-8/16/32.
+     * See <a href="https://www.unicode.org/glossary/#unicode_scalar_value">Unicode Glossary:
+     * Unicode Scalar Value</a>.
+     *
+     * @param cp the code point to check
+     * @return true if cp is a Unicode scalar value
+     * @see allScalarValues
+     * @see allScalarValuesStream
+     * @see isValidCodePoint
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    public static final boolean isScalarValue(int cp) {
+        return (0 <= cp && cp < 0xd800) || (0xe000 <= cp && cp <= MAX_CODE_POINT);
+    }
+
+    private static final class CodePointsIterator implements PrimitiveIterator.OfInt {
+        private int c = 0;
+        private final boolean skipSurrogates;
+
+        private CodePointsIterator(boolean skipSurrogates) {
+            this.skipSurrogates = skipSurrogates;
+        }
+
+        @Override
+        public boolean hasNext() {
+            return c <= 0x10ffff;
+        }
+
+        @Override
+        public int nextInt() {
+            if (c > 0x10ffff) {
+                throw new NoSuchElementException();
+            }
+            int result = c;
+            ++c;
+            if (skipSurrogates && c == 0xd800) {
+                c = 0xe000;
+            }
+            return result;
+        }
+    }
+
+    private static final class CodePoints implements IterableOfInt {
+        private static final CodePoints ALL_CODE_POINTS = new CodePoints(false);
+        private static final CodePoints ALL_SCALAR_VALUES = new CodePoints(true);
+
+        private final boolean skipSurrogates;
+
+        private CodePoints(boolean skipSurrogates) {
+            this.skipSurrogates = skipSurrogates;
+        }
+
+        @Override
+        public PrimitiveIterator.OfInt iterator() {
+            return new CodePointsIterator(skipSurrogates);
+        }
+    }
+
+    /**
+     * <strong>[icu]</strong> Returns an IterableOfInt over all Unicode code points U+0000..U+10FFFF.
+     * See <a href="https://www.unicode.org/glossary/#code_point">Unicode Glossary: Code Point</a>.
+     *
+     * <p>Intended for test and builder code.
+     *
+     * @return an IterableOfInt over all Unicode code points U+0000..U+10FFFF.
+     * @see isValidCodePoint
+     * @see allScalarValues
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    public static final IterableOfInt allCodePoints() {
+        return CodePoints.ALL_CODE_POINTS;
+    }
+
+    /**
+     * <strong>[icu]</strong> Returns an IterableOfInt over all Unicode scalar values U+0000..U+D7FF & U+E000..U+10FFFF.
+     * See <a href="https://www.unicode.org/glossary/#unicode_scalar_value">Unicode Glossary:
+     * Unicode Scalar Value</a>.
+     *
+     * <p>Intended for test and builder code.
+     *
+     * @return an IterableOfInt over all Unicode scalar values.
+     * @see isScalarValue
+     * @see allCodePoints
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    public static final IterableOfInt allScalarValues() {
+        return CodePoints.ALL_SCALAR_VALUES;
+    }
+
+    /**
+     * <strong>[icu]</strong> Returns an IntStream over all Unicode code points U+0000..U+10FFFF.
+     * See <a href="https://www.unicode.org/glossary/#code_point">Unicode Glossary: Code Point</a>.
+     *
+     * <p>Intended for test and builder code.
+     *
+     * @return an IntStream over all Unicode code points U+0000..U+10FFFF.
+     * @see isValidCodePoint
+     * @see allScalarValuesStream
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    public static final IntStream allCodePointsStream() {
+        return IntStream.rangeClosed(0, 0x10ffff);
+    }
+
+    /**
+     * <strong>[icu]</strong> Returns an IntStream over all Unicode scalar values U+0000..U+D7FF & U+E000..U+10FFFF.
+     * See <a href="https://www.unicode.org/glossary/#unicode_scalar_value">Unicode Glossary:
+     * Unicode Scalar Value</a>.
+     *
+     * <p>Intended for test and builder code.
+     *
+     * @return an IntStream over all Unicode scalar values.
+     * @see isScalarValue
+     * @see allCodePointsStream
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    public static final IntStream allScalarValuesStream() {
+        return IntStream.concat(
+                IntStream.rangeClosed(0, 0xd7ff),
+                IntStream.rangeClosed(0xe000, 0x10ffff));
     }
 
     /**
@@ -5889,6 +6083,19 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
         return isSurrogatePair((int) high, (int) low);
     }
     // END Android patch: Keep the `char` version on Android. See ICU-21655
+
+    /**
+     * <strong>[icu]</strong> Is cp a Unicode noncharacter?
+     * See <a href="https://www.unicode.org/glossary/#noncharacter">Unicode Glossary:
+     * Noncharacter</a>.
+     *
+     * @param cp the code point to check
+     * @return true if cp is a Unicode noncharacter code point
+     * @hide draft / provisional / internal are hidden on Android
+     */
+    public static final boolean isNoncharacter(int cp) {
+        return cp >= 0xfdd0 && (cp <= 0xfdef || (cp & 0xfffe) == 0xfffe) && cp <= MAX_CODE_POINT;
+    }
 
     /**
      * Same as {@link Character#charCount}.
@@ -6415,12 +6622,12 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
     private static final int CJK_IDEOGRAPH_HUNDRED_MILLION_  = 0x5104;
 
     // private constructor -----------------------------------------------
-    ///CLOVER:OFF
+    //CLOVER:OFF
     /**
      * Private constructor to prevent instantiation
      */
     private UCharacter()
     {
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 }

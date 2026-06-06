@@ -1,6 +1,6 @@
---- android_icu4j/src/main/java/android/icu/text/DateFormatSymbols.java	2021-01-19 16:26:29.486684905 +0000
-+++ android_icu4j/src/main/java/android/icu/text/DateFormatSymbols.java	2021-01-19 16:26:50.926837099 +0000
-@@ -81,7 +81,6 @@
+--- android_icu4j/src/main/java/android/icu/text/DateFormatSymbols.java	2026-03-19 14:49:01.512526392 +0000
++++ android_icu4j/src/main/java/android/icu/text/DateFormatSymbols.java	2026-03-19 14:49:22.596272734 +0000
+@@ -82,7 +82,6 @@
   *
   * @see          DateFormat
   * @see          SimpleDateFormat
