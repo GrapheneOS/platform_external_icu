@@ -34,9 +34,7 @@ import android.icu.text.UnicodeSet;
 import android.icu.util.ICUUncheckedIOException;
 import android.icu.util.ULocale;
 
-/**
- * @hide Only a subset of ICU is exposed in Android
- */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public final class UCaseProps {
 
     // constructors etc. --------------------------------------------------- ***
@@ -689,8 +687,8 @@ public final class UCaseProps {
      *
      * The code point being case-mapped itself is never returned by
      * this iterator.
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public interface ContextIterator {
         /**
          * Reset the iterator for forward or backward iteration.
@@ -1081,8 +1079,8 @@ public final class UCaseProps {
      *
      * @see ContextIterator
      * @see #MAX_STRING_LENGTH
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public final int toFullLower(int c, ContextIterator iter, Appendable out, int caseLocale) {
         int result, props;
 
@@ -1418,9 +1416,8 @@ public final class UCaseProps {
      * It is conceivable that at some point we might use one more bit for using uppercase sharp s.
      * It is conceivable that at some point we might want the option to use only simple case foldings
      * when operating on strings.
-     *
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     static final int FOLD_CASE_OPTIONS_MASK = 7;
 
     /* return the simple case folding mapping for c */

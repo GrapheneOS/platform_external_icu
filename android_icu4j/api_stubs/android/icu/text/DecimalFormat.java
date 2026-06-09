@@ -2080,9 +2080,9 @@ public class DecimalFormat extends NumberFormat {
   /**
    * Android libcore uses this internal method to set {@link ParseMode#JAVA_COMPATIBILITY}.
    * @deprecated This API is ICU internal only.
- * @hide draft / provisional / internal are hidden on Android
    */
-  @Deprecated
+  @android.annotation.Hide // draft / provisional / internal are hidden on Android
+@Deprecated
 public synchronized void setParseStrictMode(ParseMode parseMode) {
     properties.setParseMode(parseMode);
     refreshFormatter();
@@ -2342,17 +2342,17 @@ public synchronized void setParseStrictMode(ParseMode parseMode) {
    * @return An instance of {@link LocalizedNumberFormatter} with the same behavior as this instance of
    * DecimalFormat.
    * @see NumberFormatter
-   * @hide unsupported on Android
    */
-  public LocalizedNumberFormatter toNumberFormatter() {
+  @android.annotation.Hide // unsupported on Android
+public LocalizedNumberFormatter toNumberFormatter() {
       return formatter;
   }
 
   /**
    * @deprecated This API is ICU internal only.
- * @hide draft / provisional / internal are hidden on Android
    */
-  @Deprecated
+  @android.annotation.Hide // draft / provisional / internal are hidden on Android
+@Deprecated
   public IFixedDecimal getFixedDecimal(double number) {
     return formatter.format(number).getFixedDecimal();
   }
@@ -2451,9 +2451,9 @@ public synchronized void setParseStrictMode(ParseMode parseMode) {
 
   /**
    * @deprecated This API is ICU internal only.
- * @hide draft / provisional / internal are hidden on Android
    */
-  @Deprecated
+  @android.annotation.Hide // draft / provisional / internal are hidden on Android
+@Deprecated
   public synchronized void setProperties(PropertySetter func) {
     func.set(properties);
     refreshFormatter();
@@ -2461,15 +2461,14 @@ public synchronized void setParseStrictMode(ParseMode parseMode) {
 
   /**
    * @deprecated This API is ICU internal only.
- * @hide Only a subset of ICU is exposed in Android
- * @hide draft / provisional / internal are hidden on Android
    */
-  @Deprecated
+  @android.annotation.Hide // Only a subset of ICU is exposed in Android
+@Deprecated
   public static interface PropertySetter {
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public void set(DecimalFormatProperties props);
   }

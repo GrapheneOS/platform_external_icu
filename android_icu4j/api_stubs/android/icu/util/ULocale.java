@@ -598,8 +598,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @see SecurityManager#checkPermission(java.security.Permission)
      * @see java.util.PropertyPermission
      * @see ULocale#setDefault(Category, ULocale)
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static synchronized void setDefault(ULocale newLocale){
         Locale.setDefault(newLocale.toLocale());
         defaultULocale = newLocale;
@@ -672,8 +672,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param newLocale the new default locale
      * @see SecurityManager#checkPermission(java.security.Permission)
      * @see java.util.PropertyPermission
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static synchronized void setDefault(Category category, ULocale newLocale) {
         Locale newJavaDefault = newLocale.toLocale();
         int idx = category.ordinal();
@@ -955,8 +955,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @return
      *     String with region to use ("" if none found).
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static String getRegionForSupplementalData(
                             ULocale locale, boolean inferRegion) {
@@ -2183,9 +2183,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @return the localized script name.
      * @see Category#DISPLAY
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public String getDisplayScriptInContext() {
         return getDisplayScriptInContextInternal(this, getDefault(Category.DISPLAY));
@@ -2205,9 +2204,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param displayLocale the locale in which to display the name.
      * @return the localized script name.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public String getDisplayScriptInContext(ULocale displayLocale) {
         return getDisplayScriptInContextInternal(this, displayLocale);
@@ -2230,9 +2228,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param displayLocaleID the id of the locale in which to display the name.
      * @return the localized script name.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static String getDisplayScriptInContext(String localeID, String displayLocaleID) {
         return getDisplayScriptInContextInternal(new ULocale(localeID), new ULocale(displayLocaleID));
@@ -2253,9 +2250,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param displayLocale the locale in which to display the name.
      * @return the localized script name.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static String getDisplayScriptInContext(String localeID, ULocale displayLocale) {
         return getDisplayScriptInContextInternal(new ULocale(localeID), displayLocale);
@@ -2586,9 +2582,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * specific data being requested, then the actual locale will be
      * above the valid locale.  If the object was not constructed from
      * locale data, then the valid locale is <i>null</i>.
-     *
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static Type ACTUAL_LOCALE = new Type();
 
     /**
@@ -2602,8 +2597,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      *
      * <p>Note: The valid locale will be returned correctly in ICU
      * 3.0 or later.  In ICU 2.8, it is not returned correctly.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static Type VALID_LOCALE = new Type();
 
     /**
@@ -2611,9 +2606,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @see android.icu.util.ULocale
      * @see android.icu.util.ULocale#ACTUAL_LOCALE
      * @see android.icu.util.ULocale#VALID_LOCALE
-     * @hide Only a subset of ICU is exposed in Android
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class Type {
         private Type() {}
     }
@@ -2825,24 +2819,22 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
     /**
      * Options for minimizeSubtags.
      * @deprecated This API is ICU internal only.
-     * @hide Only a subset of ICU is exposed in Android
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     @Deprecated
     public enum Minimize {
         /**
          * Favor including the script, when either the region <b>or</b> the script could be suppressed, but not both.
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         FAVOR_SCRIPT,
         /**
          * Favor including the region, when either the region <b>or</b> the script could be suppressed, but not both.
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         FAVOR_REGION
     }
@@ -2875,9 +2867,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param fieldToFavor Indicate which should be preferred, when either the region <b>or</b> the script could be suppressed, but not both.
      * @return The minimized ULocale instance.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static ULocale minimizeSubtags(ULocale loc, Minimize fieldToFavor) {
         String[] tags = new String[3];
@@ -4237,23 +4228,22 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
     }
     /**
      * @deprecated This API is ICU internal only.
-     * @hide Only a subset of ICU is exposed in Android
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     @Deprecated
     public static class RegionValidateMap {
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public RegionValidateMap() {
             this.map = Arrays.copyOf(gValidRegionMap, gValidRegionMap.length);
         }
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public boolean isSet(String region) {
             int index = value(region);
@@ -4264,16 +4254,16 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
         }
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public boolean equals(RegionValidateMap that) {
             return Arrays.equals(map, that.map);
         }
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         protected int value(String region) {
               if (region.matches("[a-zA-Z][a-zA-Z]")) {
@@ -4285,8 +4275,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
         }
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         protected int[] map;
         static private int[] gValidRegionMap = {
@@ -4300,8 +4290,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
 
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public static RegionValidateMap BUILTIN = new RegionValidateMap();
     }

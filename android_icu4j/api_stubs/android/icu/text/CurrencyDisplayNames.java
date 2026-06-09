@@ -19,9 +19,8 @@ import android.icu.util.ULocale;
  * Returns currency names localized for a locale.
  *
  * This class is not intended for public subclassing.
- *
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public abstract class CurrencyDisplayNames {
     /**
      * Return an instance of CurrencyDisplayNames that provides information
@@ -91,8 +90,8 @@ public abstract class CurrencyDisplayNames {
      * Returns true if currency display name data is available.
      * @return true if currency display name data is available
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static boolean hasData() {
         return CurrencyData.provider.hasData();
@@ -201,8 +200,8 @@ public abstract class CurrencyDisplayNames {
      * Sole constructor.  (For invocation by subclass constructors,
      * typically implicit.)
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected CurrencyDisplayNames() {
     }

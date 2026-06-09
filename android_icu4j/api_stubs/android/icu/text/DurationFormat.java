@@ -26,8 +26,8 @@ import android.icu.util.ULocale;
  * @see MeasureFormat
  * @see RelativeDateTimeFormatter
  * @deprecated ICU 56 Use MeasureFormat or RelativeDateTimeFormatter instead.
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 @Deprecated
 public abstract class DurationFormat extends UFormat {
 
@@ -46,8 +46,8 @@ public abstract class DurationFormat extends UFormat {
     /**
      * Subclass interface
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected DurationFormat() {
     }
@@ -55,8 +55,8 @@ public abstract class DurationFormat extends UFormat {
     /**
      * Subclass interface
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected DurationFormat(ULocale locale) {
         setLocale(locale,locale);

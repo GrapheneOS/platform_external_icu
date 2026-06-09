@@ -41,9 +41,9 @@ import android.icu.lang.UCharacter;
  *<br>Note: the code is intended for use with small strings, and is not suitable for larger ones,
  * since it has not been optimized for that situation.
  * @author M. Davis
- * @hide Only a subset of ICU is exposed in Android
  */
 
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public final class CanonicalIterator {
     /**
      * Construct a CanonicalIterator object
@@ -161,8 +161,8 @@ public final class CanonicalIterator {
      * @param skipZeros set to true to skip characters with canonical combining class zero
      * @param output the set to add the results to
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static void permute(String source, boolean skipZeros, Set<String> output) {
         permute(source, skipZeros, output, 0);
@@ -177,8 +177,8 @@ public final class CanonicalIterator {
      * @param output the set to add the results to
      * @param depth the depth of the recursive call.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     private static void permute(String source, boolean skipZeros, Set<String> output, int depth) {
         // TODO: optimize

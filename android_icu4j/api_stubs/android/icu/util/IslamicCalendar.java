@@ -624,8 +624,8 @@ public class IslamicCalendar extends Calendar {
      * @param beCivil   <code>true</code> to use the civil calendar,
      *                  <code>false</code> to use the astronomical calendar.
      * @apiNote <strong>Discouraged:</strong> ICU 57 use setCalculationType(CalculationType) instead
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public void setCivil(boolean beCivil)
     {
         if (beCivil && cType != CalculationType.ISLAMIC_CIVIL) {
@@ -653,8 +653,8 @@ public class IslamicCalendar extends Calendar {
      * calendar, or <code>false</code> if using the religious, astronomical
      * calendar.
      * @apiNote <strong>Discouraged:</strong> ICU 57 use getCalculationType() instead
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public boolean isCivil() {
         return algorithm.isCivil();
     }
@@ -1138,8 +1138,8 @@ public class IslamicCalendar extends Calendar {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Override
     @Deprecated
     public final int getRelatedYear() {
@@ -1168,8 +1168,8 @@ public class IslamicCalendar extends Calendar {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Override
     @Deprecated
     public final void setRelatedYear(int year) {

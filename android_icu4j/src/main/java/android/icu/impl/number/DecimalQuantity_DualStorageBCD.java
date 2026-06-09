@@ -10,8 +10,8 @@ import java.util.Arrays;
 /**
  * A DecimalQuantity with internal storage as a 64-bit BCD, with fallback to a byte array for numbers
  * that don't fit into the standard BCD.
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public final class DecimalQuantity_DualStorageBCD extends DecimalQuantity_AbstractBCD {
 
     /**
@@ -422,8 +422,8 @@ public final class DecimalQuantity_DualStorageBCD extends DecimalQuantity_Abstra
      *
      * @return An error message if this instance is invalid, or null if this instance is healthy.
      * @deprecated This API is for ICU internal use only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public String checkHealth() {
         if (usingBytes) {
@@ -483,8 +483,8 @@ public final class DecimalQuantity_DualStorageBCD extends DecimalQuantity_Abstra
      *
      * @return true if an internal byte array is being used; false if a long is being used.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public boolean isUsingBytes() {
         return usingBytes;

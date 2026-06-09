@@ -27,9 +27,9 @@ import java.util.NoSuchElementException;
  * character properties.
  *
  * This is the second common version of a Unicode trie (hence the name Trie2).
- * @hide Only a subset of ICU is exposed in Android
  *
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public abstract class Trie2 implements Iterable<Trie2.Range> {
 
 
@@ -338,8 +338,8 @@ public abstract class Trie2 implements Iterable<Trie2.Range> {
      * When iterating, the same Trie2EnumRange object will be reused and returned for each range.
      * If you need to retain complete iteration results, clone each returned Trie2EnumRange,
      * or save the range in some other way, before advancing to the next iteration step.
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static class Range {
         public int     startCodePoint;
         public int     endCodePoint;     // Inclusive.
@@ -455,9 +455,9 @@ public abstract class Trie2 implements Iterable<Trie2.Range> {
      *     Trie2EnumRange r = i.next();
      *     ...  // Do something with the range r.
      * }
-     * @hide Only a subset of ICU is exposed in Android
      *
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public interface ValueMapper {
         public int  map(int originalVal);
     }
@@ -497,8 +497,8 @@ public abstract class Trie2 implements Iterable<Trie2.Range> {
      * Struct-like class for holding the results returned by a UTrie2 CharSequence iterator.
      * The iteration walks over a CharSequence, and for each Unicode code point therein
      * returns the character and its associated Trie2 value.
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static class CharSequenceValues {
         /** string index of the current code point. */
         public int index;
@@ -534,8 +534,8 @@ public abstract class Trie2 implements Iterable<Trie2.Range> {
      * Note that Trie2_16 and Trie2_32 subclass Trie2.CharSequenceIterator.  This is done
      * only for performance reasons.  It does require that any changes made here be propagated
      * into the corresponding code in the subclasses.
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public class CharSequenceIterator implements Iterator<CharSequenceValues> {
         /**
          * Internal constructor.
@@ -636,9 +636,8 @@ public abstract class Trie2 implements Iterable<Trie2.Range> {
      *
      * For Java, this is read from the stream into an instance of UTrie2Header.
      * (The C version just places a struct over the raw serialized data.)
-     *
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     static class UTrie2Header {
         /** "Tri2" in big-endian US-ASCII (0x54726932) */
         int signature;
@@ -853,9 +852,8 @@ public abstract class Trie2 implements Iterable<Trie2.Range> {
      *
      *   Iteration over a Trie2 first returns all of the ranges that are indexed by code points,
      *   then returns the special alternate values for the lead surrogates
-     *
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     class Trie2Iterator implements Iterator<Range> {
         // The normal constructor that configures the iterator to cover the complete
         //   contents of the Trie2

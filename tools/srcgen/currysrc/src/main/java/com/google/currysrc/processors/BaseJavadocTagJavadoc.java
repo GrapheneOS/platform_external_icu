@@ -33,7 +33,8 @@ public abstract class BaseJavadocTagJavadoc extends BaseJavadocNodeScanner {
     this.tagText = tagText;
   }
 
-  @Override protected final void visit(Reporter reporter, Javadoc javadoc, ASTRewrite rewrite) {
+  @Override
+  public final void visit(Reporter reporter, Javadoc javadoc, ASTRewrite rewrite) {
     if (mustTag(javadoc)) {
       JavadocUtils.addJavadocTag(rewrite, javadoc, tagText);
     }

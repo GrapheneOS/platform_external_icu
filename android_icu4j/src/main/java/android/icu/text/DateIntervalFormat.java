@@ -346,9 +346,8 @@ public class DateIntervalFormat extends UFormat implements Cloneable {
 
     /**
      * Class for span fields in FormattedDateInterval.
-     *
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class SpanField extends UFormat.SpanField {
         private static final long serialVersionUID = -6330879259553618133L;
 
@@ -369,8 +368,8 @@ public class DateIntervalFormat extends UFormat implements Cloneable {
          * serialization method resolve instances to the constant
          * DateIntervalFormat.SpanField values
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         @Override
         protected Object readResolve() throws InvalidObjectException {
@@ -503,9 +502,8 @@ public class DateIntervalFormat extends UFormat implements Cloneable {
      * @param simpleDateFormat will be used for formatting
      *
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public DateIntervalFormat(String skeleton, DateIntervalInfo dtItvInfo,
                                SimpleDateFormat simpleDateFormat)
@@ -893,9 +891,8 @@ public class DateIntervalFormat extends UFormat implements Cloneable {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public String getPatterns(Calendar fromCalendar,
             Calendar toCalendar,
@@ -1298,9 +1295,8 @@ public class DateIntervalFormat extends UFormat implements Cloneable {
      * @return          A newly created {@code Formattable} object, or NULL
      *                  on failure.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Override
     @Deprecated
     public Object parseObject(String source, ParsePosition parse_pos)
@@ -2448,9 +2444,8 @@ public class DateIntervalFormat extends UFormat implements Cloneable {
     /**
      * Get the internal patterns for the skeleton
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public Map<String, PatternInfo> getRawPatterns() {
         // this is unmodifiable, so ok to return directly

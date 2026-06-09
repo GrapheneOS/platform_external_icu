@@ -30,17 +30,16 @@ import android.icu.impl.Utility;
  * @see                CompactCharArray
  * @author             Helena Shih
  * @deprecated This API is ICU internal only.
- * @hide Only a subset of ICU is exposed in Android
- * @hide draft / provisional / internal are hidden on Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 @Deprecated
 public final class CompactByteArray implements Cloneable {
 
     /**
      * The total number of Unicode characters.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static  final int UNICODECOUNT =65536;
 
@@ -48,8 +47,8 @@ public final class CompactByteArray implements Cloneable {
      * Default constructor for CompactByteArray, the default value of the
      * compact array is 0.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public CompactByteArray()
     {
@@ -60,8 +59,8 @@ public final class CompactByteArray implements Cloneable {
      * Constructor for CompactByteArray.
      * @param defaultValue the default value of the compact array.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public CompactByteArray(byte defaultValue)
     {
@@ -87,8 +86,8 @@ public final class CompactByteArray implements Cloneable {
      * @param newValues the values of the compact array.
      * @exception IllegalArgumentException If the index is out of range.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public CompactByteArray(char indexArray[],
                             byte newValues[])
@@ -115,8 +114,8 @@ public final class CompactByteArray implements Cloneable {
      * @throws IllegalArgumentException if the index or value array is
      *          the wrong size.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public CompactByteArray(String indexArray,
                             String valueArray)
@@ -130,8 +129,8 @@ public final class CompactByteArray implements Cloneable {
      * @param index the character to get the mapped value with
      * @return the mapped value of the given character
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public byte elementAt(char index)
     {
@@ -145,8 +144,8 @@ public final class CompactByteArray implements Cloneable {
      * @param index the character to set the mapped value with
      * @param value the new mapped value
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public void setElementAt(char index, byte value)
     {
@@ -163,8 +162,8 @@ public final class CompactByteArray implements Cloneable {
      * @param end the ending offset of the range
      * @param value the new mapped value
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public void setElementAt(char start, char end, byte value)
     {
@@ -180,8 +179,8 @@ public final class CompactByteArray implements Cloneable {
     /**
      * Compact the array.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public void compact() {
         compact(false);
@@ -190,8 +189,8 @@ public final class CompactByteArray implements Cloneable {
     /**
      * Compact the array.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public void compact(boolean exhaustive)
     {
@@ -284,8 +283,8 @@ public final class CompactByteArray implements Cloneable {
      * For internal use only.  Do not modify the result, the behavior of
      * modified results are undefined.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public char[] getIndexArray()
     {
@@ -296,8 +295,8 @@ public final class CompactByteArray implements Cloneable {
      * For internal use only.  Do not modify the result, the behavior of
      * modified results are undefined.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public byte[] getValueArray()
     {
@@ -307,8 +306,8 @@ public final class CompactByteArray implements Cloneable {
     /**
      * Overrides Cloneable
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Override
     @Deprecated
     public CompactByteArray clone()
@@ -330,8 +329,8 @@ public final class CompactByteArray implements Cloneable {
      * @return true if the current compact array object is the same
      * as the compact array object obj; false otherwise.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Override
     @Deprecated
     public boolean equals(Object obj) {
@@ -352,8 +351,8 @@ public final class CompactByteArray implements Cloneable {
     /**
      * Generates the hash code for the compact array object
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Override
     @Deprecated
     public int hashCode() {

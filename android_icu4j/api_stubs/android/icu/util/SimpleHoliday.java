@@ -18,10 +18,8 @@ import java.util.Date;
  *
  * A holiday whose date can be represented by a month, day, and optionally day of week
  * in the Gregorian calendar.
- *
- * @hide Only a subset of ICU is exposed in Android
- * @hide draft / provisional / internal are hidden on Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class SimpleHoliday extends Holiday {
     /**
      * Construct an object representing a holiday
@@ -35,8 +33,8 @@ public class SimpleHoliday extends Holiday {
      *              getDisplayName will return this string instead.
      *
      * @see Holiday#getDisplayName(java.util.Locale)
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public SimpleHoliday(int month, int dayOfMonth, String name)
     {
         super(name, new SimpleDateRule(month, dayOfMonth));
@@ -54,8 +52,8 @@ public class SimpleHoliday extends Holiday {
      *              getDisplayName will return this string instead.
      *
      * @see Holiday#getDisplayName(java.util.Locale)
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public SimpleHoliday(int month, int dayOfMonth, String name,
                             int startYear)
     {
@@ -74,8 +72,8 @@ public class SimpleHoliday extends Holiday {
      *              getDisplayName will return this string instead.
      *
      * @see Holiday#getDisplayName(java.util.Locale)
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public SimpleHoliday(int month, int dayOfMonth, String name,
                             int startYear, int endYear)
     {
@@ -104,8 +102,8 @@ public class SimpleHoliday extends Holiday {
      *              getDisplayName will return this string instead.
      *
      * @see Holiday#getDisplayName(java.util.Locale)
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public SimpleHoliday(int month, int dayOfMonth, int dayOfWeek, String name)
     {
         super(name, new SimpleDateRule(month, dayOfMonth,
@@ -114,8 +112,8 @@ public class SimpleHoliday extends Holiday {
     }
 
     /**
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public SimpleHoliday(int month, int dayOfMonth, int dayOfWeek, String name,
                         int startYear)
     {
@@ -127,8 +125,8 @@ public class SimpleHoliday extends Holiday {
 
 
     /**
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public SimpleHoliday(int month, int dayOfMonth, int dayOfWeek, String name,
                         int startYear, int endYear)
     {
@@ -165,85 +163,85 @@ public class SimpleHoliday extends Holiday {
 
     /**
      * New Year's Day - January 1st
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday NEW_YEARS_DAY =
         new SimpleHoliday(Calendar.JANUARY,    1,  "New Year's Day");
 
     /**
      * Epiphany, January 6th
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday EPIPHANY =
         new SimpleHoliday(Calendar.JANUARY,    6,  "Epiphany");
 
     /**
      * May Day, May 1st
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday MAY_DAY =
         new SimpleHoliday(Calendar.MAY,        1,  "May Day");
 
     /**
      * Assumption, August 15th
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday ASSUMPTION =
         new SimpleHoliday(Calendar.AUGUST,    15,  "Assumption");
 
     /**
      * All Saints' Day, November 1st
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday ALL_SAINTS_DAY =
         new SimpleHoliday(Calendar.NOVEMBER,   1,  "All Saints' Day");
 
     /**
      * All Souls' Day, November 1st
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday ALL_SOULS_DAY =
         new SimpleHoliday(Calendar.NOVEMBER,   2,  "All Souls' Day");
 
     /**
      * Immaculate Conception, December 8th
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday IMMACULATE_CONCEPTION =
         new SimpleHoliday(Calendar.DECEMBER,   8,  "Immaculate Conception");
 
     /**
      * Christmas Eve, December 24th
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday CHRISTMAS_EVE =
         new SimpleHoliday(Calendar.DECEMBER,  24,  "Christmas Eve");
 
     /**
      * Christmas, December 25th
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday CHRISTMAS =
         new SimpleHoliday(Calendar.DECEMBER,  25,  "Christmas");
 
     /**
      * Boxing Day, December 26th
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday BOXING_DAY =
         new SimpleHoliday(Calendar.DECEMBER,  26,  "Boxing Day");
 
     /**
      * Saint Stephen's Day, December 26th
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday ST_STEPHENS_DAY =
         new SimpleHoliday(Calendar.DECEMBER,  26,  "St. Stephen's Day");
 
     /**
      * New Year's Eve, December 31st
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final SimpleHoliday NEW_YEARS_EVE =
         new SimpleHoliday(Calendar.DECEMBER,  31,  "New Year's Eve");
 

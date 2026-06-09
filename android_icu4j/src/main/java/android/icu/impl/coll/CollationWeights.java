@@ -21,8 +21,8 @@ import java.util.Arrays;
 /**
  * Allocates n collation element weights between two exclusive limits.
  * Used only internally by the collation tailoring builder.
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public final class CollationWeights {
     public CollationWeights() {}
 
@@ -157,7 +157,8 @@ public final class CollationWeights {
         }
     }
 
-    /** @hide draft / provisional / internal are hidden on Android*/
+    /***/
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private static final class WeightRange implements Comparable<WeightRange> {
         long start, end;
         int length, count;

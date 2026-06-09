@@ -596,8 +596,8 @@ public class PluralFormat extends UFormat {
      * only MessageFormat and PluralFormat have PluralSelector implementations.
      * Therefore, PluralRules is not marked to implement this non-public interface,
      * to avoid confusing users.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     /*package*/ interface PluralSelector {
         /**
          * Given a number, returns the appropriate PluralFormat keyword.
@@ -860,8 +860,8 @@ public class PluralFormat extends UFormat {
      * @deprecated ICU 50 This method clears the pattern and might create
      *             a different kind of PluralRules instance;
      *             use one of the constructors to create a new instance instead.
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public void setLocale(ULocale ulocale) {
         if (ulocale == null) {

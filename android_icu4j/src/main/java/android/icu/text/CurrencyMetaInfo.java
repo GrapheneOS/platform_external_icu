@@ -28,9 +28,8 @@ import android.icu.util.Currency.CurrencyUsage;
  * you should avoid relying on time of day in queries.
  *
  * This class is not intended for public subclassing.
- *
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class CurrencyMetaInfo {
     private static final CurrencyMetaInfo impl;
     private static final boolean hasData;
@@ -57,8 +56,8 @@ public class CurrencyMetaInfo {
      * Returns true if there is data for the currency meta info.
      * @return true if there is actual data
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static boolean hasData() {
         return hasData;
@@ -67,16 +66,16 @@ public class CurrencyMetaInfo {
     /**
      * Subclass constructor.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected CurrencyMetaInfo() {
     }
 
     /**
      * A filter used to select which currency info is returned.
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class CurrencyFilter {
         /**
          * The region to filter on.  If null, accepts any region.
@@ -101,8 +100,8 @@ public class CurrencyMetaInfo {
         /**
          * true if we are filtering only for currencies used as legal tender.
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public final boolean tenderOnly;
 
@@ -342,8 +341,8 @@ public class CurrencyMetaInfo {
 
     /**
      * Represents the raw information about fraction digits and rounding increment.
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class CurrencyDigits {
         /**
          * Number of fraction digits used to display this currency.
@@ -379,8 +378,8 @@ public class CurrencyMetaInfo {
      * and priority.
      * Use {@link CurrencyMetaInfo#currencyInfo(CurrencyFilter)}
      * for a list of info objects matching the filter.
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class CurrencyInfo {
         /**
          * Region code where currency is used.
@@ -428,8 +427,8 @@ public class CurrencyMetaInfo {
          * Constructs a currency info.
          *
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public CurrencyInfo(String region, String code, long from, long to, int priority, boolean tender) {
             this.region = region;
@@ -517,8 +516,8 @@ public class CurrencyMetaInfo {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected static final CurrencyDigits defaultDigits = new CurrencyDigits(2, 0);
 

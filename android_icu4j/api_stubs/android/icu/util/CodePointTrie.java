@@ -23,8 +23,8 @@ import android.icu.impl.Normalizer2Impl.UTF16Plus;
  * <p>This class is not intended for public subclassing.
  *
  * @see MutableCodePointTrie
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public abstract class CodePointTrie extends CodePointMap {
     /**
      * Selectors for the type of a CodePointTrie.
@@ -36,8 +36,8 @@ public abstract class CodePointTrie extends CodePointMap {
      * @see MutableCodePointTrie#buildImmutable(CodePointTrie.Type, CodePointTrie.ValueWidth)
      * @see #fromBinary
      * @see #getType
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public enum Type {
         /**
          * Fast/simple/larger BMP data structure.
@@ -59,9 +59,8 @@ public abstract class CodePointTrie extends CodePointMap {
      *
      * <p>Use null for {@link #fromBinary} to accept any data value width;
      * {@link #getValueWidth} will return the actual data value width.
-     *
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public enum ValueWidth {
         /**
          * The trie stores 16 bits per data value.
@@ -489,7 +488,8 @@ public abstract class CodePointTrie extends CodePointMap {
         }
     }
 
-    /** @hide draft / provisional / internal are hidden on Android*/
+    /***/
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     static final int FAST_SHIFT = 6;
 
     /** Number of entries in a data block for code points below the fast limit. 64=0x40 @internal */
@@ -498,20 +498,21 @@ public abstract class CodePointTrie extends CodePointMap {
     /** Mask for getting the lower bits for the in-fast-data-block offset. @internal */
     private static final int FAST_DATA_MASK = FAST_DATA_BLOCK_LENGTH - 1;
 
-    /** @hide draft / provisional / internal are hidden on Android*/
+    /***/
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private static final int SMALL_MAX = 0xfff;
 
     /**
      * Offset from dataLength (to be subtracted) for fetching the
      * value returned for out-of-range code points and ill-formed UTF-8/16.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private static final int ERROR_VALUE_NEG_DATA_OFFSET = 1;
     /**
      * Offset from dataLength (to be subtracted) for fetching the
      * value returned for code points highStart..U+10FFFF.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private static final int HIGH_VALUE_NEG_DATA_OFFSET = 2;
 
     // ucptrie_impl.h
@@ -626,51 +627,54 @@ public abstract class CodePointTrie extends CodePointMap {
         }
     }
 
-    /** @hide draft / provisional / internal are hidden on Android*/
+    /***/
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private final int[] ascii;
 
-    /** @hide draft / provisional / internal are hidden on Android*/
+    /***/
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private final char[] index;
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected final Data data;
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected final int dataLength;
     /**
      * Start of the last range which ends at U+10FFFF.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected final int highStart;
 
     /**
      * Internal index-3 null block offset.
      * Set to an impossibly high value (e.g., 0xffff) if there is no dedicated index-3 null block.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private final int index3NullOffset;
     /**
      * Internal data null block offset, not shifted.
      * Set to an impossibly high value (e.g., 0xfffff) if there is no dedicated data null block.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private final int dataNullOffset;
-    /** @hide draft / provisional / internal are hidden on Android*/
+    /***/
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private final int nullValue;
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected final int fastIndex(int c) {
         return index[c >> FAST_SHIFT] + (c & FAST_DATA_MASK);
@@ -678,8 +682,8 @@ public abstract class CodePointTrie extends CodePointMap {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected final int smallIndex(Type type, int c) {
         // Split into two methods to make this part inline-friendly.
@@ -717,16 +721,15 @@ public abstract class CodePointTrie extends CodePointMap {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected abstract int cpIndex(int c);
 
     /**
      * A CodePointTrie with {@link Type#FAST}.
-     *
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static abstract class Fast extends CodePointTrie {
         private Fast(char[] index, Data data, int highStart,
                 int index3NullOffset, int dataNullOffset) {
@@ -775,8 +778,8 @@ public abstract class CodePointTrie extends CodePointMap {
 
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         @Override
         protected final int cpIndex(int c) {
@@ -857,9 +860,8 @@ public abstract class CodePointTrie extends CodePointMap {
 
     /**
      * A CodePointTrie with {@link Type#SMALL}.
-     *
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static abstract class Small extends CodePointTrie {
         private Small(char[] index, Data data, int highStart,
                 int index3NullOffset, int dataNullOffset) {
@@ -889,8 +891,8 @@ public abstract class CodePointTrie extends CodePointMap {
 
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         @Override
         protected final int cpIndex(int c) {
@@ -971,9 +973,8 @@ public abstract class CodePointTrie extends CodePointMap {
 
     /**
      * A CodePointTrie with {@link Type#FAST} and {@link ValueWidth#BITS_16}.
-     *
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class Fast16 extends Fast {
         private final char[] dataArray;
 
@@ -1024,9 +1025,8 @@ public abstract class CodePointTrie extends CodePointMap {
 
     /**
      * A CodePointTrie with {@link Type#FAST} and {@link ValueWidth#BITS_32}.
-     *
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class Fast32 extends Fast {
         private final int[] dataArray;
 
@@ -1077,9 +1077,8 @@ public abstract class CodePointTrie extends CodePointMap {
 
     /**
      * A CodePointTrie with {@link Type#FAST} and {@link ValueWidth#BITS_8}.
-     *
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class Fast8 extends Fast {
         private final byte[] dataArray;
 
@@ -1130,9 +1129,8 @@ public abstract class CodePointTrie extends CodePointMap {
 
     /**
      * A CodePointTrie with {@link Type#SMALL} and {@link ValueWidth#BITS_16}.
-     *
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class Small16 extends Small {
         Small16(char[] index, char[] data16, int highStart,
                 int index3NullOffset, int dataNullOffset) {
@@ -1154,9 +1152,8 @@ public abstract class CodePointTrie extends CodePointMap {
 
     /**
      * A CodePointTrie with {@link Type#SMALL} and {@link ValueWidth#BITS_32}.
-     *
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class Small32 extends Small {
         Small32(char[] index, int[] data32, int highStart,
                 int index3NullOffset, int dataNullOffset) {
@@ -1178,9 +1175,8 @@ public abstract class CodePointTrie extends CodePointMap {
 
     /**
      * A CodePointTrie with {@link Type#SMALL} and {@link ValueWidth#BITS_8}.
-     *
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class Small8 extends Small {
         Small8(char[] index, byte[] data8, int highStart,
                 int index3NullOffset, int dataNullOffset) {
